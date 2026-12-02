@@ -1,0 +1,6 @@
+{
+  "name": "DK Solar & Energy",
+  "description": "Smarter solar solutions for a cleaner, more sustainable future. Residential, commercial, and industrial solar power systems by DK Solar & Energy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

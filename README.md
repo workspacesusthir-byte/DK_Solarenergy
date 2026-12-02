@@ -1,11 +1,81 @@
-<div align="center">
+# DK Solar & Energy
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Next.js App Router foundation for the **DK Solar & Energy** corporate website, built with TypeScript and Tailwind CSS.
 
-  <h1>Built with AI Studio</h2>
+## Tech Stack
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 with custom DK Solar & Energy brand theme tokens
+- **Typography:** Playfair Display & Montserrat via `next/font/google`
+- **Icons:** Lucide React
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Brand Palette
 
-</div>
+| Token | Hex | Usage |
+| --- | --- | --- |
+| `brand-brown` | `#40160D` | Primary deep earth accent & headings |
+| `brand-green` | `#617D36` | Secondary nature accent & calls to action |
+| `brand-charcoal` | `#121212` | Primary body text & dark surfaces |
+| `brand-white` | `#FFFFFF` | Clean elevated surfaces |
+| `brand-ivory` | `#F8F6EF` | Primary soft warm canvas |
+
+## Project Structure
+
+```text
+├── public/
+│   └── images/
+│       ├── brand/            # Brand logos
+│       ├── solar-panels/     # Solar solution photography
+│       └── projects/         # Featured project photography
+├── src/
+│   ├── app/
+│   │   ├── (website)/        # Public corporate website routes
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── cms/              # Future admin CMS route placeholder
+│   │   │   └── page.tsx
+│   │   ├── globals.css       # Tailwind v4 imports & brand theme tokens
+│   │   └── layout.tsx        # Root layout with Google Fonts & metadata
+│   ├── components/
+│   │   ├── shared/           # Reusable UI primitives (Container, etc.)
+│   │   └── home/             # Future homepage section components
+│   ├── config/               # Brand, site metadata, and navigation config
+│   ├── data/                 # Centralized CMS-ready page content
+│   ├── hooks/                # Reusable client hooks
+│   ├── lib/                  # Shared utilities (cn, GSAP setup)
+│   ├── server/               # Future backend layer
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   └── validators/
+│   └── types/                # Shared TypeScript interfaces
+├── next.config.ts
+├── postcss.config.mjs
+├── tsconfig.json
+└── package.json
+```
+
+## Getting Started
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
+   The app runs on `http://localhost:3000`.
+
+3. Type-check and build for production:
+   ```bash
+   npm run lint
+   npm run build
+   npm run start
+   ```
+
+## Routes
+
+- `/` — Public website homepage foundation
+- `/cms` — CMS workspace placeholder for future phases
