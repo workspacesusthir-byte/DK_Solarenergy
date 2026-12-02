@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfairDisplay.variable} ${montserrat.variable}`}
     >
-      <body className="min-h-screen bg-brand-ivory font-sans text-brand-charcoal antialiased">
+      <body className="min-h-screen bg-white font-sans text-solar-navy antialiased">
         {children}
       </body>
     </html>

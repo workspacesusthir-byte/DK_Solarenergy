@@ -1,11 +1,24 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Existing DK brand tokens preserved for /cms and shared modules */
   --color-brand-brown: #40160D;
   --color-brand-green: #617D36;
   --color-brand-charcoal: #121212;
   --color-brand-white: #FFFFFF;
   --color-brand-ivory: #F8F6EF;
+
+  /* Solar corporate palette: Deep Navy, Clean White, Warm Yellow, Subtle Green */
+  --color-solar-navy: #0B1D33;
+  --color-solar-navy-deep: #071424;
+  --color-solar-navy-soft: #132C4A;
+  --color-solar-amber: #F4B41A;
+  --color-solar-amber-hover: #DFA00E;
+  --color-solar-amber-soft: #FEF6E0;
+  --color-solar-green: #2F6F4E;
+  --color-solar-green-soft: #EDF5F0;
+  --color-solar-mist: #F5F7FA;
+  --color-solar-slate: #475569;
 
   --font-serif: var(--font-playfair-display), Georgia, serif;
   --font-sans: var(--font-montserrat), system-ui, sans-serif;
@@ -14,14 +27,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-brand-ivory);
-    color: var(--color-brand-charcoal);
+    background-color: #FFFFFF;
+    color: var(--color-solar-navy);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-brand-ivory);
-    color: var(--color-brand-charcoal);
+    background-color: #FFFFFF;
+    color: var(--color-solar-navy);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
