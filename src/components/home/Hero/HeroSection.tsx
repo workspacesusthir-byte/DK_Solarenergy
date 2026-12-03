@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { HeroContent } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
 import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
+import { registerGsapPlugins } from "@/lib/gsap";
 
 interface HeroSectionProps {
   content: HeroContent;
@@ -15,26 +15,126 @@ interface HeroSectionProps {
 
 export function HeroSection({ content }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
 
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    const { gsap } = registerGsapPlugins();
+    let media: ReturnType<typeof gsap.matchMedia> | undefined;
+
+    const context = gsap.context(() => {
+      media = gsap.matchMedia();
+
+      media.add(
+        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const sun = hero.querySelector<HTMLElement>("[data-hero-sun]");
+          const background = hero.querySelector<HTMLElement>(
+            "[data-hero-background]"
+          );
+          const panels = hero.querySelector<HTMLElement>(
+            "[data-hero-panels]"
+          );
+          const copy = hero.querySelector<HTMLElement>("[data-hero-copy]");
+          const scrollCue = hero.querySelector<HTMLElement>(
+            "[data-hero-scroll-cue]"
+          );
+          const transition = hero.querySelector<HTMLElement>(
+            "[data-hero-transition]"
+          );
+
+          if (!sun || !background || !panels || !copy || !scrollCue || !transition) {
+            return;
+          }
+
+          gsap.from(hero.querySelectorAll("[data-hero-intro]"), {
+            autoAlpha: 0,
+            y: 28,
+            duration: 0.9,
+            stagger: 0.12,
+            delay: 0.15,
+            ease: "power3.out",
+          });
+
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: hero,
+                start: "top top",
+                end: "+=165%",
+                scrub: 1,
+                pin: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+              },
+            })
+            .fromTo(
+              background,
+              { yPercent: 0, scale: 1 },
+              { yPercent: 8, scale: 1.12, ease: "none" },
+              0
+            )
+            .fromTo(
+              sun,
+              { yPercent: 0, scale: 1 },
+              { yPercent: 132, scale: 0.76, ease: "none" },
+              0
+            )
+            .fromTo(
+              panels,
+              {
+                clipPath: "inset(100% 0% 0% 0% round 1.25rem)",
+                yPercent: 12,
+              },
+              {
+                clipPath: "inset(0% 0% 0% 0% round 1.25rem)",
+                yPercent: 0,
+                ease: "none",
+              },
+              0.12
+            )
+            .to(copy, { yPercent: -14, autoAlpha: 0, ease: "none" }, 0.72)
+            .to(
+              scrollCue,
+              { y: -10, autoAlpha: 0, ease: "none" },
+              0.68
+            )
+            .to(transition, { autoAlpha: 1, ease: "none" }, 0.93);
+        }
+      );
+
+      media.add(
+        "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          gsap.from(hero.querySelectorAll("[data-hero-intro]"), {
+            autoAlpha: 0,
+            y: 18,
+            duration: 0.7,
+            stagger: 0.08,
+            delay: 0.1,
+            ease: "power2.out",
+          });
+        }
+      );
+    }, hero);
+
+    return () => {
+      media?.revert();
+      context.revert();
+    };
+  }, []);
 
   return (
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex min-h-[96vh] flex-col justify-between overflow-hidden bg-forest-deep pt-24 text-white"
+      className="hero-cinematic relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-forest-deep pt-24 text-white"
     >
-      {/* Parallax Cinematic Background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          style={prefersReduced ? undefined : { y: mediaY, scale: mediaScale }}
-          className="relative h-full w-full will-change-transform"
+      <div aria-hidden="true" className="hero-scene absolute inset-0 z-0">
+        <div
+          data-hero-background
+          className="hero-landscape absolute -inset-[8%]"
         >
           <Image
             src={content.image.src}
@@ -42,71 +142,65 @@ export function HeroSection({ content }: HeroSectionProps) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[62%_center]"
           />
-        </motion.div>
+        </div>
+
+        <div className="hero-atmosphere absolute inset-0" />
+        <div data-hero-sun className="hero-sun absolute" />
+        <div className="hero-horizon absolute inset-x-0 bottom-0" />
 
         <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/92 via-forest-deep/75 to-forest-deep/35"
-        />
+          data-hero-panels
+          className="hero-panels-clip absolute inset-x-[-18%] bottom-[-27%] h-[62%]"
+        >
+          <div className="hero-panel-field">
+            {Array.from({ length: 18 }, (_, index) => (
+              <span className="hero-panel-cell" key={index} />
+            ))}
+          </div>
+        </div>
+
+        <div className="hero-vignette absolute inset-0" />
         <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/40"
+          data-hero-transition
+          className="pointer-events-none absolute inset-0 bg-offwhite opacity-0"
         />
       </div>
 
-      {/* Main Asymmetrical Hero Content */}
       <div className="relative z-10 flex flex-1 items-center py-16 lg:py-24">
         <Container>
-          <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
+          <div
+            data-hero-copy
+            className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10"
+          >
             <div className="lg:col-span-8">
-              <motion.p
-                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              <p
+                data-hero-intro
                 className="text-xs font-semibold tracking-[0.2em] text-solar-lime uppercase sm:text-sm"
               >
                 {content.kicker}
-              </motion.p>
+              </p>
 
-              <motion.h1
-                initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+              <h1
+                data-hero-intro
                 className="mt-6 font-display text-[clamp(3rem,6.6vw,6rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white"
               >
                 <span className="block">{content.headlineTop}</span>
                 <span className="mt-1 block bg-gradient-to-r from-solar-yellow via-[#FFE074] to-solar-lime bg-clip-text text-transparent">
                   {content.headlineHighlight}
                 </span>
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={prefersReduced ? false : { opacity: 0, y: 22 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.75,
-                  delay: 0.22,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="mt-7 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
+              <p
+                data-hero-intro
+                className="mt-7 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
               >
                 {content.supportingText}
-              </motion.p>
+              </p>
 
-              <motion.div
-                initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.75,
-                  delay: 0.34,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+              <div
+                data-hero-intro
                 className="mt-10 flex flex-wrap items-center gap-4"
               >
                 <Link
@@ -130,22 +224,15 @@ export function HeroSection({ content }: HeroSectionProps) {
                     aria-hidden="true"
                   />
                 </Link>
-              </motion.div>
+              </div>
             </div>
 
-            {/* Floating Glassmorphic Information Panels */}
             <div className="flex flex-col gap-4 sm:flex-row lg:col-span-4 lg:flex-col">
-              {content.floatingMetrics.map((metric, idx) => (
-                <motion.div
+              {content.floatingMetrics.map((metric, index) => (
+                <div
+                  data-hero-intro
                   key={metric.label}
-                  initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.8,
-                    delay: 0.42 + idx * 0.14,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  style={{ animationDelay: `${idx * 1.8}s` }}
+                  style={{ animationDelay: `${index * 1.8}s` }}
                   className="animate-subtle-float flex-1 rounded-2xl border border-white/15 bg-charcoal/45 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-solar-yellow/40"
                 >
                   <p className="text-xs font-medium tracking-wide text-solar-lime">
@@ -163,20 +250,22 @@ export function HeroSection({ content }: HeroSectionProps) {
                       {metric.detail}
                     </p>
                   ) : null}
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </Container>
       </div>
 
-      {/* Minimalist Bottom Scroll Cue */}
-      <div className="relative z-10 border-t border-white/10">
-        <Container className="flex items-center justify-between py-5 text-xs text-white/65">
+      <div
+        data-hero-scroll-cue
+        className="relative z-10 border-t border-white/15"
+      >
+        <Container className="flex items-center justify-between py-5 text-xs text-white/75">
           <span>25-Year Output Warranty · Tier-1 N-Type Monocrystalline</span>
           <Link
             href="#about"
-            className="group inline-flex items-center gap-2 font-medium text-white/80 transition-colors hover:text-solar-yellow"
+            className="group inline-flex items-center gap-2 font-medium text-white transition-colors hover:text-solar-yellow"
           >
             <span>Scroll to Explore</span>
             <ArrowDown

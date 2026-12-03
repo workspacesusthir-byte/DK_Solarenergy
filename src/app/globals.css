@@ -65,11 +65,125 @@
   animation: subtleFloat 6s ease-in-out infinite;
 }
 
+.hero-scene {
+  background:
+    radial-gradient(ellipse at 70% 40%, rgb(244 196 48 / 12%), transparent 42%),
+    linear-gradient(180deg, #102b38 0%, #294b50 48%, #12251e 100%);
+}
+
+.hero-landscape {
+  will-change: transform;
+}
+
+.hero-atmosphere {
+  background:
+    linear-gradient(90deg, rgb(7 23 17 / 82%) 0%, rgb(7 23 17 / 52%) 46%, rgb(7 23 17 / 12%) 100%),
+    linear-gradient(180deg, rgb(7 23 17 / 16%) 0%, transparent 36%, rgb(7 23 17 / 45%) 100%);
+}
+
+.hero-sun {
+  top: 16%;
+  left: 70%;
+  width: clamp(10rem, 19vw, 22rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 38% 34%, #fff6cf 0%, #ffd768 30%, #f4a841 66%, #e87539 100%);
+  box-shadow:
+    0 0 4rem 1rem rgb(255 193 87 / 38%),
+    0 0 12rem 5rem rgb(255 166 75 / 19%);
+  will-change: transform;
+}
+
+.hero-horizon {
+  height: 48%;
+  background: linear-gradient(180deg, transparent 0%, rgb(10 29 24 / 22%) 28%, rgb(7 23 17 / 82%) 100%);
+}
+
+.hero-panels-clip {
+  perspective: 1300px;
+  transform-style: preserve-3d;
+  will-change: clip-path, transform;
+}
+
+.hero-panel-field {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.25rem, 0.6vw, 0.65rem);
+  padding: clamp(0.5rem, 1.3vw, 1.5rem);
+  transform: rotateX(58deg) scale(1.16);
+  transform-origin: center bottom;
+}
+
+.hero-panel-cell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(205 229 229 / 28%);
+  border-radius: 0.18rem;
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgb(180 214 224 / 24%) 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, rgb(180 214 224 / 20%) 50%, transparent 50.5%),
+    linear-gradient(145deg, #24485b, #0d2636 72%);
+  box-shadow: inset 0 0 1.25rem rgb(79 163 186 / 13%);
+}
+
+.hero-panel-cell::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(255 255 255 / 18%), transparent 38%);
+  content: "";
+}
+
+.hero-vignette {
+  background: radial-gradient(ellipse at 52% 43%, transparent 38%, rgb(4 13 12 / 42%) 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-subtle-float {
     animation: none;
+  }
+  .hero-landscape,
+  .hero-panels-clip {
+    will-change: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-atmosphere {
+    background:
+      linear-gradient(90deg, rgb(7 23 17 / 76%) 0%, rgb(7 23 17 / 42%) 100%),
+      linear-gradient(180deg, rgb(7 23 17 / 18%) 0%, transparent 32%, rgb(7 23 17 / 72%) 100%);
+  }
+
+  .hero-sun {
+    top: 5%;
+    left: 80%;
+    width: clamp(6rem, 24vw, 8rem);
+  }
+
+  .hero-panels-clip {
+    right: -44%;
+    bottom: -34%;
+    left: -44%;
+    height: 48%;
+    opacity: 0.82;
+  }
+
+  .hero-panel-field {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sun,
+  .hero-panels-clip,
+  .hero-landscape {
+    transform: none !important;
   }
 }
