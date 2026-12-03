@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-playfair-display",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-montserrat",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -35,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${montserrat.variable}`}
+      className={`${spaceGrotesk.variable} ${manrope.variable}`}
     >
-      <body className="min-h-screen bg-brand-ivory font-sans text-brand-charcoal antialiased">
+      <body className="min-h-screen bg-offwhite font-sans text-charcoal antialiased selection:bg-solar-yellow/35 selection:text-forest">
         {children}
       </body>
     </html>
