@@ -1,40 +1,42 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Existing DK brand tokens preserved for /cms and shared modules */
+  /* Legacy DK brand tokens preserved for /cms route */
   --color-brand-brown: #40160D;
   --color-brand-green: #617D36;
   --color-brand-charcoal: #121212;
   --color-brand-white: #FFFFFF;
   --color-brand-ivory: #F8F6EF;
 
-  /* Solar corporate palette: Deep Navy, Clean White, Warm Yellow, Subtle Green */
-  --color-solar-navy: #0B1D33;
-  --color-solar-navy-deep: #071424;
-  --color-solar-navy-soft: #132C4A;
-  --color-solar-amber: #F4B41A;
-  --color-solar-amber-hover: #DFA00E;
-  --color-solar-amber-soft: #FEF6E0;
-  --color-solar-green: #2F6F4E;
-  --color-solar-green-soft: #EDF5F0;
-  --color-solar-mist: #F5F7FA;
-  --color-solar-slate: #475569;
+  /* Premium international solar-tech palette */
+  --color-forest: #0D261C;
+  --color-forest-deep: #071711;
+  --color-forest-mid: #163B2C;
+  --color-charcoal: #0E1110;
+  --color-charcoal-soft: #171D1B;
+  --color-solar-yellow: #F4C430;
+  --color-solar-yellow-hover: #E3B21A;
+  --color-solar-lime: #B7E45C;
+  --color-offwhite: #F6F5F0;
+  --color-muted: #525B56;
 
-  --font-serif: var(--font-playfair-display), Georgia, serif;
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-serif: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFFFFF;
-    color: var(--color-solar-navy);
+    background-color: var(--color-offwhite);
+    color: var(--color-charcoal);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
-    color: var(--color-solar-navy);
+    background-color: var(--color-offwhite);
+    color: var(--color-charcoal);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -43,7 +45,31 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-subtle-float {
+    animation: none;
   }
 }

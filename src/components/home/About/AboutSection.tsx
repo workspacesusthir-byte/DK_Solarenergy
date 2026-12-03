@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { AboutContent } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
-import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
+import { Reveal } from "@/components/animations/Reveal";
+import { ImageReveal } from "@/components/animations/ImageReveal";
+import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
 
 interface AboutSectionProps {
   content: AboutContent;
@@ -11,56 +13,100 @@ interface AboutSectionProps {
 
 export function AboutSection({ content }: AboutSectionProps) {
   return (
-    <section id="about" className="bg-white py-20 lg:py-28">
+    <section id="about" className="bg-offwhite py-24 lg:py-36">
       <Container>
-        <div className="grid items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="relative min-h-[340px] overflow-hidden rounded-xl bg-solar-mist lg:col-span-5 lg:min-h-full">
-            <Image
-              src={content.image.src}
-              alt={content.image.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
-            />
+        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Split-Screen Editorial Visual with Overlapping Statement Panel */}
+          <div className="lg:col-span-6">
+            <div className="relative">
+              <ImageReveal className="relative aspect-[4/4.6] w-full rounded-3xl bg-forest/10">
+                <Image
+                  src={content.image.src}
+                  alt={content.image.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </ImageReveal>
+
+              <Reveal
+                delay={0.2}
+                className="relative z-10 -mt-16 ml-4 max-w-sm rounded-2xl bg-forest p-7 text-white shadow-2xl shadow-forest/20 sm:ml-auto sm:mr-6 lg:-mr-10 lg:-mt-24 lg:p-8"
+              >
+                <p className="text-xs font-semibold tracking-[0.16em] text-solar-lime uppercase">
+                  {content.overlayStat.label}
+                </p>
+                <p className="mt-2 font-display text-4xl font-semibold text-solar-yellow sm:text-5xl">
+                  {content.overlayStat.value}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-white/75">
+                  {content.overlayStat.detail}
+                </p>
+              </Reveal>
+            </div>
           </div>
 
-          <div className="flex flex-col justify-center lg:col-span-7">
-            <SectionHeader
-              eyebrow={content.eyebrow}
-              headline={content.headline}
-            />
+          {/* Editorial Narrative + Large Numerical Statistics */}
+          <div className="flex flex-col justify-center lg:col-span-6 lg:pl-6 lg:pt-6">
+            <Reveal>
+              <p className="text-xs font-semibold tracking-[0.18em] text-forest uppercase">
+                {content.eyebrow}
+              </p>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.06] tracking-tight text-charcoal sm:text-4xl lg:text-5xl">
+                {content.headline}
+              </h2>
+            </Reveal>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-solar-slate">
+            <Reveal delay={0.12} className="mt-7 space-y-5 text-base leading-relaxed text-muted sm:text-lg">
               {content.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </div>
+            </Reveal>
 
-            <div className="mt-8 divide-y divide-slate-200 border-t border-b border-slate-200">
+            {/* Oversized Animated Numerical Statistics */}
+            <Reveal delay={0.2}>
+              <dl className="mt-10 grid grid-cols-3 gap-6 border-y border-charcoal/12 py-8">
+                {content.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <dd className="font-display text-3xl font-semibold tabular-nums text-forest sm:text-4xl lg:text-[2.75rem]">
+                      <AnimatedCounter
+                        value={metric.value}
+                        suffix={metric.suffix}
+                      />
+                    </dd>
+                    <dt className="mt-1.5 text-xs font-medium text-muted sm:text-sm">
+                      {metric.label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+
+            {/* Editorial Strengths */}
+            <Reveal delay={0.28} className="mt-8 grid gap-6 sm:grid-cols-2">
               {content.strengths.map((strength) => (
-                <div
-                  key={strength.title}
-                  className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-6"
-                >
-                  <h3 className="font-sans text-sm font-semibold text-solar-navy sm:col-span-4">
+                <div key={strength.title}>
+                  <h3 className="font-display text-base font-semibold text-charcoal">
                     {strength.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-solar-slate sm:col-span-8">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {strength.description}
                   </p>
                 </div>
               ))}
-            </div>
+            </Reveal>
 
-            <div className="mt-8">
+            <Reveal delay={0.34} className="mt-10">
               <Link
                 href="#quote"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-solar-navy transition-colors hover:text-solar-green"
+                className="group inline-flex items-center gap-2.5 font-display text-sm font-semibold text-forest transition-colors hover:text-forest-mid"
               >
-                Schedule a Site Consultation
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>Schedule an Engineering Consultation</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest text-solar-yellow transition-transform duration-200 group-hover:translate-x-1">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </Link>
-            </div>
+            </Reveal>
           </div>
         </div>
       </Container>

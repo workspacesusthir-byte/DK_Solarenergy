@@ -1,61 +1,88 @@
-import Image from "next/image";
-import type { WhyChooseUsContent } from "@/types/content";
+import { Cpu, ShieldCheck, TrendingDown, Wrench } from "lucide-react";
+import type { WhyChooseIcon, WhyChooseUsContent } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
 import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
+import { Reveal } from "@/components/animations/Reveal";
+import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
 
 interface WhyChooseUsSectionProps {
   content: WhyChooseUsContent;
 }
 
+const ICON_MAP: Record<WhyChooseIcon, typeof ShieldCheck> = {
+  shield: ShieldCheck,
+  cpu: Cpu,
+  trending: TrendingDown,
+  wrench: Wrench,
+};
+
 export function WhyChooseUsSection({ content }: WhyChooseUsSectionProps) {
   return (
-    <section className="bg-solar-navy py-20 text-white lg:py-28">
-      <Container>
-        <div className="grid items-stretch gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="flex flex-col justify-between lg:col-span-5">
+    <section className="relative overflow-hidden bg-charcoal py-24 text-white lg:py-36">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-forest/35 blur-[140px]"
+      />
+
+      <Container className="relative z-10">
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
             <SectionHeader
               eyebrow={content.eyebrow}
               headline={content.headline}
-              description={content.description}
               tone="dark"
             />
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="text-base leading-relaxed text-white/70 sm:text-lg">
+              {content.description}
+            </p>
+          </Reveal>
+        </div>
 
-            <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-solar-navy-soft lg:mt-10">
-              <Image
-                src={content.image.src}
-                alt={content.image.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+          {content.items.map((item, idx) => {
+            const Icon = ICON_MAP[item.icon];
+            return (
+              <Reveal key={item.title} delay={idx * 0.08}>
+                <div className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-charcoal-soft/85 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-solar-lime/40 lg:p-10">
+                  <div className="flex items-start justify-between gap-6">
+                    <div>
+                      <p className="font-display text-4xl font-semibold tabular-nums text-solar-yellow sm:text-5xl">
+                        <AnimatedCounter
+                          value={item.metric.value}
+                          prefix={item.metric.prefix}
+                          suffix={item.metric.suffix}
+                          decimals={item.metric.decimals}
+                        />
+                      </p>
+                      <p className="mt-1.5 text-xs font-medium tracking-wide text-solar-lime">
+                        {item.metricLabel}
+                      </p>
+                    </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-            {content.items.map((item) => (
-              <div
-                key={item.title}
-                className="flex flex-col justify-between rounded-xl border border-white/12 bg-solar-navy-soft/75 p-7 transition-colors duration-200 hover:border-solar-amber/45"
-              >
-                <div>
-                  <span className="font-sans text-xs font-semibold tabular-nums tracking-[0.14em] text-solar-amber">
-                    {item.index}
-                  </span>
-                  <h3 className="mt-4 font-serif text-xl font-semibold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    {item.description}
-                  </p>
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-forest/60 text-solar-yellow transition-colors duration-300 group-hover:bg-solar-yellow group-hover:text-forest-deep">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                  </div>
+
+                  <div className="mt-10 border-t border-white/10 pt-6">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-display text-xs font-semibold tabular-nums text-white/45">
+                        {item.index}
+                      </span>
+                      <h3 className="font-display text-2xl font-semibold text-white">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-white/70 sm:text-base">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-
-                <div
-                  aria-hidden="true"
-                  className="mt-8 h-px w-10 bg-solar-green"
-                />
-              </div>
-            ))}
-          </div>
+              </Reveal>
+            );
+          })}
         </div>
       </Container>
     </section>

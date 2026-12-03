@@ -14,17 +14,17 @@ export function Logo({ variant = "dark", className }: LogoProps) {
     <Link
       href="/#hero"
       className={cn(
-        "inline-flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solar-amber",
+        "group inline-flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solar-yellow",
         className
       )}
       aria-label="DK Solar & Energy Home"
     >
       <span
         className={cn(
-          "flex h-9 w-9 items-center justify-center rounded-lg transition-colors",
+          "flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:rotate-12",
           isLight
-            ? "bg-solar-amber text-solar-navy"
-            : "bg-solar-navy text-solar-amber"
+            ? "bg-solar-yellow text-forest-deep"
+            : "bg-forest text-solar-yellow"
         )}
       >
         <Sun className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
@@ -33,16 +33,16 @@ export function Logo({ variant = "dark", className }: LogoProps) {
       <span className="flex items-baseline gap-1.5">
         <span
           className={cn(
-            "font-serif text-xl font-bold tracking-tight transition-colors",
-            isLight ? "text-white" : "text-solar-navy"
+            "font-display text-xl font-bold tracking-tight transition-colors",
+            isLight ? "text-white" : "text-forest"
           )}
         >
           DK
         </span>
         <span
           className={cn(
-            "text-xs font-semibold tracking-[0.16em] uppercase transition-colors",
-            isLight ? "text-white/90" : "text-solar-navy/85"
+            "text-xs font-semibold tracking-[0.18em] uppercase transition-colors",
+            isLight ? "text-white/90" : "text-charcoal/85"
           )}
         >
           Solar &amp; Energy

@@ -8,18 +8,23 @@ export interface MediaAsset {
   alt: string;
 }
 
-export interface StatMetric {
-  value: string;
+export interface CounterMetric {
+  value: number;
+  suffix?: string;
+  prefix?: string;
+  decimals?: number;
   label: string;
+  detail?: string;
 }
 
 export interface HeroContent {
   kicker: string;
-  headline: string;
+  headlineTop: string;
+  headlineHighlight: string;
   supportingText: string;
   primaryCta: ActionLink;
   secondaryCta: ActionLink;
-  stats: StatMetric[];
+  floatingMetrics: CounterMetric[];
   image: MediaAsset;
 }
 
@@ -32,6 +37,12 @@ export interface AboutContent {
   eyebrow: string;
   headline: string;
   paragraphs: string[];
+  overlayStat: {
+    value: string;
+    label: string;
+    detail: string;
+  };
+  metrics: CounterMetric[];
   strengths: StrengthItem[];
   image: MediaAsset;
 }
@@ -53,8 +64,18 @@ export interface ServicesContent {
   items: ServiceItem[];
 }
 
+export type WhyChooseIcon = "shield" | "cpu" | "trending" | "wrench";
+
 export interface WhyChooseUsItem {
   index: string;
+  icon: WhyChooseIcon;
+  metric: {
+    value: number;
+    suffix?: string;
+    prefix?: string;
+    decimals?: number;
+  };
+  metricLabel: string;
   title: string;
   description: string;
 }
@@ -63,7 +84,6 @@ export interface WhyChooseUsContent {
   eyebrow: string;
   headline: string;
   description: string;
-  image: MediaAsset;
   items: WhyChooseUsItem[];
 }
 
@@ -91,6 +111,7 @@ export interface ProjectsContent {
 export interface ProcessStep {
   step: string;
   title: string;
+  duration: string;
   description: string;
   deliverable: string;
 }
@@ -109,12 +130,12 @@ export interface TestimonialItem {
   role: string;
   location: string;
   systemMeta: string;
+  savingsOutcome: string;
 }
 
 export interface TestimonialsContent {
   eyebrow: string;
   headline: string;
-  description: string;
   items: TestimonialItem[];
 }
 
@@ -124,6 +145,7 @@ export interface CtaContent {
   description: string;
   highlights: string[];
   ctaLabel: string;
+  backgroundImage: MediaAsset;
 }
 
 export interface HomePageContent {

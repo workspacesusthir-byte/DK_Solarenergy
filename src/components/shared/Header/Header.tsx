@@ -1,42 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { headerCta, mainNavigation } from "@/config/navigation";
 import { Logo } from "@/components/shared/Logo/Logo";
 import { Container } from "@/components/shared/Container/Container";
-import { prefersReducedMotion, registerGsapPlugins } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 36);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!headerRef.current || prefersReducedMotion()) return;
-    const { gsap } = registerGsapPlugins();
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        headerRef.current,
-        { y: -12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }
-      );
-    }, headerRef);
-
-    return () => ctx.revert();
   }, []);
 
   useEffect(() => {
@@ -49,19 +33,25 @@ export function Header() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  const isLightHeader = scrolled || mobileMenuOpen;
+
   return (
     <header
-      ref={headerRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-200",
-        scrolled || mobileMenuOpen
-          ? "border-b border-slate-200/80 bg-white/95 shadow-xs backdrop-blur-md"
-          : "border-b border-white/10 bg-solar-navy/35 backdrop-blur-sm"
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        isLightHeader
+          ? "border-b border-charcoal/8 bg-offwhite/92 backdrop-blur-xl"
+          : "border-b border-white/10 bg-forest-deep/25 backdrop-blur-md"
       )}
     >
       <Container>
-        <div className="flex h-20 items-center justify-between gap-8">
-          <Logo variant={scrolled || mobileMenuOpen ? "dark" : "light"} />
+        <div
+          className={cn(
+            "flex items-center justify-between gap-8 transition-all duration-300",
+            scrolled ? "h-18" : "h-22"
+          )}
+        >
+          <Logo variant={isLightHeader ? "dark" : "light"} />
 
           <nav
             aria-label="Primary Navigation"
@@ -72,10 +62,10 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100",
-                  scrolled
-                    ? "text-solar-navy/80 hover:text-solar-navy after:bg-solar-green"
-                    : "text-white/90 hover:text-white after:bg-solar-amber"
+                  "relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100",
+                  isLightHeader
+                    ? "text-charcoal/75 hover:text-forest after:bg-forest"
+                    : "text-white/85 hover:text-white after:bg-solar-yellow"
                 )}
               >
                 {item.label}
@@ -86,20 +76,24 @@ export function Header() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href={headerCta.href}
-              className="hidden items-center justify-center rounded-lg bg-solar-amber px-5 py-2.5 text-sm font-semibold text-solar-navy whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-solar-amber-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-amber sm:inline-flex"
+              className="group hidden items-center gap-2 rounded-full bg-solar-yellow px-5 py-2.5 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:inline-flex"
             >
-              {headerCta.label}
+              <span>{headerCta.label}</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </Link>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
               className={cn(
-                "inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors lg:hidden",
-                scrolled || mobileMenuOpen
-                  ? "text-solar-navy hover:bg-slate-100"
+                "inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors lg:hidden",
+                isLightHeader
+                  ? "text-forest hover:bg-charcoal/6"
                   : "text-white hover:bg-white/10"
               )}
             >
@@ -113,33 +107,42 @@ export function Header() {
         </div>
       </Container>
 
-      {mobileMenuOpen ? (
-        <div className="border-t border-slate-200 bg-white lg:hidden">
-          <Container className="py-5">
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-              {mainNavigation.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-3 text-base font-medium text-solar-navy transition-colors hover:bg-solar-mist"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <div className="mt-3 border-t border-slate-100 pt-4">
-                <Link
-                  href={headerCta.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center rounded-lg bg-solar-amber px-5 py-3 text-sm font-semibold text-solar-navy transition-colors hover:bg-solar-amber-hover"
-                >
-                  {headerCta.label}
-                </Link>
-              </div>
-            </nav>
-          </Container>
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {mobileMenuOpen ? (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="border-t border-charcoal/10 bg-offwhite lg:hidden"
+          >
+            <Container className="py-6">
+              <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+                {mainNavigation.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-xl px-3 py-3.5 font-display text-xl font-medium text-forest transition-colors hover:bg-forest/5"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <div className="mt-4 border-t border-charcoal/10 pt-5">
+                  <Link
+                    href={headerCta.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-colors hover:bg-solar-yellow-hover"
+                  >
+                    {headerCta.label}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </nav>
+            </Container>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }
