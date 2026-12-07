@@ -1,17 +1,12 @@
 export const siteConfig = {
   name: "DK Solar & Energy",
-  title: "DK Solar & Energy | Clean, Reliable Solar Power Solutions",
+  url: "https://dksolarenergy.in",
+  title: "Solar Panel Installation in Odisha | DK Solar & Energy",
   description:
-    "Modern residential, commercial, and industrial solar energy installations engineered for lower energy bills, lasting reliability, and a cleaner future.",
+    "Explore rooftop solar for homes and businesses across Odisha. Get clear guidance on residential, commercial, and industrial solar, plus PM Surya Ghar.",
   contact: {
     email: "hello@dksolarenergy.com",
   },
-  socials: [
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "YouTube", href: "https://youtube.com" },
-    { label: "X", href: "https://x.com" },
-  ],
   footerIntro:
-    "Helping homes and businesses in Odisha explore rooftop solar with clear information about system options, installation, and ongoing support.",
+    "Rooftop solar guidance for homes and businesses across Odisha.",
 } as const;

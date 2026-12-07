@@ -2,15 +2,16 @@ import type { FooterLinkGroup, NavItem } from "@/types/navigation";
 
 export const mainNavigation: NavItem[] = [
   { label: "Home", href: "/#hero" },
-  { label: "About Us", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Contact", href: "/#quote" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Solar Concepts", href: "/projects" },
+  { label: "Solar Schemes", href: "/government-schemes" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const headerCta: NavItem = {
-  label: "Get a Quote",
-  href: "/#quote",
+  label: "Solar Consultation",
+  href: "/contact",
 };
 
 export const footerLinkGroups: FooterLinkGroup[] = [
@@ -18,20 +19,20 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     title: "Quick Links",
     links: [
       { label: "Home", href: "/#hero" },
-      { label: "About Us", href: "/#about" },
-      { label: "Projects", href: "/#projects" },
+      { label: "About", href: "/about" },
+      { label: "Solar Concepts", href: "/projects" },
+      { label: "Solar Schemes", href: "/government-schemes" },
       { label: "How It Works", href: "/#process" },
-      { label: "Testimonials", href: "/#testimonials" },
       { label: "CMS Portal", href: "/cms" },
     ],
   },
   {
     title: "Services",
     links: [
-      { label: "Residential Solar Installation", href: "/#service-residential" },
-      { label: "Commercial Solar Solutions", href: "/#service-commercial" },
-      { label: "Industrial Solar Systems", href: "/#service-industrial" },
-      { label: "Solar Maintenance & Support", href: "/#service-maintenance" },
+      { label: "Residential Solar Installation", href: "/services#service-residential" },
+      { label: "Commercial Solar Solutions", href: "/services#service-commercial" },
+      { label: "Industrial Solar Systems", href: "/services#service-industrial" },
+      { label: "Solar Maintenance & Support", href: "/services#service-maintenance" },
     ],
   },
 ];

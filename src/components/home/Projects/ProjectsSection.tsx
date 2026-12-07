@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 
 interface ProjectsSectionProps {
   content: ProjectsContent;
+  quoteHref?: string;
 }
 
 const FILTER_OPTIONS: Array<"All" | ProjectCategory> = [
@@ -27,7 +28,10 @@ const FILTER_OPTIONS: Array<"All" | ProjectCategory> = [
   "Industrial",
 ];
 
-export function ProjectsSection({ content }: ProjectsSectionProps) {
+export function ProjectsSection({
+  content,
+  quoteHref = "/contact#quote",
+}: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
     "All"
   );
@@ -52,7 +56,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="bg-offwhite py-24 lg:py-36">
+    <section id="projects" className="scroll-mt-24 bg-offwhite py-24 lg:py-36">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
@@ -97,7 +101,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                       />
                     ) : null}
                     <span className="relative z-10">
-                      {category === "All" ? "All Works" : category}
+                      {category === "All" ? "All concepts" : category}
                     </span>
                   </button>
                 );
@@ -315,11 +319,11 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                     Close Preview
                   </button>
                   <Link
-                    href="#quote"
+                    href={quoteHref}
                     onClick={() => setSelectedProject(null)}
                     className="inline-flex items-center gap-2 rounded-full bg-solar-yellow px-6 py-3 text-sm font-semibold text-forest-deep transition-colors hover:bg-solar-yellow-hover"
                   >
-                    <span>Plan a Similar Project</span>
+                    <span>Plan for your property</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>

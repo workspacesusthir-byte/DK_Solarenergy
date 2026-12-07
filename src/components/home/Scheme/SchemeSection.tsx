@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { HomePageContent } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
 
@@ -52,6 +53,12 @@ export function SchemeSection({ content }: SchemeSectionProps) {
               >
                 {content.sourceLabel}
               </a>
+              <Link
+                href="/government-schemes"
+                className="text-sm text-white/65 underline decoration-white/25 underline-offset-4 transition-colors hover:text-solar-lime"
+              >
+                Odisha scheme guide
+              </Link>
             </div>
           </div>
 
@@ -73,7 +80,7 @@ export function SchemeSection({ content }: SchemeSectionProps) {
                 Government of India initiative
               </div>
               <div className="absolute right-5 bottom-5 left-5 rounded-2xl border border-white/20 bg-forest-deep/65 p-5 backdrop-blur-xl sm:right-7 sm:bottom-7 sm:left-7 sm:p-7">
-                <p className="odia-text text-sm text-solar-yellow">
+                <p lang="or" className="odia-text text-sm text-solar-yellow">
                   ଯୋଗ୍ୟ ଘର ପାଇଁ ଛାତ ସୌର ଶକ୍ତି
                 </p>
                 <p className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">

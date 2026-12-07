@@ -248,7 +248,7 @@ export function HeroSection({ content }: HeroSectionProps) {
         className="relative z-10 border-t border-white/15"
       >
         <Container className="flex items-center justify-between py-5 text-xs text-white/75">
-          <span className="odia-text text-sm text-white/85">
+          <span lang="or" className="odia-text text-sm text-white/85">
             ସୂର୍ଯ୍ୟରୁ ଶକ୍ତି, ଘରେ ଆଲୋକ
           </span>
           <Link

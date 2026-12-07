@@ -166,7 +166,7 @@ export function AboutSection({ content }: AboutSectionProps) {
               <div className="absolute top-5 left-5 z-10 rounded-full border border-white/30 bg-forest/45 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-md">
                 ODISHA · ROOFTOP SOLAR
               </div>
-              <p className="odia-text absolute right-5 bottom-5 z-10 rounded-full border border-white/20 bg-forest/75 px-4 py-2 text-sm text-solar-yellow backdrop-blur-md">
+              <p lang="or" className="odia-text absolute right-5 bottom-5 z-10 rounded-full border border-white/20 bg-forest/75 px-4 py-2 text-sm text-solar-yellow backdrop-blur-md">
                 ଆସନ୍ତୁ, ସୌର ଶକ୍ତି ଆପଣାନ୍ତୁ
               </p>
             </div>
@@ -203,10 +203,10 @@ export function AboutSection({ content }: AboutSectionProps) {
 
             <Reveal delay={0.34} className="mt-10">
               <Link
-                href="#quote"
+                href="/about"
                 className="group inline-flex items-center gap-2.5 font-display text-sm font-semibold text-forest transition-colors hover:text-forest-mid"
               >
-                <span>Talk to us about rooftop solar</span>
+                <span>Learn about our approach</span>
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest text-solar-yellow transition-transform duration-200 group-hover:translate-x-1">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>

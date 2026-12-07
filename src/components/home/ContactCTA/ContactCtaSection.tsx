@@ -32,7 +32,7 @@ const INITIAL_FORM_STATE: QuoteFormState = {
   email: "",
   phone: "",
   propertyType: "Residential Solar Installation",
-  monthlyBill: "₹5,000 – ₹10,000 / month",
+  monthlyBill: "",
 };
 
 export function ContactCtaSection({ content }: ContactCtaSectionProps) {
@@ -97,7 +97,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
   )}&body=${encodeURIComponent(emailBody)}`;
 
   return (
-    <section id="quote" className="bg-offwhite py-20 lg:py-28">
+    <section id="quote" className="scroll-mt-24 bg-offwhite py-20 lg:py-28">
       <Container>
         <div className="relative overflow-hidden rounded-[2rem] bg-forest-deep text-white">
           <Image
@@ -159,7 +159,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
             <Reveal delay={0.12} className="lg:col-span-6">
               <div className="rounded-3xl border border-white/15 bg-white p-7 text-charcoal shadow-2xl sm:p-9">
                 {submitted ? (
-                  <div className="py-6">
+                  <div className="py-6" role="status" aria-live="polite">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-solar-lime">
                       <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                     </div>
@@ -195,8 +195,9 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                         {content.ctaLabel}
                       </h3>
                       <p className="mt-1 text-sm text-muted">
-                        Tell us what you’re looking for and we’ll help you
-                        understand the next steps.
+                        Choose “Email your enquiry” to open a draft, review the
+                        details, and send it. This website does not transmit the
+                        form.
                       </p>
                     </div>
 
@@ -289,6 +290,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                           className="block text-xs font-semibold text-charcoal"
                         >
                           Average Monthly Electricity Bill
+                          {" "}(optional)
                         </label>
                         <select
                           id="quote-bill"
@@ -302,6 +304,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                           }
                           className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal focus:border-forest focus:bg-white focus:outline-none"
                         >
+                          <option value="">Select a range (optional)</option>
                           <option value="Under ₹5,000 / month">
                             Under ₹5,000 / month
                           </option>

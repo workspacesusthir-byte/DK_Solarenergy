@@ -24,12 +24,31 @@ const notoSansOriya = Noto_Sans_Oriya({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
+    siteName: siteConfig.name,
+    locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/hero/hero-solar-estate.jpg",
+        alt: "Rooftop solar panels on a modern home at golden hour",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: ["/images/hero/hero-solar-estate.jpg"],
   },
 };
 
@@ -40,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${spaceGrotesk.variable} ${manrope.variable} ${notoSansOriya.variable}`}
     >
       <body className="min-h-screen bg-offwhite font-sans text-charcoal antialiased selection:bg-solar-yellow/35 selection:text-forest">

@@ -2,14 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
 import { headerCta, mainNavigation } from "@/config/navigation";
 import { Logo } from "@/components/shared/Logo/Logo";
 import { Container } from "@/components/shared/Container/Container";
 import { cn } from "@/lib/utils";
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -33,7 +35,8 @@ export function Header() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const isLightHeader = scrolled || mobileMenuOpen;
+  const hasDarkHero = pathname === "/" || pathname === "/services";
+  const isLightHeader = scrolled || mobileMenuOpen || !hasDarkHero;
 
   return (
     <header
@@ -47,7 +50,7 @@ export function Header() {
       <Container>
         <div
           className={cn(
-            "flex items-center justify-between gap-8 transition-all duration-300",
+            "flex items-center justify-between gap-4 transition-all duration-300 xl:gap-8",
             scrolled ? "h-18" : "h-22"
           )}
         >
@@ -55,7 +58,7 @@ export function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-4 lg:flex xl:gap-8"
           >
             {mainNavigation.map((item) => (
               <Link
@@ -74,6 +77,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href={headerCta.href}
+              aria-label={headerCta.label}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-solar-yellow text-forest-deep transition-colors hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:hidden"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+            </Link>
             <Link
               href={headerCta.href}
               className="group hidden items-center gap-2 rounded-full bg-solar-yellow px-5 py-2.5 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:inline-flex"

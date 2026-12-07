@@ -3,10 +3,21 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { brand } from "@/config/brand";
 import { Container } from "@/components/shared/Container/Container";
+import { siteConfig } from "@/config/site";
 
 export const metadata = {
   title: "CMS Portal | DK Solar & Energy",
   description: "Content management workspace placeholder for DK Solar & Energy.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+  openGraph: {
+    title: "CMS Portal | DK Solar & Energy",
+    description: "Content management workspace placeholder for DK Solar & Energy.",
+    siteName: siteConfig.name,
+    type: "website",
+  },
 };
 
 export default function CmsPlaceholderPage() {

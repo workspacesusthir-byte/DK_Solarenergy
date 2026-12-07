@@ -8,13 +8,17 @@ import { Reveal } from "@/components/animations/Reveal";
 
 interface ServicesSectionProps {
   content: ServicesContent;
+  quoteHref?: string;
 }
 
-export function ServicesSection({ content }: ServicesSectionProps) {
+export function ServicesSection({
+  content,
+  quoteHref = "/contact#quote",
+}: ServicesSectionProps) {
   const [residential, commercial, industrial, maintenance] = content.items;
 
   return (
-    <section id="services" className="bg-white py-24 lg:py-36">
+    <section id="services" className="scroll-mt-24 bg-white py-24 lg:py-36">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
@@ -27,10 +31,10 @@ export function ServicesSection({ content }: ServicesSectionProps) {
 
           <Reveal delay={0.1}>
             <Link
-              href="#quote"
+              href={quoteHref}
               className="group inline-flex items-center gap-2.5 rounded-full border border-charcoal/15 px-6 py-3 text-sm font-semibold text-charcoal whitespace-nowrap shrink-0 transition-all duration-200 hover:border-forest hover:bg-forest hover:text-white"
             >
-              <span>Request Tailored Proposal</span>
+              <span>Discuss your site</span>
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
@@ -47,7 +51,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
               <article
                 id={residential.id}
                 data-home-gsap-reveal
-                className="group relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-3xl bg-forest-deep p-8 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-10 lg:min-h-[540px]"
+                className="group relative flex min-h-[480px] scroll-mt-28 flex-col justify-end overflow-hidden rounded-3xl bg-forest-deep p-8 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-10 lg:min-h-[540px]"
               >
                 <Image
                   src={residential.image.src}
@@ -77,10 +81,10 @@ export function ServicesSection({ content }: ServicesSectionProps) {
                       {residential.highlights[0]} · {residential.highlights[1]}
                     </span>
                     <Link
-                      href={`/?service=${encodeURIComponent(residential.serviceType)}#quote`}
+                      href={`/contact?service=${encodeURIComponent(residential.serviceType)}#quote`}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-solar-yellow transition-colors hover:text-white"
                     >
-                      <span>Explore Residential</span>
+                      <span>Plan home solar</span>
                       <ArrowUpRight
                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
@@ -98,7 +102,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
               <article
                 id={commercial.id}
                 data-home-gsap-reveal
-                className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-forest p-7 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-8"
+                className="group flex h-full scroll-mt-28 flex-col justify-between overflow-hidden rounded-3xl bg-forest p-7 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-8"
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-forest-deep">
@@ -124,10 +128,10 @@ export function ServicesSection({ content }: ServicesSectionProps) {
 
                 <div className="mt-7 border-t border-white/12 pt-5">
                   <Link
-                    href={`/?service=${encodeURIComponent(commercial.serviceType)}#quote`}
+                    href={`/contact?service=${encodeURIComponent(commercial.serviceType)}#quote`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-solar-yellow transition-colors hover:text-white"
                   >
-                    <span>Request Commercial Audit</span>
+                    <span>Discuss a commercial site</span>
                     <ArrowUpRight
                       className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       aria-hidden="true"
@@ -144,7 +148,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
               <article
                 id={industrial.id}
                 data-home-gsap-reveal
-                className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-offwhite p-7 text-charcoal transition-transform duration-300 hover:-translate-y-1 sm:p-8"
+                className="group flex h-full scroll-mt-28 flex-col justify-between overflow-hidden rounded-3xl bg-offwhite p-7 text-charcoal transition-transform duration-300 hover:-translate-y-1 sm:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -152,8 +156,8 @@ export function ServicesSection({ content }: ServicesSectionProps) {
                       {industrial.index} · UTILITY &amp; INDUSTRIAL
                     </span>
                     <Link
-                      href={`/?service=${encodeURIComponent(industrial.serviceType)}#quote`}
-                      aria-label={`Request quote for ${industrial.title}`}
+                      href={`/contact?service=${encodeURIComponent(industrial.serviceType)}#quote`}
+                      aria-label={`Discuss ${industrial.title}`}
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-forest transition-all duration-200 group-hover:bg-forest group-hover:text-solar-yellow"
                     >
                       <ArrowUpRight
@@ -205,7 +209,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
               <article
                 id={maintenance.id}
                 data-home-gsap-reveal
-                className="group grid h-full overflow-hidden rounded-3xl bg-charcoal text-white transition-transform duration-300 hover:-translate-y-1 sm:grid-cols-12"
+                className="group grid h-full scroll-mt-28 overflow-hidden rounded-3xl bg-charcoal text-white transition-transform duration-300 hover:-translate-y-1 sm:grid-cols-12"
               >
                 <div className="flex flex-col justify-between p-8 sm:col-span-7 sm:p-10">
                   <div>
@@ -237,10 +241,10 @@ export function ServicesSection({ content }: ServicesSectionProps) {
 
                   <div className="mt-8 border-t border-white/10 pt-5">
                     <Link
-                      href={`/?service=${encodeURIComponent(maintenance.serviceType)}#quote`}
+                      href={`/contact?service=${encodeURIComponent(maintenance.serviceType)}#quote`}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-solar-yellow transition-colors hover:text-white"
                     >
-                      <span>Schedule Performance Audit</span>
+                      <span>Ask about system care</span>
                       <ArrowUpRight
                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"

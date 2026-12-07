@@ -1,0 +1,134 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ImageReveal } from "@/components/animations/ImageReveal";
+import { Reveal } from "@/components/animations/Reveal";
+import { ProjectsSection } from "@/components/home/Projects/ProjectsSection";
+import { Container } from "@/components/shared/Container/Container";
+import { homeContent } from "@/data/home";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata = createPageMetadata({
+  title: "Solar Project Concepts for Odisha | DK Solar & Energy",
+  description:
+    "Browse illustrative residential, commercial, and industrial solar concepts. These are design examples, not completed DK Solar customer installations.",
+  path: "/projects",
+  image: homeContent.projects.items[0].image.src,
+  imageAlt: homeContent.projects.items[0].image.alt,
+});
+
+export default function ProjectsPage() {
+  const { projects } = homeContent;
+
+  return (
+    <>
+      <section className="overflow-hidden bg-[#F0EDE3] pt-32 pb-16 sm:pt-36 lg:pt-40 lg:pb-24">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="lg:col-span-5">
+              <p className="text-xs font-semibold tracking-[0.18em] text-forest uppercase">
+                Solar concepts · Odisha
+              </p>
+              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.04] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
+                Every solar plan{" "}
+                <span className="text-forest-mid">starts with a site.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                Browse residential, commercial, and industrial concepts. These
+                are visual examples—not completed DK Solar installations.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <Link
+                  href="#projects"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-forest-mid"
+                >
+                  <span>Explore the concepts</span>
+                  <ArrowDown
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link
+                  href="/contact#quote"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-forest-mid"
+                >
+                  <span>Discuss your property</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <p lang="or" className="odia-text mt-7 text-sm text-forest">
+                ଆଜିର ସୌର ଶକ୍ତି, ଆସନ୍ତାକାଲିର ସଞ୍ଚୟ।
+              </p>
+            </Reveal>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 lg:col-span-7">
+              {projects.items.slice(0, 3).map((project, index) => (
+                <ImageReveal
+                  key={project.id}
+                  className={`relative ${
+                    index === 0
+                      ? "min-h-[18rem] sm:col-span-7 sm:row-span-2 sm:min-h-[30rem]"
+                      : "aspect-[16/9] sm:col-span-5 sm:aspect-[4/3]"
+                  } overflow-hidden rounded-2xl bg-forest`}
+                >
+                  <Image
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    fill
+                    priority={index === 0}
+                    sizes={
+                      index === 0
+                        ? "(max-width: 1024px) 58vw, 34vw"
+                        : "(max-width: 1024px) 42vw, 24vw"
+                    }
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-transparent to-transparent"
+                  />
+                  <p className="absolute right-3 bottom-3 left-3 text-xs font-semibold text-white sm:right-4 sm:bottom-4 sm:left-4">
+                    {project.category} concept
+                  </p>
+                </ImageReveal>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <ProjectsSection content={projects} quoteHref="/contact#quote" />
+
+      <section className="bg-white py-16 sm:py-20">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-offwhite p-8 sm:p-10 lg:flex-row lg:items-center lg:p-12">
+            <Reveal className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-[0.18em] text-forest uppercase">
+                Your site is unique
+              </p>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-charcoal sm:text-4xl">
+                Let’s talk about what may work for your property.
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+                Roof conditions, energy use, and utility requirements all
+                matter. Start with a conversation about your needs.
+              </p>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <Link
+                href="/contact#quote"
+                className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-colors hover:bg-solar-yellow-hover"
+              >
+                <span>Request a consultation</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}

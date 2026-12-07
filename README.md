@@ -78,4 +78,9 @@ Next.js App Router foundation for the **DK Solar & Energy** corporate website, b
 ## Routes
 
 - `/` — Public website homepage foundation
+- `/about` — About DK Solar & Energy
+- `/services` — Residential, commercial, industrial, and maintenance services
+- `/projects` — Illustrative solar project concepts
+- `/government-schemes` — Official solar support pathways for Odisha
+- `/contact` — Solar consultation contact form
 - `/cms` — CMS workspace placeholder for future phases

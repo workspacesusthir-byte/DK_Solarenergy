@@ -2,74 +2,78 @@ import type { HomePageContent } from "@/types/content";
 
 export const homeContent: HomePageContent = {
   hero: {
-    kicker: "Solar energy for homes and businesses across Odisha",
-    headlineTop: "Turn Sunlight Into",
-    headlineHighlight: "Everyday Power.",
+    kicker: "Residential and commercial rooftop solar · Odisha",
+    headlineTop: "Solar for your roof,",
+    headlineHighlight: "planned around you.",
     supportingText:
-      "Explore rooftop solar designed around your property, your electricity use, and a cleaner energy future.",
+      "Understand your rooftop options, site requirements, and installation steps before you decide.",
     primaryCta: {
-      label: "Get a Free Quote",
-      href: "#quote",
+      label: "Get a Solar Consultation",
+      href: "/contact#quote",
     },
     secondaryCta: {
-      label: "Explore Our Solutions",
-      href: "#services",
+      label: "Explore Solar Services",
+      href: "/services",
     },
     floatingHighlights: [
       {
-        label: "For Odisha homes",
-        detail: "Understand rooftop solar options for your household.",
+        label: "For homeowners",
+        detail: "Options shaped around your roof and energy use.",
       },
       {
-        label: "Local guidance",
-        detail: "Get help navigating the solar installation process.",
+        label: "For businesses",
+        detail: "Start with site conditions and power needs.",
       },
     ],
     image: {
       src: "/images/hero/hero-solar-estate.jpg",
-      alt: "Solar panels on a rooftop beneath the evening sun",
+      alt: "Rooftop solar panels on a modern home at golden hour",
     },
   },
   about: {
-    eyebrow: "About DK Solar & Energy · Odisha",
-    headline: "Turn Sunlight Into Savings.",
+    eyebrow: "DK Solar & Energy · Odisha",
+    headline: "Solar decisions, made clearer.",
     paragraphs: [
-      "DK Solar helps households and businesses in Odisha explore rooftop solar that fits their building, energy needs, and budget.",
-      "From understanding system options to navigating installation steps, our team makes the move to cleaner energy clearer. Any bill reduction depends on your system, usage, tariff, and operating conditions.",
+      "DK Solar & Energy helps homeowners and businesses across Odisha explore rooftop solar—from site requirements to installation planning.",
+      "Every property and electricity profile is different. We explain the options, practical steps, and relevant scheme requirements before you decide.",
     ],
+    mission:
+      "Make rooftop solar easier to understand with clear, property-specific guidance.",
+    vision:
+      "Help more Odisha homes and businesses assess solar with confidence and realistic expectations.",
     strengths: [
       {
-        title: "Designed for your property",
+        title: "Start with your property",
         description:
-          "Start with your roof, electricity use, and priorities before comparing suitable solar options.",
+          "Review roof conditions, electricity use, and priorities before comparing system options.",
       },
       {
-        title: "Guidance through the process",
+        title: "Know what comes next",
         description:
-          "Get clear information about installation steps, utility coordination, and scheme requirements.",
+          "Understand installation, utility coordination, and which scheme questions to verify.",
       },
     ],
     image: {
       src: "/images/projects/project-stone-pavilion.jpg",
-      alt: "Illustration of a home illuminated by sunlight and rooftop solar",
+      alt: "Illustrative rooftop solar concept on a modern home",
     },
   },
   services: {
-    eyebrow: "Our Services",
-    headline: "Solar solutions for the way Odisha works.",
+    eyebrow: "Residential · Commercial · Industrial",
+    headline: "Solar options for homes and businesses.",
     description:
-      "Explore rooftop solar for homes, commercial properties, and industrial facilities, with support shaped around each site.",
+      "Start with the building, the electricity use, and the practical requirements of each site.",
     items: [
       {
         id: "service-residential",
         index: "01",
         title: "Residential Solar Installation",
         description:
-          "Explore rooftop solar options for Odisha households, based on roof conditions, electricity use, and your goals.",
+          "Explore a rooftop system planned around your roof, household electricity use, and goals.",
         highlights: [
-          "Discuss your roof and household electricity use",
-          "Compare suitable system configurations",
-          "Understand utility and scheme steps",
+          "Review roof and shade conditions",
+          "Compare suitable system options",
+          "Check utility and scheme requirements",
         ],
         serviceType: "Residential Solar Installation",
         image: {
@@ -82,11 +86,11 @@ export const homeContent: HomePageContent = {
         index: "02",
         title: "Commercial Solar Solutions",
         description:
-          "Consider rooftop solar for offices, shops, institutions, and other commercial properties.",
+          "Explore rooftop solar for offices, shops, and other commercial properties.",
         highlights: [
-          "Review site and daytime energy needs",
-          "Explore rooftop system options",
-          "Plan installation around operations",
+          "Review roof space and power use",
+          "Plan around business operations",
+          "Understand site requirements",
         ],
         serviceType: "Commercial Solar Solutions",
         image: {
@@ -99,11 +103,11 @@ export const homeContent: HomePageContent = {
         index: "03",
         title: "Industrial Solar Systems",
         description:
-          "Assess solar possibilities for industrial facilities and larger energy requirements.",
+          "Assess solar options for facilities with larger and more complex energy needs.",
         highlights: [
-          "Review roof or available-site conditions",
+          "Review roof or site conditions",
           "Discuss load profile and system sizing",
-          "Plan utility coordination requirements",
+          "Check utility coordination needs",
         ],
         serviceType: "Industrial Solar Systems",
         image: {
@@ -116,11 +120,11 @@ export const homeContent: HomePageContent = {
         index: "04",
         title: "Solar Maintenance and Support",
         description:
-          "Get assistance understanding ongoing care and support needs for a rooftop solar system.",
+          "Ask about ongoing care for an existing rooftop solar system.",
         highlights: [
-          "Discuss system operation and upkeep",
-          "Understand product warranty terms",
-          "Ask about service and support options",
+          "Review operation and upkeep",
+          "Check product warranty terms",
+          "Confirm service scope and availability",
         ],
         serviceType: "Solar Maintenance and Support",
         image: {
@@ -131,53 +135,53 @@ export const homeContent: HomePageContent = {
     ],
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    headline: "A clearer path to solar.",
+    eyebrow: "Why DK Solar",
+    headline: "Make the decision with clearer information.",
     description:
-      "Choosing solar is a significant decision. We focus on clear information, careful planning, and support through each step.",
+      "Solar works best when the system, property, and expectations are considered together.",
     items: [
       {
         index: "01",
         icon: "shield",
-        title: "Local guidance",
+        title: "Odisha-focused guidance",
         description:
-          "Speak with a team focused on solar options for Odisha homes and businesses.",
+          "Explore rooftop solar options with Odisha homes and businesses in mind.",
       },
       {
         index: "02",
         icon: "cpu",
-        title: "Thoughtful system choices",
+        title: "Site-specific planning",
         description:
-          "Compare system components and warranties using the product information provided for your proposal.",
+          "Compare system options against roof conditions, electricity use, and product information.",
       },
       {
         index: "03",
         icon: "trending",
-        title: "Transparent expectations",
+        title: "Clear expectations",
         description:
-          "Savings vary with system size, energy use, tariffs, weather, and scheme eligibility; ask for assumptions behind any estimate.",
+          "Ask how usage, tariffs, weather, and scheme rules affect any estimate.",
       },
       {
         index: "04",
         icon: "wrench",
-        title: "Support beyond selection",
+        title: "Practical next steps",
         description:
-          "Get help understanding installation coordination, operating needs, and available support options.",
+          "Understand installation coordination, system care, and available support options.",
       },
     ],
   },
   projects: {
-    eyebrow: "Solar possibilities",
-    headline: "Ideas for homes and businesses.",
+    eyebrow: "Illustrative solar concepts",
+    headline: "See what solar planning can consider.",
     description:
-      "Illustrative concepts show how solar can suit different properties. These visuals are not completed DK Solar projects or customer case studies.",
+      "These visuals are design concepts, not completed DK Solar installations or customer case studies.",
     items: [
       {
         id: "proj-hillside-estate",
         title: "Rooftop solar for a home",
         category: "Residential",
         summary:
-          "A concept for integrating rooftop modules with a residential property. Final design depends on the roof, shading, and household requirements.",
+          "A residential concept shaped by roof area, shade, and household electricity use.",
         scope: [
           "Review roof area and shading",
           "Discuss household energy use",
@@ -193,7 +197,7 @@ export const homeContent: HomePageContent = {
         title: "Solar for a commercial roof",
         category: "Commercial",
         summary:
-          "An illustrative commercial rooftop concept. Actual feasibility depends on site conditions, energy use, and utility requirements.",
+          "A commercial concept for discussing roof space, daytime demand, and site requirements.",
         scope: [
           "Review available roof space",
           "Understand site load profile",
@@ -209,7 +213,7 @@ export const homeContent: HomePageContent = {
         title: "Solar for a family home",
         category: "Residential",
         summary:
-          "A second residential concept illustrating how a rooftop system could be planned around a home's layout and energy needs.",
+          "A second home concept showing how layout and energy needs shape a solar plan.",
         scope: [
           "Review roof structure and orientation",
           "Discuss current and future energy use",
@@ -225,7 +229,7 @@ export const homeContent: HomePageContent = {
         title: "Solar for an industrial facility",
         category: "Industrial",
         summary:
-          "An industrial solar concept for discussion. Engineering, system size, and performance must be determined for each facility.",
+          "An industrial concept for early discussion; engineering and system sizing are site-specific.",
         scope: [
           "Review roof or land availability",
           "Assess facility energy requirements",
@@ -239,42 +243,42 @@ export const homeContent: HomePageContent = {
     ],
   },
   process: {
-    eyebrow: "How It Works",
-    headline: "From First Conversation to Clean Power.",
+    eyebrow: "The process",
+    headline: "Four steps from enquiry to handover.",
     description:
-      "A straightforward overview of the conversations and checks involved in planning a rooftop solar installation.",
+      "The sequence is straightforward. Site conditions, approvals, and timelines vary by project.",
     steps: [
       {
         step: "01",
-        title: "Consultation",
-        duration: "Start with a conversation",
+        title: "Discuss your needs",
+        duration: "First conversation",
         description:
-          "Share your property details, electricity use, and priorities so suitable options can be discussed.",
-        deliverable: "Understand your requirements",
+          "Share your property type, electricity use, and priorities.",
+        deliverable: "Clarify the brief",
       },
       {
         step: "02",
-        title: "Site Assessment",
-        duration: "Site-specific",
+        title: "Review the site",
+        duration: "Before a proposal",
         description:
-          "Review roof conditions, shading, electrical setup, and utility requirements before finalizing a proposal.",
-        deliverable: "Review site requirements",
+          "Check roof, shade, electrical, and utility requirements.",
+        deliverable: "Identify site needs",
       },
       {
         step: "03",
-        title: "Installation",
+        title: "Plan installation",
         duration: "After approvals",
         description:
-          "Installation planning follows the agreed design, applicable approvals, and product requirements.",
-        deliverable: "Coordinate the installation",
+          "Coordinate the agreed system design with applicable approvals.",
+        deliverable: "Prepare for installation",
       },
       {
         step: "04",
-        title: "Activation & Support",
+        title: "Handover and support",
         duration: "After installation",
         description:
-          "Understand system operation, applicable warranty terms, and the support available for your installation.",
-        deliverable: "Know what comes next",
+          "Review system operation, warranty terms, and available support.",
+        deliverable: "Know how to proceed",
       },
     ],
   },
@@ -285,30 +289,30 @@ export const homeContent: HomePageContent = {
   },
   scheme: {
     eyebrow: "PM Surya Ghar · Official Government Scheme",
-    headline: "Explore rooftop solar under PM Surya Ghar.",
+    headline: "Check PM Surya Ghar before planning rooftop solar.",
     description:
-      "PM Surya Ghar: Muft Bijli Yojana is a Government of India initiative supporting eligible households in adopting rooftop solar. Subsidy assistance, eligibility, application steps, and availability are governed by current official scheme rules.",
+      "Eligible households may receive central financial assistance under current scheme rules. Check household requirements, vendor guidance, and application steps on the official portal.",
     points: [
-      "Check the latest eligibility and application guidance on the official portal.",
-      "Review current subsidy terms there; assistance is subject to eligibility and applicable rules.",
-      "DK Solar can help you understand the installation steps and questions to ask before proceeding.",
+      "Confirm eligibility and current application details on the official portal.",
+      "Review vendor, installation, and documentation requirements before proceeding.",
+      "DK Solar can discuss installation; the government decides scheme eligibility and assistance.",
     ],
-    ctaLabel: "Explore PM Surya Ghar Scheme",
+    ctaLabel: "Check the official scheme",
     ctaHref: "https://pmsuryaghar.gov.in/",
     sourceLabel: "Official National Portal for Rooftop Solar",
     sourceHref: "https://pmsuryaghar.gov.in/",
   },
   cta: {
     eyebrow: "Solar in Odisha",
-    headline: "Let’s explore solar for your property.",
+    headline: "Start with your property and power needs.",
     description:
-      "Tell us a little about your property and energy needs. We’ll help you understand the next steps for exploring solar.",
+      "Share a few details to prepare an email for DK Solar. Review it and send it from your email app.",
     highlights: [
       "Discuss rooftop options for your property",
       "Understand installation and utility steps",
-      "Ask about PM Surya Ghar scheme guidance",
+      "Ask which scheme requirements to verify",
     ],
-    ctaLabel: "Request a Solar Consultation",
+    ctaLabel: "Prepare your enquiry",
     backgroundImage: {
       src: "/images/solar-panels/industrial-solar.jpg",
       alt: "Solar panels in warm evening light",

@@ -40,6 +40,8 @@ export interface AboutContent {
   eyebrow: string;
   headline: string;
   paragraphs: string[];
+  mission: string;
+  vision: string;
   strengths: StrengthItem[];
   image: MediaAsset;
 }

@@ -106,7 +106,7 @@ export function SolarTransformationSection({
             </span>
             <div className="absolute right-5 bottom-5 left-5 z-20 flex items-end justify-between gap-5 sm:right-8 sm:bottom-8 sm:left-8">
               <div className="max-w-lg">
-                <p className="odia-text text-sm text-solar-yellow">
+                <p lang="or" className="odia-text text-sm text-solar-yellow">
                   ଘରେ ଘରେ ସୌର ଶକ୍ତି
                 </p>
                 <p className="mt-2 font-display text-xl font-semibold text-white sm:text-3xl">

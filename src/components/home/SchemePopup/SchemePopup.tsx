@@ -19,7 +19,7 @@ export function SchemePopup() {
     const timer = window.setTimeout(() => {
       sessionStorage.setItem(POPUP_SEEN_KEY, "true");
       setIsOpen(true);
-    }, 1400);
+    }, 18000);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -125,7 +125,7 @@ export function SchemePopup() {
           </p>
 
           <div className="mt-6 rounded-2xl border border-forest/10 bg-white/75 p-4">
-            <p className="odia-text text-sm font-medium text-forest">
+            <p lang="or" className="odia-text text-sm font-medium text-forest">
               ସୂର୍ଯ୍ୟରୁ ଶକ୍ତି, ଘରେ ଆଲୋକ
             </p>
             <p className="mt-1.5 text-xs leading-relaxed text-charcoal/60">

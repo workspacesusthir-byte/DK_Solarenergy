@@ -17,15 +17,15 @@ export function Footer() {
             <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Solar for Odisha.
               <br />
-              <span className="text-white/55">Guidance for your home.</span>
+              <span className="text-white/55">Guidance for every property.</span>
             </h2>
           </div>
 
           <Link
-            href="/#quote"
+            href="/contact"
             className="group inline-flex items-center gap-3 rounded-full bg-solar-yellow px-7 py-4 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-solar-yellow-hover"
           >
-            <span>Start Your Solar Assessment</span>
+            <span>Talk to Our Solar Team</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
@@ -39,23 +39,6 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               {siteConfig.footerIntro}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-              {siteConfig.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-1 text-xs font-medium text-white/75 transition-colors hover:text-solar-yellow"
-                >
-                  {social.label}
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
-            </div>
           </div>
 
           {footerLinkGroups.map((group) => (
@@ -107,8 +90,8 @@ export function Footer() {
             reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/#quote" className="transition-colors hover:text-white">
-              Free Quote
+            <Link href="/contact" className="transition-colors hover:text-white">
+              Solar Consultation
             </Link>
             <Link href="/cms" className="transition-colors hover:text-white">
               CMS Portal

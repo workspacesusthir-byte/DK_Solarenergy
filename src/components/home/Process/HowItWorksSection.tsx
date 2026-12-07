@@ -72,11 +72,12 @@ export function HowItWorksSection({ content }: HowItWorksSectionProps) {
                     data-home-gsap-reveal
                     role="button"
                     tabIndex={0}
+                    aria-pressed={isActive}
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => setActiveIndex(index)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
                         setActiveIndex(index);
                       }
                     }}
