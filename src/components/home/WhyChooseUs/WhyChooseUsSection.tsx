@@ -3,7 +3,6 @@ import type { WhyChooseIcon, WhyChooseUsContent } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
 import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
 import { Reveal } from "@/components/animations/Reveal";
-import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
 
 interface WhyChooseUsSectionProps {
   content: WhyChooseUsContent;
@@ -45,36 +44,23 @@ export function WhyChooseUsSection({ content }: WhyChooseUsSectionProps) {
             const Icon = ICON_MAP[item.icon];
             return (
               <Reveal key={item.title} delay={idx * 0.08}>
-                <div className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-charcoal-soft/85 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-solar-lime/40 lg:p-10">
-                  <div className="flex items-start justify-between gap-6">
-                    <div>
-                      <p className="font-display text-4xl font-semibold tabular-nums text-solar-yellow sm:text-5xl">
-                        <AnimatedCounter
-                          value={item.metric.value}
-                          prefix={item.metric.prefix}
-                          suffix={item.metric.suffix}
-                          decimals={item.metric.decimals}
-                        />
-                      </p>
-                      <p className="mt-1.5 text-xs font-medium tracking-wide text-solar-lime">
-                        {item.metricLabel}
-                      </p>
-                    </div>
-
+                <div
+                  data-home-gsap-reveal
+                  className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-charcoal-soft/85 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-solar-lime/40 lg:p-10"
+                >
+                  <div className="flex items-center justify-between gap-6">
+                    <span className="font-display text-xs font-semibold tracking-[0.18em] text-solar-lime">
+                      {item.index} · ODISHA
+                    </span>
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-forest/60 text-solar-yellow transition-colors duration-300 group-hover:bg-solar-yellow group-hover:text-forest-deep">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                   </div>
 
                   <div className="mt-10 border-t border-white/10 pt-6">
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-display text-xs font-semibold tabular-nums text-white/45">
-                        {item.index}
-                      </span>
-                      <h3 className="font-display text-2xl font-semibold text-white">
-                        {item.title}
-                      </h3>
-                    </div>
+                    <h3 className="font-display text-2xl font-semibold text-white">
+                      {item.title}
+                    </h3>
                     <p className="mt-3 text-sm leading-relaxed text-white/70 sm:text-base">
                       {item.description}
                     </p>

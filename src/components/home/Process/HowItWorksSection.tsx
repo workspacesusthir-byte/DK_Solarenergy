@@ -69,6 +69,7 @@ export function HowItWorksSection({ content }: HowItWorksSectionProps) {
               <li key={step.step} className="list-none">
                 <Reveal delay={index * 0.08} className="h-full">
                   <div
+                    data-home-gsap-reveal
                     role="button"
                     tabIndex={0}
                     onMouseEnter={() => setActiveIndex(index)}

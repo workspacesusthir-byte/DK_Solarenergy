@@ -2,11 +2,11 @@ import type { HomePageContent } from "@/types/content";
 
 export const homeContent: HomePageContent = {
   hero: {
-    kicker: "Next-Generation Solar Engineering · Residential, Commercial & Industrial",
-    headlineTop: "Powering Tomorrow With",
-    headlineHighlight: "Pure Sunlight.",
+    kicker: "Solar energy for homes and businesses across Odisha",
+    headlineTop: "Turn Sunlight Into",
+    headlineHighlight: "Everyday Power.",
     supportingText:
-      "Architectural solar installations engineered for radical energy savings, resilient storage, and effortless decades-long performance.",
+      "Explore rooftop solar designed around your property, your electricity use, and a cleaner energy future.",
     primaryCta: {
       label: "Get a Free Quote",
       href: "#quote",
@@ -15,76 +15,61 @@ export const homeContent: HomePageContent = {
       label: "Explore Our Solutions",
       href: "#services",
     },
-    floatingMetrics: [
+    floatingHighlights: [
       {
-        value: 2400,
-        suffix: "+",
-        label: "Installations Delivered",
-        detail: "Across residential estates & industrial campuses",
+        label: "For Odisha homes",
+        detail: "Understand rooftop solar options for your household.",
       },
       {
-        value: 48.6,
-        suffix: " MW",
-        decimals: 1,
-        label: "Clean Capacity Active",
-        detail: "Live fleet telemetry at 99.4% uptime",
+        label: "Local guidance",
+        detail: "Get help navigating the solar installation process.",
       },
     ],
     image: {
       src: "/images/hero/hero-solar-estate.jpg",
-      alt: "Architectural solar panel installation integrated onto a modern timber-and-stone estate overlooking green hills at golden hour",
+      alt: "Solar panels on a rooftop beneath the evening sun",
     },
   },
   about: {
-    eyebrow: "About DK Solar & Energy",
-    headline: "Architectural Solar Systems Built Around Real Physics, Not Guesswork.",
+    eyebrow: "About DK Solar & Energy · Odisha",
+    headline: "Turn Sunlight Into Savings.",
     paragraphs: [
-      "DK Solar & Energy unites structural engineering, precision photovoltaic design, and white-glove installation for homeowners and enterprise operators who demand lasting energy independence.",
-      "Every project starts with satellite irradiance mapping, structural load verification, and conservative yield modeling—so your array looks intentional on your roofline and performs beyond expectations for 25+ years.",
-    ],
-    overlayStat: {
-      value: "25-Year",
-      label: "Output & Workmanship Assurance",
-      detail: "Tier-1 N-type monocrystalline modules paired with continuous fleet diagnostics.",
-    },
-    metrics: [
-      { value: 2400, suffix: "+", label: "Completed Arrays" },
-      { value: 48, suffix: " MW", label: "Clean Capacity" },
-      { value: 18, suffix: "+", label: "Years Engineering" },
+      "DK Solar helps households and businesses in Odisha explore rooftop solar that fits their building, energy needs, and budget.",
+      "From understanding system options to navigating installation steps, our team makes the move to cleaner energy clearer. Any bill reduction depends on your system, usage, tariff, and operating conditions.",
     ],
     strengths: [
       {
-        title: "In-House Master Engineers",
+        title: "Designed for your property",
         description:
-          "Licensed solar architects and master electricians handle design, permitting, and grid interconnection end to end.",
+          "Start with your roof, electricity use, and priorities before comparing suitable solar options.",
       },
       {
-        title: "Clean Architectural Integration",
+        title: "Guidance through the process",
         description:
-          "Concealed conduit runs, flush low-profile racking, and matte all-black modules tailored to contemporary facades.",
+          "Get clear information about installation steps, utility coordination, and scheme requirements.",
       },
     ],
     image: {
       src: "/images/projects/project-stone-pavilion.jpg",
-      alt: "Modern limestone and timber residence featuring flush-mounted black rooftop solar panels in warm sunlight",
+      alt: "Illustration of a home illuminated by sunlight and rooftop solar",
     },
   },
   services: {
     eyebrow: "Our Services",
-    headline: "Precision Solar Architecture at Every Scale.",
+    headline: "Solar solutions for the way Odisha works.",
     description:
-      "Four specialized divisions engineered around distinct building envelopes, load profiles, and long-term capital efficiency.",
+      "Explore rooftop solar for homes, commercial properties, and industrial facilities, with support shaped around each site.",
     items: [
       {
         id: "service-residential",
         index: "01",
         title: "Residential Solar Installation",
         description:
-          "Flush all-black rooftop arrays paired with intelligent home battery storage and EV charging—engineered to erase up to 85% of monthly utility bills.",
+          "Explore rooftop solar options for Odisha households, based on roof conditions, electricity use, and your goals.",
         highlights: [
-          "3D shade and azimuth yield simulation",
-          "Whole-home battery backup & EV integration",
-          "End-to-end permitting and utility approval",
+          "Discuss your roof and household electricity use",
+          "Compare suitable system configurations",
+          "Understand utility and scheme steps",
         ],
         serviceType: "Residential Solar Installation",
         image: {
@@ -97,11 +82,11 @@ export const homeContent: HomePageContent = {
         index: "02",
         title: "Commercial Solar Solutions",
         description:
-          "High-yield rooftop and solar carport deployments crafted for office campuses, retail portfolios, and hospitality properties seeking predictable daytime energy.",
+          "Consider rooftop solar for offices, shops, institutions, and other commercial properties.",
         highlights: [
-          "Peak-demand charge shaving",
-          "Non-penetrating aerodynamic racking",
-          "Zero disruption to daily business operations",
+          "Review site and daytime energy needs",
+          "Explore rooftop system options",
+          "Plan installation around operations",
         ],
         serviceType: "Commercial Solar Solutions",
         image: {
@@ -114,11 +99,11 @@ export const homeContent: HomePageContent = {
         index: "03",
         title: "Industrial Solar Systems",
         description:
-          "Utility-scale ground-mount and wide-span roof power plants engineered for continuous multi-shift manufacturing, cold storage, and logistics operations.",
+          "Assess solar possibilities for industrial facilities and larger energy requirements.",
         highlights: [
-          "Megawatt-grade substation & SCADA integration",
-          "Single-axis tracking & bifacial high-output modules",
-          "Engineered for heavy industrial power quality",
+          "Review roof or available-site conditions",
+          "Discuss load profile and system sizing",
+          "Plan utility coordination requirements",
         ],
         serviceType: "Industrial Solar Systems",
         image: {
@@ -131,11 +116,11 @@ export const homeContent: HomePageContent = {
         index: "04",
         title: "Solar Maintenance and Support",
         description:
-          "Continuous remote string telemetry, thermal drone diagnostics, inverter servicing, and preventive care to keep existing arrays operating at peak yield.",
+          "Get assistance understanding ongoing care and support needs for a rooftop solar system.",
         highlights: [
-          "24/7 real-time anomaly detection & alerts",
-          "Annual thermal imaging and electrical audits",
-          "Priority warranty servicing & panel care",
+          "Discuss system operation and upkeep",
+          "Understand product warranty terms",
+          "Ask about service and support options",
         ],
         serviceType: "Solar Maintenance and Support",
         image: {
@@ -147,128 +132,108 @@ export const homeContent: HomePageContent = {
   },
   whyChooseUs: {
     eyebrow: "Why Choose Us",
-    headline: "Engineered Beyond Industry Standards.",
+    headline: "A clearer path to solar.",
     description:
-      "Solar infrastructure is a quarter-century commitment. Every detail—from silicon cell selection to roof flashing geometry—is built to outperform.",
+      "Choosing solar is a significant decision. We focus on clear information, careful planning, and support through each step.",
     items: [
       {
         index: "01",
         icon: "shield",
-        metric: { value: 100, suffix: "%" },
-        metricLabel: "In-House Certified Teams",
-        title: "Experienced Professionals",
+        title: "Local guidance",
         description:
-          "Dedicated structural engineers, NABCEP-certified designers, and master electricians execute your build—never unvetted subcontractors.",
+          "Speak with a team focused on solar options for Odisha homes and businesses.",
       },
       {
         index: "02",
         icon: "cpu",
-        metric: { value: 22.8, suffix: "%", decimals: 1 },
-        metricLabel: "Peak Module Efficiency",
-        title: "Quality Solar Products",
+        title: "Thoughtful system choices",
         description:
-          "Tier-1 N-type monocrystalline cells, hybrid micro-inverters, and marine-grade anodized aluminum racking rated for extreme weather.",
+          "Compare system components and warranties using the product information provided for your proposal.",
       },
       {
         index: "03",
         icon: "trending",
-        metric: { value: 82, suffix: "%" },
-        metricLabel: "Typical Bill Reduction",
-        title: "Cost-Effective Solutions",
+        title: "Transparent expectations",
         description:
-          "Right-sized system architecture maximizes kilowatt-hour output per square meter with transparent payback and incentive optimization.",
+          "Savings vary with system size, energy use, tariffs, weather, and scheme eligibility; ask for assumptions behind any estimate.",
       },
       {
         index: "04",
         icon: "wrench",
-        metric: { value: 99.4, suffix: "%", decimals: 1 },
-        metricLabel: "Measured Fleet Uptime",
-        title: "Reliable Installation & Support",
+        title: "Support beyond selection",
         description:
-          "Watertight roof integration, clean hidden conduit work, predictable installation timelines, and responsive lifetime monitoring.",
+          "Get help understanding installation coordination, operating needs, and available support options.",
       },
     ],
   },
   projects: {
-    eyebrow: "Selected Works",
-    headline: "Landmark Solar Installations.",
+    eyebrow: "Solar possibilities",
+    headline: "Ideas for homes and businesses.",
     description:
-      "A curated portfolio of residential estates, commercial campuses, and utility-grade industrial arrays producing clean power every day.",
+      "Illustrative concepts show how solar can suit different properties. These visuals are not completed DK Solar projects or customer case studies.",
     items: [
       {
         id: "proj-hillside-estate",
-        title: "Oakridge Architectural Residence",
+        title: "Rooftop solar for a home",
         category: "Residential",
-        location: "Austin, Texas",
-        capacity: "14.4 kW + 27 kWh Storage",
-        annualOutput: "21,800 kWh / yr",
         summary:
-          "Flush-mounted matte black rooftop array integrated seamlessly into cedar-and-limestone architecture with dual battery backup for 84% annual grid offset.",
+          "A concept for integrating rooftop modules with a residential property. Final design depends on the roof, shading, and household requirements.",
         scope: [
-          "36 high-efficiency 400W N-type monocrystalline panels",
-          "Whole-home battery backup with millisecond outage switchover",
-          "Concealed attic conduit routing preserving exterior facade lines",
+          "Review roof area and shading",
+          "Discuss household energy use",
+          "Compare system and inverter options",
         ],
         image: {
           src: "/images/projects/project-stone-pavilion.jpg",
-          alt: "Oakridge Architectural Residence featuring flush black rooftop solar panels",
+          alt: "Illustrative residential rooftop solar concept",
         },
       },
       {
         id: "proj-veridian-campus",
-        title: "Veridian Corporate Campus",
+        title: "Solar for a commercial roof",
         category: "Commercial",
-        location: "Phoenix, Arizona",
-        capacity: "420 kW Rooftop Array",
-        annualOutput: "715,000 kWh / yr",
         summary:
-          "Low-ballast commercial rooftop deployment shaving peak daytime cooling demand across three interconnected architectural office buildings.",
+          "An illustrative commercial rooftop concept. Actual feasibility depends on site conditions, energy use, and utility requirements.",
         scope: [
-          "Non-penetrating wind-tunnel-tested ballasted racking",
-          "Live building energy dashboard & peak-tariff automation",
-          "Completed with zero downtime during active business operations",
+          "Review available roof space",
+          "Understand site load profile",
+          "Plan a site-specific assessment",
         ],
         image: {
           src: "/images/solar-panels/commercial-solar.jpg",
-          alt: "Veridian Corporate Campus rooftop solar array across modern concrete office buildings",
+          alt: "Illustrative commercial rooftop solar concept",
         },
       },
       {
         id: "proj-meadow-villa",
-        title: "Meadowbrook Modern Estate",
+        title: "Solar for a family home",
         category: "Residential",
-        location: "Denver, Colorado",
-        capacity: "10.8 kW Rooftop Array",
-        annualOutput: "16,200 kWh / yr",
         summary:
-          "Heavy snow-load rated bifacial rooftop installation paired with solar-priority EV home charging for predictable four-season savings.",
+          "A second residential concept illustrating how a rooftop system could be planned around a home's layout and energy needs.",
         scope: [
-          "27 reinforced bifacial panels rated for alpine snow loads",
-          "Smart solar-excess EV home charging integration",
-          "Three-week turnaround from engineering approval to activation",
+          "Review roof structure and orientation",
+          "Discuss current and future energy use",
+          "Check applicable utility processes",
         ],
         image: {
           src: "/images/solar-panels/residential-solar.jpg",
-          alt: "Meadowbrook Modern Estate with dark solar roof panels and green garden",
+          alt: "Illustrative home with rooftop solar panels",
         },
       },
       {
         id: "proj-suncrest-industrial",
-        title: "Suncrest Industrial Power Field",
+        title: "Solar for an industrial facility",
         category: "Industrial",
-        location: "Bakersfield, California",
-        capacity: "2.6 MW Ground-Mount",
-        annualOutput: "4.8 GWh / yr",
         summary:
-          "Utility-grade ground-mounted solar field engineered to power high-load automated logistics and cold-storage distribution lines.",
+          "An industrial solar concept for discussion. Engineering, system size, and performance must be determined for each facility.",
         scope: [
-          "Single-axis tracking rows maximizing morning and late-day yield",
-          "Medium-voltage substation tie-in with real-time SCADA telemetry",
-          "Automated preventive maintenance and dry-cleaning schedule",
+          "Review roof or land availability",
+          "Assess facility energy requirements",
+          "Plan detailed technical evaluation",
         ],
         image: {
           src: "/images/solar-panels/industrial-solar.jpg",
-          alt: "Suncrest Industrial Power Field across rolling sunlit green hills",
+          alt: "Illustrative industrial solar concept",
         },
       },
     ],
@@ -277,92 +242,76 @@ export const homeContent: HomePageContent = {
     eyebrow: "How It Works",
     headline: "From First Conversation to Clean Power.",
     description:
-      "One accountable team guides engineering, permitting, installation, and utility activation with full visibility at every milestone.",
+      "A straightforward overview of the conversations and checks involved in planning a rooftop solar installation.",
     steps: [
       {
         step: "01",
         title: "Consultation",
-        duration: "Day 1 – 2",
+        duration: "Start with a conversation",
         description:
-          "We analyze your electricity usage, property layout, and sustainability goals to build a tailored savings model.",
-        deliverable: "Custom Savings & Sizing Blueprint",
+          "Share your property details, electricity use, and priorities so suitable options can be discussed.",
+        deliverable: "Understand your requirements",
       },
       {
         step: "02",
         title: "Site Assessment",
-        duration: "Week 1 – 2",
+        duration: "Site-specific",
         description:
-          "Our engineers conduct an on-site structural, shading, and electrical panel inspection to stamp CAD plans and file permits.",
-        deliverable: "Stamped CAD Plans & Approvals",
+          "Review roof conditions, shading, electrical setup, and utility requirements before finalizing a proposal.",
+        deliverable: "Review site requirements",
       },
       {
         step: "03",
         title: "Installation",
-        duration: "2 – 5 Days",
+        duration: "After approvals",
         description:
-          "Certified in-house crews mount weatherproof racking, route concealed conduit, install inverters, and pass inspection.",
-        deliverable: "Precision Turnkey Build",
+          "Installation planning follows the agreed design, applicable approvals, and product requirements.",
+        deliverable: "Coordinate the installation",
       },
       {
         step: "04",
         title: "Activation & Support",
-        duration: "25+ Years",
+        duration: "After installation",
         description:
-          "We secure utility permission to operate, activate live mobile production monitoring, and support your fleet long term.",
-        deliverable: "Live Telemetry & Lifetime Care",
+          "Understand system operation, applicable warranty terms, and the support available for your installation.",
+        deliverable: "Know what comes next",
       },
     ],
   },
   testimonials: {
-    eyebrow: "Client Stories",
-    headline: "Proven Performance, Verified by Our Clients.",
-    items: [
-      {
-        id: "test-1",
-        quote:
-          "Our summer electric bills fell from $410 a month to under $35. The installation crew finished in two days, hid every conduit cleanly inside the roofline, and left the property spotless.",
-        author: "Rachel Henderson",
-        role: "Homeowner",
-        location: "Austin, TX",
-        systemMeta: "14.4 kW Residential Array + Battery",
-        savingsOutcome: "84% Annual Bill Offset",
-      },
-      {
-        id: "test-2",
-        quote:
-          "DK Solar presented conservative, transparent yield projections before we ever signed. One full year later, our corporate campus is generating 4% above forecast with zero operational disruption.",
-        author: "David Morales",
-        role: "VP of Facilities, Veridian Properties",
-        location: "Phoenix, AZ",
-        systemMeta: "420 kW Commercial Rooftop",
-        savingsOutcome: "$118K Year-One Savings",
-      },
-      {
-        id: "test-3",
-        quote:
-          "Peak daytime cooling demand across our cold-storage lines used to make energy our most volatile expense. Their industrial solar field locked in predictable power costs from day one.",
-        author: "Priya Nair",
-        role: "Operations Director, Pacific Fresh Logistics",
-        location: "Bakersfield, CA",
-        systemMeta: "2.6 MW Industrial Array",
-        savingsOutcome: "4.8 GWh Clean Output / Yr",
-      },
+    eyebrow: "Customer stories",
+    headline: "Hear from solar customers.",
+    items: [],
+  },
+  scheme: {
+    eyebrow: "PM Surya Ghar · Official Government Scheme",
+    headline: "Explore rooftop solar under PM Surya Ghar.",
+    description:
+      "PM Surya Ghar: Muft Bijli Yojana is a Government of India initiative supporting eligible households in adopting rooftop solar. Subsidy assistance, eligibility, application steps, and availability are governed by current official scheme rules.",
+    points: [
+      "Check the latest eligibility and application guidance on the official portal.",
+      "Review current subsidy terms there; assistance is subject to eligibility and applicable rules.",
+      "DK Solar can help you understand the installation steps and questions to ask before proceeding.",
     ],
+    ctaLabel: "Explore PM Surya Ghar Scheme",
+    ctaHref: "https://pmsuryaghar.gov.in/",
+    sourceLabel: "Official National Portal for Rooftop Solar",
+    sourceHref: "https://pmsuryaghar.gov.in/",
   },
   cta: {
-    eyebrow: "Switch to Solar",
-    headline: "Ready to Harness Your Own Clean Power?",
+    eyebrow: "Solar in Odisha",
+    headline: "Let’s explore solar for your property.",
     description:
-      "Request a complimentary engineering assessment and custom 25-year savings projection prepared specifically for your property.",
+      "Tell us a little about your property and energy needs. We’ll help you understand the next steps for exploring solar.",
     highlights: [
-      "Satellite & roof-angle irradiance modeling",
-      "Exact monthly savings & payback timeline",
-      "Tax credit & local utility rebate breakdown",
+      "Discuss rooftop options for your property",
+      "Understand installation and utility steps",
+      "Ask about PM Surya Ghar scheme guidance",
     ],
-    ctaLabel: "Get a Free Quote",
+    ctaLabel: "Request a Solar Consultation",
     backgroundImage: {
       src: "/images/solar-panels/industrial-solar.jpg",
-      alt: "Sunlit industrial solar array spanning green hills at golden hour",
+      alt: "Solar panels in warm evening light",
     },
   },
 };

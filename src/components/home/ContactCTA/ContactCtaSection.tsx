@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, CheckCircle2, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, CheckCircle2, Mail } from "lucide-react";
 import type { CtaContent } from "@/types/content";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/shared/Container/Container";
@@ -32,7 +32,7 @@ const INITIAL_FORM_STATE: QuoteFormState = {
   email: "",
   phone: "",
   propertyType: "Residential Solar Installation",
-  monthlyBill: "$150 – $300 / month",
+  monthlyBill: "₹5,000 – ₹10,000 / month",
 };
 
 export function ContactCtaSection({ content }: ContactCtaSectionProps) {
@@ -85,6 +85,17 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
     setSubmitted(true);
   };
 
+  const emailBody = [
+    `Name: ${formState.fullName.trim()}`,
+    `Email: ${formState.email.trim()}`,
+    `Phone: ${formState.phone.trim() || "Not provided"}`,
+    `Solar solution: ${formState.propertyType}`,
+    `Monthly electricity bill: ${formState.monthlyBill}`,
+  ].join("\n");
+  const emailHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
+    "Solar consultation enquiry"
+  )}&body=${encodeURIComponent(emailBody)}`;
+
   return (
     <section id="quote" className="bg-offwhite py-20 lg:py-28">
       <Container>
@@ -95,6 +106,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
             fill
             sizes="100vw"
             className="object-cover object-center opacity-35"
+            data-home-gsap-parallax
           />
           <div
             aria-hidden="true"
@@ -129,26 +141,18 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
               </ul>
 
               <div className="mt-10 flex flex-wrap gap-6 border-t border-white/15 pt-8 text-sm text-white/80">
-                <a
-                  href={`tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-solar-yellow"
-                >
-                  <Phone
-                    className="h-4 w-4 text-solar-yellow"
-                    aria-hidden="true"
-                  />
-                  {siteConfig.contact.phone}
-                </a>
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-solar-yellow"
-                >
-                  <Mail
-                    className="h-4 w-4 text-solar-yellow"
-                    aria-hidden="true"
-                  />
-                  {siteConfig.contact.email}
-                </a>
+                {siteConfig.contact.email ? (
+                  <a
+                    href={`mailto:${siteConfig.contact.email}`}
+                    className="inline-flex items-center gap-2 transition-colors hover:text-solar-yellow"
+                  >
+                    <Mail
+                      className="h-4 w-4 text-solar-yellow"
+                      aria-hidden="true"
+                    />
+                    {siteConfig.contact.email}
+                  </a>
+                ) : null}
               </div>
             </Reveal>
 
@@ -160,24 +164,19 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                       <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <h3 className="mt-5 font-display text-2xl font-semibold text-charcoal">
-                      Solar Assessment Requested
+                      Solar consultation enquiry
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted">
-                      Thank you,{" "}
-                      <span className="font-semibold text-charcoal">
-                        {formState.fullName}
-                      </span>
-                      . Our engineering team is preparing a custom savings model
-                      for{" "}
-                      <span className="font-semibold text-charcoal">
-                        {formState.propertyType}
-                      </span>{" "}
-                      and will reach out to{" "}
-                      <span className="font-semibold text-charcoal">
-                        {formState.email}
-                      </span>{" "}
-                      within one business day.
+                      Your details are ready. Open an email with your enquiry,
+                      review it, and send it to contact DK Solar.
                     </p>
+                    <a
+                      href={emailHref}
+                      className="mt-6 inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-mid"
+                    >
+                      Email your enquiry
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
                     <button
                       type="button"
                       onClick={() => {
@@ -196,7 +195,8 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                         {content.ctaLabel}
                       </h3>
                       <p className="mt-1 text-sm text-muted">
-                        Receive a no-obligation engineering estimate in 24 hours.
+                        Tell us what you’re looking for and we’ll help you
+                        understand the next steps.
                       </p>
                     </div>
 
@@ -229,7 +229,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                               fullName: e.target.value,
                             }))
                           }
-                          placeholder="Jordan Carter"
+                          placeholder="Your name"
                           className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
                         />
                       </div>
@@ -253,7 +253,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                               email: e.target.value,
                             }))
                           }
-                          placeholder="jordan@company.com"
+                          placeholder="you@example.com"
                           className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
                         />
                       </div>
@@ -278,7 +278,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                               phone: e.target.value,
                             }))
                           }
-                          placeholder="(512) 555-0148"
+                          placeholder="+91 98765 43210"
                           className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
                         />
                       </div>
@@ -288,7 +288,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                           htmlFor="quote-bill"
                           className="block text-xs font-semibold text-charcoal"
                         >
-                          Average Monthly Electric Bill
+                          Average Monthly Electricity Bill
                         </label>
                         <select
                           id="quote-bill"
@@ -302,20 +302,20 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                           }
                           className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal focus:border-forest focus:bg-white focus:outline-none"
                         >
-                          <option value="Under $150 / month">
-                            Under $150 / month
+                          <option value="Under ₹5,000 / month">
+                            Under ₹5,000 / month
                           </option>
-                          <option value="$150 – $300 / month">
-                            $150 – $300 / month
+                          <option value="₹5,000 – ₹10,000 / month">
+                            ₹5,000 – ₹10,000 / month
                           </option>
-                          <option value="$300 – $800 / month">
-                            $300 – $800 / month
+                          <option value="₹10,000 – ₹25,000 / month">
+                            ₹10,000 – ₹25,000 / month
                           </option>
-                          <option value="$800 – $3,000 / month">
-                            $800 – $3,000 / month
+                          <option value="₹25,000 – ₹1,00,000 / month">
+                            ₹25,000 – ₹1,00,000 / month
                           </option>
-                          <option value="Over $3,000 / month">
-                            Over $3,000 / month
+                          <option value="Over ₹1,00,000 / month">
+                            Over ₹1,00,000 / month
                           </option>
                         </select>
                       </div>

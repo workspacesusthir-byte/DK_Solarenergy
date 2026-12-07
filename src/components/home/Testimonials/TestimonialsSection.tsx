@@ -18,6 +18,8 @@ export function TestimonialsSection({ content }: TestimonialsSectionProps) {
   const total = content.items.length;
   const activeItem = content.items[activeIndex];
 
+  if (!activeItem) return null;
+
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   };

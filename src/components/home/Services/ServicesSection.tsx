@@ -46,6 +46,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
             <Reveal className="lg:col-span-7">
               <article
                 id={residential.id}
+                data-home-gsap-reveal
                 className="group relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-3xl bg-forest-deep p-8 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-10 lg:min-h-[540px]"
               >
                 <Image
@@ -96,6 +97,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
             <Reveal delay={0.1} className="lg:col-span-5">
               <article
                 id={commercial.id}
+                data-home-gsap-reveal
                 className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-forest p-7 text-white transition-transform duration-300 hover:-translate-y-1 sm:p-8"
               >
                 <div>
@@ -141,6 +143,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
             <Reveal delay={0.08} className="lg:col-span-5">
               <article
                 id={industrial.id}
+                data-home-gsap-reveal
                 className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-offwhite p-7 text-charcoal transition-transform duration-300 hover:-translate-y-1 sm:p-8"
               >
                 <div>
@@ -201,6 +204,7 @@ export function ServicesSection({ content }: ServicesSectionProps) {
             <Reveal delay={0.14} className="lg:col-span-7">
               <article
                 id={maintenance.id}
+                data-home-gsap-reveal
                 className="group grid h-full overflow-hidden rounded-3xl bg-charcoal text-white transition-transform duration-300 hover:-translate-y-1 sm:grid-cols-12"
               >
                 <div className="flex flex-col justify-between p-8 sm:col-span-7 sm:p-10">

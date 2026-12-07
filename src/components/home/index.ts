@@ -1,8 +1,12 @@
+export { HomeScrollMotion } from "./HomeScrollMotion";
 export { HeroSection } from "./Hero/HeroSection";
 export { AboutSection } from "./About/AboutSection";
+export { SolarTransformationSection } from "./SolarTransformation/SolarTransformationSection";
 export { ServicesSection } from "./Services/ServicesSection";
 export { WhyChooseUsSection } from "./WhyChooseUs/WhyChooseUsSection";
 export { ProjectsSection } from "./Projects/ProjectsSection";
 export { HowItWorksSection } from "./Process/HowItWorksSection";
 export { TestimonialsSection } from "./Testimonials/TestimonialsSection";
+export { SchemeSection } from "./Scheme/SchemeSection";
+export { SchemePopup } from "./SchemePopup/SchemePopup";
 export { ContactCtaSection } from "./ContactCTA/ContactCtaSection";

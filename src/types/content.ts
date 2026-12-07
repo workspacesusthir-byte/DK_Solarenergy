@@ -24,7 +24,10 @@ export interface HeroContent {
   supportingText: string;
   primaryCta: ActionLink;
   secondaryCta: ActionLink;
-  floatingMetrics: CounterMetric[];
+  floatingHighlights: Array<{
+    label: string;
+    detail: string;
+  }>;
   image: MediaAsset;
 }
 
@@ -37,12 +40,6 @@ export interface AboutContent {
   eyebrow: string;
   headline: string;
   paragraphs: string[];
-  overlayStat: {
-    value: string;
-    label: string;
-    detail: string;
-  };
-  metrics: CounterMetric[];
   strengths: StrengthItem[];
   image: MediaAsset;
 }
@@ -69,13 +66,6 @@ export type WhyChooseIcon = "shield" | "cpu" | "trending" | "wrench";
 export interface WhyChooseUsItem {
   index: string;
   icon: WhyChooseIcon;
-  metric: {
-    value: number;
-    suffix?: string;
-    prefix?: string;
-    decimals?: number;
-  };
-  metricLabel: string;
   title: string;
   description: string;
 }
@@ -93,9 +83,9 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: ProjectCategory;
-  location: string;
-  capacity: string;
-  annualOutput: string;
+  location?: string;
+  capacity?: string;
+  annualOutput?: string;
   summary: string;
   scope: string[];
   image: MediaAsset;
@@ -156,5 +146,15 @@ export interface HomePageContent {
   projects: ProjectsContent;
   process: ProcessContent;
   testimonials: TestimonialsContent;
+  scheme: {
+    eyebrow: string;
+    headline: string;
+    description: string;
+    points: string[];
+    ctaLabel: string;
+    ctaHref: string;
+    sourceLabel: string;
+    sourceHref: string;
+  };
   cta: CtaContent;
 }

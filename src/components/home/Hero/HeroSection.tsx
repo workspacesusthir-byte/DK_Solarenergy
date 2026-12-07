@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { HeroContent } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
-import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
 import { registerGsapPlugins } from "@/lib/gsap";
 
 interface HeroSectionProps {
@@ -43,7 +42,6 @@ export function HeroSection({ content }: HeroSectionProps) {
           const transition = hero.querySelector<HTMLElement>(
             "[data-hero-transition]"
           );
-
           if (!sun || !background || !panels || !copy || !scrollCue || !transition) {
             return;
           }
@@ -57,18 +55,19 @@ export function HeroSection({ content }: HeroSectionProps) {
             ease: "power3.out",
           });
 
-          gsap
-            .timeline({
-              scrollTrigger: {
-                trigger: hero,
-                start: "top top",
-                end: "+=165%",
-                scrub: 1,
-                pin: true,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-              },
-            })
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "+=165%",
+              scrub: 1,
+              pin: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          timeline
             .fromTo(
               background,
               { yPercent: 0, scale: 1 },
@@ -95,12 +94,8 @@ export function HeroSection({ content }: HeroSectionProps) {
               0.12
             )
             .to(copy, { yPercent: -14, autoAlpha: 0, ease: "none" }, 0.72)
-            .to(
-              scrollCue,
-              { y: -10, autoAlpha: 0, ease: "none" },
-              0.68
-            )
-            .to(transition, { autoAlpha: 1, ease: "none" }, 0.93);
+            .to(scrollCue, { y: -10, autoAlpha: 0, ease: "none" }, 0.68);
+          timeline.to(transition, { autoAlpha: 1, ease: "none" }, 0.93);
         }
       );
 
@@ -228,28 +223,19 @@ export function HeroSection({ content }: HeroSectionProps) {
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row lg:col-span-4 lg:flex-col">
-              {content.floatingMetrics.map((metric, index) => (
+              {content.floatingHighlights.map((highlight, index) => (
                 <div
                   data-hero-intro
-                  key={metric.label}
+                  key={highlight.label}
                   style={{ animationDelay: `${index * 1.8}s` }}
                   className="animate-subtle-float flex-1 rounded-2xl border border-white/15 bg-charcoal/45 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-solar-yellow/40"
                 >
                   <p className="text-xs font-medium tracking-wide text-solar-lime">
-                    {metric.label}
+                    {highlight.label}
                   </p>
-                  <p className="mt-2 font-display text-4xl font-semibold tabular-nums text-white sm:text-[2.75rem]">
-                    <AnimatedCounter
-                      value={metric.value}
-                      suffix={metric.suffix}
-                      decimals={metric.decimals}
-                    />
+                  <p className="mt-2 font-display text-xl font-semibold text-white sm:text-2xl">
+                    {highlight.detail}
                   </p>
-                  {metric.detail ? (
-                    <p className="mt-2 text-xs leading-relaxed text-white/65">
-                      {metric.detail}
-                    </p>
-                  ) : null}
                 </div>
               ))}
             </div>
@@ -262,7 +248,9 @@ export function HeroSection({ content }: HeroSectionProps) {
         className="relative z-10 border-t border-white/15"
       >
         <Container className="flex items-center justify-between py-5 text-xs text-white/75">
-          <span>25-Year Output Warranty · Tier-1 N-Type Monocrystalline</span>
+          <span className="odia-text text-sm text-white/85">
+            ସୂର୍ଯ୍ୟରୁ ଶକ୍ତି, ଘରେ ଆଲୋକ
+          </span>
           <Link
             href="#about"
             className="group inline-flex items-center gap-2 font-medium text-white transition-colors hover:text-solar-yellow"

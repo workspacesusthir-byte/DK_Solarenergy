@@ -168,15 +168,23 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                         <span className="font-semibold text-forest uppercase tracking-[0.1em]">
                           {project.category}
                         </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                          {project.location}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums text-charcoal">
-                          {project.capacity}
-                        </span>
+                        {project.location ? (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                              {project.location}
+                            </span>
+                          </>
+                        ) : null}
+                        {project.capacity ? (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="tabular-nums text-charcoal">
+                              {project.capacity}
+                            </span>
+                          </>
+                        ) : null}
                       </div>
 
                       <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal transition-colors group-hover:text-forest sm:text-3xl">
@@ -238,8 +246,12 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   <span className="font-semibold text-forest uppercase tracking-[0.1em]">
                     {selectedProject.category}
                   </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{selectedProject.location}</span>
+                  {selectedProject.location ? (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{selectedProject.location}</span>
+                    </>
+                  ) : null}
                 </div>
 
                 <h3
@@ -253,24 +265,30 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                   {selectedProject.summary}
                 </p>
 
-                <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-offwhite p-5">
-                  <div>
-                    <dt className="text-xs text-muted">System Capacity</dt>
-                    <dd className="mt-1 font-display text-lg font-semibold tabular-nums text-forest">
-                      {selectedProject.capacity}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-muted">Estimated Yield</dt>
-                    <dd className="mt-1 font-display text-lg font-semibold tabular-nums text-forest">
-                      {selectedProject.annualOutput}
-                    </dd>
-                  </div>
-                </dl>
+                {selectedProject.capacity || selectedProject.annualOutput ? (
+                  <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-offwhite p-5">
+                    {selectedProject.capacity ? (
+                      <div>
+                        <dt className="text-xs text-muted">System Capacity</dt>
+                        <dd className="mt-1 font-display text-lg font-semibold tabular-nums text-forest">
+                          {selectedProject.capacity}
+                        </dd>
+                      </div>
+                    ) : null}
+                    {selectedProject.annualOutput ? (
+                      <div>
+                        <dt className="text-xs text-muted">Estimated Yield</dt>
+                        <dd className="mt-1 font-display text-lg font-semibold tabular-nums text-forest">
+                          {selectedProject.annualOutput}
+                        </dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                ) : null}
 
                 <div className="mt-6">
                   <h4 className="font-sans text-xs font-semibold tracking-[0.14em] text-charcoal uppercase">
-                    Engineering Scope
+                    Illustrative planning considerations
                   </h4>
                   <ul className="mt-3 space-y-2.5">
                     {selectedProject.scope.map((detail) => (

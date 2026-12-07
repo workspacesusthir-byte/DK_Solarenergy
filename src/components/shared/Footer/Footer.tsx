@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { footerLinkGroups } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/shared/Container/Container";
@@ -15,9 +15,9 @@ export function Footer() {
               DK Solar &amp; Energy
             </p>
             <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Clean Energy.
+              Solar for Odisha.
               <br />
-              <span className="text-white/55">Engineered for Decades.</span>
+              <span className="text-white/55">Guidance for your home.</span>
             </h2>
           </div>
 
@@ -83,44 +83,20 @@ export function Footer() {
               Contact
             </h3>
             <ul className="mt-5 space-y-3.5 text-sm text-white/75">
-              <li className="flex items-start gap-3">
-                <Phone
-                  className="mt-0.5 h-4 w-4 shrink-0 text-solar-yellow"
-                  aria-hidden="true"
-                />
-                <a
-                  href={`tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {siteConfig.contact.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-solar-yellow"
-                  aria-hidden="true"
-                />
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="transition-colors hover:text-white"
-                >
-                  {siteConfig.contact.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-solar-yellow"
-                  aria-hidden="true"
-                />
-                <span>{siteConfig.contact.address}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock
-                  className="mt-0.5 h-4 w-4 shrink-0 text-solar-yellow"
-                  aria-hidden="true"
-                />
-                <span>{siteConfig.contact.hours}</span>
-              </li>
+              {siteConfig.contact.email ? (
+                <li className="flex items-start gap-3">
+                  <Mail
+                    className="mt-0.5 h-4 w-4 shrink-0 text-solar-yellow"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={`mailto:${siteConfig.contact.email}`}
+                    className="transition-colors hover:text-white"
+                  >
+                    {siteConfig.contact.email}
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>
