@@ -125,7 +125,7 @@ export function SolarTransformationSection({
               htmlFor="solar-compare"
               className="text-xs font-medium text-white/65"
             >
-              Drag to compare this illustrative visual
+              Use the slider to compare this illustrative visual
             </label>
             <input
               id="solar-compare"

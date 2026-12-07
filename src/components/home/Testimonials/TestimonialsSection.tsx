@@ -75,14 +75,14 @@ export function TestimonialsSection({ content }: TestimonialsSectionProps) {
 
         {/* Oversized Editorial Quotation Theater */}
         <div className="mt-12 min-h-[280px] border-t border-white/12 pt-10 lg:mt-16 lg:pt-14">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.figure
               key={activeItem.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? undefined : { opacity: 0, y: -14 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="grid gap-10 lg:grid-cols-12 lg:items-end"
+              exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="motion-testimonial grid gap-10 lg:grid-cols-12 lg:items-end"
             >
               <blockquote className="font-display text-[clamp(1.6rem,3.1vw,2.75rem)] font-medium leading-[1.22] tracking-[-0.02em] text-white lg:col-span-9">
                 &ldquo;{activeItem.quote}&rdquo;

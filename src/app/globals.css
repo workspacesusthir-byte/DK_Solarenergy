@@ -144,34 +144,47 @@
   isolation: isolate;
   box-shadow: 0 2rem 5rem -2rem rgb(7 23 17 / 35%);
   background:
-    radial-gradient(ellipse at 74% 42%, rgb(255 199 92 / 34%), transparent 34%),
+    radial-gradient(ellipse at 74% 42%, rgb(255 199 92 / 24%), transparent 34%),
     linear-gradient(160deg, #a4c8bc 0%, #e6c58e 54%, #f5dfb1 100%);
 }
 
 .about-solar-sky {
   background:
     linear-gradient(180deg, rgb(15 49 43 / 9%), transparent 66%),
-    radial-gradient(ellipse at 52% 100%, rgb(255 228 165 / 70%), transparent 45%);
+    radial-gradient(ellipse at 52% 100%, rgb(255 228 165 / 48%), transparent 45%);
 }
 
 .about-solar-glow {
-  top: 10%;
-  right: 15%;
-  width: 35%;
+  z-index: 3;
+  top: 11%;
+  right: 22%;
+  width: 19%;
+  max-width: 7rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(255 205 100 / 52%);
-  filter: blur(2.5rem);
+  background: radial-gradient(
+    circle,
+    rgb(255 214 126 / 30%) 0%,
+    rgb(255 205 100 / 12%) 46%,
+    transparent 74%
+  );
+  filter: blur(1.25rem);
   transform-origin: center;
 }
 
 .about-solar-bulb {
-  z-index: 2;
-  top: 8%;
-  right: 23%;
-  width: clamp(4.5rem, 11vw, 8rem);
-  filter: drop-shadow(0 0 1.2rem rgb(255 205 100 / 65%));
+  z-index: 4;
+  top: 12%;
+  right: 27%;
+  width: clamp(3rem, 6vw, 4.75rem);
+  filter: drop-shadow(0 0 0.65rem rgb(255 205 100 / 30%));
   transform-origin: 50% 80%;
+}
+
+.about-solar-bulb svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .about-solar-house {
@@ -188,20 +201,9 @@
 .about-solar-photo-shade {
   z-index: 2;
   background:
-    radial-gradient(ellipse at 76% 34%, rgb(255 200 93 / 24%), transparent 32%),
+    radial-gradient(ellipse at 76% 34%, rgb(255 200 93 / 16%), transparent 32%),
     linear-gradient(180deg, rgb(8 25 21 / 10%) 20%, transparent 46%, rgb(7 23 17 / 52%) 100%);
   pointer-events: none;
-}
-
-.about-solar-glow {
-  z-index: 3;
-}
-
-.about-solar-bulb {
-  z-index: 4;
-  right: 24%;
-  top: 10%;
-  width: clamp(5.5rem, 14vw, 9.5rem);
 }
 
 .solar-compare-card {
@@ -257,9 +259,16 @@
 }
 
 .solar-compare-range {
-  height: 0.4rem;
+  height: 1.25rem;
+  padding-block: 0.35rem;
   accent-color: #f4c430;
   cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.solar-compare-range:focus-visible {
+  outline: 2px solid #f4c430;
+  outline-offset: 4px;
 }
 
 .scheme-feature {
@@ -267,11 +276,12 @@
 }
 
 .scheme-feature-image {
-  transform: scale(1.04);
+  transform-origin: center;
 }
 
 .scheme-sun-orbit {
-  animation: orbitPulse 5s ease-in-out infinite;
+  border-color: rgb(244 196 48 / 28%);
+  opacity: 0.9;
 }
 
 .scheme-popup {
@@ -291,18 +301,20 @@
   transform: scale(1.03);
 }
 
-@keyframes orbitPulse {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-0.65rem);
-  }
-}
-
 .odia-text {
   font-family: var(--font-noto-sans-oriya), "Noto Sans Oriya", sans-serif;
+}
+
+@media (scripting: none) {
+  .motion-reveal,
+  .motion-image-reveal,
+  .motion-image-reveal-content,
+  .motion-gallery-card,
+  .motion-testimonial {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -321,9 +333,6 @@
     will-change: auto;
   }
 
-  .scheme-sun-orbit {
-    animation: none;
-  }
 }
 
 @media (max-width: 767px) {
@@ -350,6 +359,19 @@
   .hero-panel-field {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-solar-bulb {
+    top: 12%;
+    right: 18%;
+    width: clamp(2.5rem, 11vw, 3.25rem);
+  }
+
+  .about-solar-glow {
+    top: 10%;
+    right: 15%;
+    width: 23%;
+    filter: blur(0.9rem);
   }
 }
 

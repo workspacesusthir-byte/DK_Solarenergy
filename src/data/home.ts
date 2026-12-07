@@ -27,7 +27,7 @@ export const homeContent: HomePageContent = {
     ],
     image: {
       src: "/images/hero/hero-solar-estate.jpg",
-      alt: "Rooftop solar panels on a modern home at golden hour",
+      alt: "Rooftop solar panels on a residential home in India",
     },
   },
   about: {
@@ -55,7 +55,7 @@ export const homeContent: HomePageContent = {
     ],
     image: {
       src: "/images/projects/project-stone-pavilion.jpg",
-      alt: "Illustrative rooftop solar concept on a modern home",
+      alt: "Illustrative rooftop solar concept on a flat concrete roof in India",
     },
   },
   services: {
@@ -78,7 +78,7 @@ export const homeContent: HomePageContent = {
         serviceType: "Residential Solar Installation",
         image: {
           src: "/images/solar-panels/residential-solar.jpg",
-          alt: "Modern residential home with seamlessly integrated dark rooftop solar panels",
+          alt: "Solar panels mounted on the roof of a home in India",
         },
       },
       {
@@ -95,7 +95,7 @@ export const homeContent: HomePageContent = {
         serviceType: "Commercial Solar Solutions",
         image: {
           src: "/images/solar-panels/commercial-solar.jpg",
-          alt: "Contemporary commercial campus featuring aligned rooftop photovoltaic arrays",
+          alt: "Solar panels on an elevated urban rooftop surrounded by tropical greenery",
         },
       },
       {
@@ -112,7 +112,7 @@ export const homeContent: HomePageContent = {
         serviceType: "Industrial Solar Systems",
         image: {
           src: "/images/solar-panels/industrial-solar.jpg",
-          alt: "Expansive precision-engineered industrial solar array spanning sunlit green rolling hills",
+          alt: "Workers in hard hats and reflective vests installing panels on a large rooftop",
         },
       },
       {
@@ -129,7 +129,7 @@ export const homeContent: HomePageContent = {
         serviceType: "Solar Maintenance and Support",
         image: {
           src: "/images/projects/solar-engineering-detail.jpg",
-          alt: "Close-up detail of high-efficiency dark monocrystalline solar panels in golden sunlight",
+          alt: "Solar panels beneath a partly cloudy sky with trees in the background",
         },
       },
     ],
@@ -189,7 +189,7 @@ export const homeContent: HomePageContent = {
         ],
         image: {
           src: "/images/projects/project-stone-pavilion.jpg",
-          alt: "Illustrative residential rooftop solar concept",
+          alt: "Illustrative rooftop solar concept on a flat concrete roof in India",
         },
       },
       {
@@ -205,7 +205,7 @@ export const homeContent: HomePageContent = {
         ],
         image: {
           src: "/images/solar-panels/commercial-solar.jpg",
-          alt: "Illustrative commercial rooftop solar concept",
+          alt: "Illustrative solar panels on an elevated urban rooftop",
         },
       },
       {
@@ -221,7 +221,7 @@ export const homeContent: HomePageContent = {
         ],
         image: {
           src: "/images/solar-panels/residential-solar.jpg",
-          alt: "Illustrative home with rooftop solar panels",
+          alt: "Illustrative rooftop solar panels on a home in India",
         },
       },
       {
@@ -237,7 +237,7 @@ export const homeContent: HomePageContent = {
         ],
         image: {
           src: "/images/solar-panels/industrial-solar.jpg",
-          alt: "Illustrative industrial solar concept",
+          alt: "Illustrative rooftop solar installation with workers in safety gear",
         },
       },
     ],
@@ -315,7 +315,7 @@ export const homeContent: HomePageContent = {
     ctaLabel: "Prepare your enquiry",
     backgroundImage: {
       src: "/images/solar-panels/industrial-solar.jpg",
-      alt: "Solar panels in warm evening light",
+      alt: "Solar installation crew working on an array of rooftop panels",
     },
   },
 };

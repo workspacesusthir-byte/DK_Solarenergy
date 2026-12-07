@@ -19,18 +19,44 @@ export function HomeScrollMotion({ children }: HomeScrollMotionProps) {
 
     const context = gsap.context(() => {
       media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+
+      const addReveals = (distance: number, duration: number) => {
         gsap.utils
           .toArray<HTMLElement>("[data-home-gsap-reveal]", root)
-          .forEach((element) => {
+          .forEach((element, index) => {
             gsap.fromTo(
               element,
-              { autoAlpha: 0, y: 34, clipPath: "inset(0 0 12% 0)" },
+              { autoAlpha: 0, y: distance },
               {
                 autoAlpha: 1,
                 y: 0,
-                clipPath: "inset(0 0 0% 0)",
-                duration: 0.9,
+                duration,
+                delay: (index % 3) * 0.05,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: element,
+                  start: "top 90%",
+                  once: true,
+                },
+              }
+            );
+          });
+      };
+
+      const addImageReveals = () => {
+        gsap.utils
+          .toArray<HTMLElement>("[data-home-gsap-image-reveal]", root)
+          .forEach((element) => {
+            gsap.fromTo(
+              element,
+              {
+                clipPath: "inset(5% 0% 5% 0% round 1.5rem)",
+                scale: 1.025,
+              },
+              {
+                clipPath: "inset(0% 0% 0% 0% round 1.5rem)",
+                scale: 1,
+                duration: 0.85,
                 ease: "power3.out",
                 scrollTrigger: {
                   trigger: element,
@@ -40,16 +66,18 @@ export function HomeScrollMotion({ children }: HomeScrollMotionProps) {
               }
             );
           });
+      };
 
+      const addParallax = () => {
         gsap.utils
           .toArray<HTMLElement>("[data-home-gsap-parallax]", root)
           .forEach((element) => {
             const section = element.closest("section") ?? element;
             gsap.fromTo(
               element,
-              { yPercent: 7 },
+              { yPercent: 3 },
               {
-                yPercent: -7,
+                yPercent: -3,
                 ease: "none",
                 scrollTrigger: {
                   trigger: section,
@@ -60,7 +88,23 @@ export function HomeScrollMotion({ children }: HomeScrollMotionProps) {
               }
             );
           });
-      });
+      };
+
+      media.add(
+        "(prefers-reduced-motion: no-preference) and (min-width: 768px)",
+        () => {
+          addReveals(18, 0.68);
+          addImageReveals();
+          addParallax();
+        }
+      );
+      media.add(
+        "(prefers-reduced-motion: no-preference) and (max-width: 767px)",
+        () => {
+          addReveals(12, 0.55);
+          addImageReveals();
+        }
+      );
     }, root);
 
     return () => {

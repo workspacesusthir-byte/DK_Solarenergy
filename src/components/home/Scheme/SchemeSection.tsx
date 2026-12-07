@@ -66,11 +66,11 @@ export function SchemeSection({ content }: SchemeSectionProps) {
             <div className="scheme-feature relative min-h-[26rem] overflow-hidden rounded-[2rem] border border-white/15 bg-forest">
               <Image
                 src="/images/solar-panels/residential-solar.jpg"
-                alt="Illustrative residential rooftop solar concept"
+                alt="Solar panels mounted on the roof of a home in India"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="scheme-feature-image object-cover"
-                data-home-gsap-parallax
+                data-home-gsap-image-reveal
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#071711]/95 via-[#071711]/20 to-[#071711]/5" />
               <div className="scheme-sun-orbit absolute top-10 right-10 h-24 w-24 rounded-full border border-solar-yellow/35">

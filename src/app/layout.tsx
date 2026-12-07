@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/hero/hero-solar-estate.jpg",
-        alt: "Rooftop solar panels on a modern home at golden hour",
+        alt: "Rooftop solar panels on a residential home in India",
       },
     ],
   },
@@ -63,6 +63,12 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${manrope.variable} ${notoSansOriya.variable}`}
     >
       <body className="min-h-screen bg-offwhite font-sans text-charcoal antialiased selection:bg-solar-yellow/35 selection:text-forest">
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              "<style>.motion-reveal,.motion-image-reveal,.motion-image-reveal-content,.motion-gallery-card,.motion-testimonial{clip-path:none!important;opacity:1!important;transform:none!important}</style>",
+          }}
+        />
         {children}
       </body>
     </html>

@@ -62,14 +62,14 @@ export function AboutSection({ content }: AboutSectionProps) {
           )
           .fromTo(
             bulb,
-            { autoAlpha: 0.2, scale: 0.68 },
-            { autoAlpha: 1, scale: 1, ease: "none" },
+            { autoAlpha: 0.55, scale: 0.88 },
+            { autoAlpha: 0.92, scale: 1, ease: "none" },
             0.3
           )
           .fromTo(
             glow,
-            { autoAlpha: 0.12, scale: 0.7 },
-            { autoAlpha: 1, scale: 1, ease: "none" },
+            { autoAlpha: 0.2, scale: 0.85 },
+            { autoAlpha: 0.68, scale: 1, ease: "none" },
             0.3
           );
       };

@@ -18,31 +18,35 @@ export function ImageReveal({
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
-    return <div className={cn("overflow-hidden", className)}>{children}</div>;
+    return (
+      <div className={cn("motion-image-reveal overflow-hidden", className)}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
-      initial={{ clipPath: "inset(10% 0% 0% 0% round 1.5rem)", opacity: 0.4 }}
+      initial={{ clipPath: "inset(4% 0% 0% 0% round 1.5rem)", opacity: 0.78 }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0% round 1.5rem)", opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
-        duration: 0.9,
+        duration: 0.75,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={cn("overflow-hidden", className)}
+      className={cn("motion-image-reveal overflow-hidden", className)}
     >
       <motion.div
-        initial={{ scale: 1.08 }}
+        initial={{ scale: 1.035 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{
-          duration: 1.05,
+          duration: 0.85,
           delay,
           ease: [0.16, 1, 0.3, 1],
         }}
-        className="relative h-full w-full"
+        className="motion-image-reveal-content relative h-full w-full"
       >
         {children}
       </motion.div>

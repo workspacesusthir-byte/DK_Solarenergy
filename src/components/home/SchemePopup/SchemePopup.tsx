@@ -94,7 +94,7 @@ export function SchemePopup() {
         <div className="scheme-popup-image relative min-h-56 overflow-hidden bg-forest-deep md:min-h-full">
           <Image
             src="/images/solar-panels/residential-solar.jpg"
-            alt="Illustrative home with rooftop solar panels"
+            alt="Solar panels mounted on the roof of a home in India"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"

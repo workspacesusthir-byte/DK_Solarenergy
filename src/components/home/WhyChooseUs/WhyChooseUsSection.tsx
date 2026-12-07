@@ -45,7 +45,6 @@ export function WhyChooseUsSection({ content }: WhyChooseUsSectionProps) {
             return (
               <Reveal key={item.title} delay={idx * 0.08}>
                 <div
-                  data-home-gsap-reveal
                   className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-charcoal-soft/85 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-solar-lime/40 lg:p-10"
                 >
                   <div className="flex items-center justify-between gap-6">

@@ -14,13 +14,13 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  y = 26,
+  y = 20,
   className,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+    return <div className={cn("motion-reveal", className)}>{children}</div>;
   }
 
   return (
@@ -29,11 +29,11 @@ export function Reveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{
-        duration: 0.72,
+        duration: 0.64,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={cn(className)}
+      className={cn("motion-reveal", className)}
     >
       {children}
     </motion.div>

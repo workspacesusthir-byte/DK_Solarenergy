@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, MapPin, X } from "lucide-react";
 import type {
   ProjectCategory,
@@ -38,6 +38,7 @@ export function ProjectsSection({
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+  const prefersReduced = useReducedMotion();
 
   const visibleProjects =
     activeCategory === "All"
@@ -93,9 +94,8 @@ export function ProjectsSection({
                       <motion.span
                         layoutId="projects-filter-pill"
                         transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 32,
+                          duration: prefersReduced ? 0 : 0.22,
+                          ease: [0.16, 1, 0.3, 1],
                         }}
                         className="absolute inset-0 rounded-full bg-forest"
                       />
@@ -121,12 +121,20 @@ export function ProjectsSection({
             return (
               <motion.article
                 key={project.id}
-                layout
-                initial={{ opacity: 0, y: 20 }}
+                layout={prefersReduced !== true}
+                initial={
+                  prefersReduced
+                    ? false
+                    : { opacity: 0, y: 14 }
+                }
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                transition={{
+                  duration: prefersReduced ? 0 : 0.38,
+                  delay: prefersReduced ? 0 : Math.min(index * 0.055, 0.22),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className={cn(
-                  "group",
+                  "motion-gallery-card group",
                   isWideSpan ? "lg:col-span-7" : "lg:col-span-5"
                 )}
               >
@@ -152,7 +160,7 @@ export function ProjectsSection({
                           ? "(max-width: 1024px) 100vw, 58vw"
                           : "(max-width: 1024px) 100vw, 42vw"
                       }
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                     <div
                       aria-hidden="true"
@@ -210,9 +218,10 @@ export function ProjectsSection({
       <AnimatePresence>
         {selectedProject ? (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={prefersReduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0 }}
+            transition={{ duration: prefersReduced ? 0 : 0.24 }}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -220,10 +229,21 @@ export function ProjectsSection({
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 18 }}
+              initial={
+                prefersReduced
+                  ? false
+                  : { opacity: 0, scale: 0.98, y: 12 }
+              }
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              exit={
+                prefersReduced
+                  ? undefined
+                  : { opacity: 0, scale: 0.98, y: 8 }
+              }
+              transition={{
+                duration: prefersReduced ? 0 : 0.28,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
               onClick={(event) => event.stopPropagation()}
             >
