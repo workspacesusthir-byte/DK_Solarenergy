@@ -3,6 +3,7 @@ export { HeroSection } from "./Hero/HeroSection";
 export { AboutSection } from "./About/AboutSection";
 export { SolarTransformationSection } from "./SolarTransformation/SolarTransformationSection";
 export { ServicesSection } from "./Services/ServicesSection";
+export { HomeServicesSection } from "./Services/HomeServicesSection";
 export { WhyChooseUsSection } from "./WhyChooseUs/WhyChooseUsSection";
 export { ProjectsSection } from "./Projects/ProjectsSection";
 export { HowItWorksSection } from "./Process/HowItWorksSection";

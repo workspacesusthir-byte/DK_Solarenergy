@@ -33,6 +33,7 @@ export function HomeScrollMotion({ children }: HomeScrollMotionProps) {
                 duration,
                 delay: (index % 3) * 0.05,
                 ease: "power3.out",
+                immediateRender: false,
                 scrollTrigger: {
                   trigger: element,
                   start: "top 90%",
@@ -50,14 +51,15 @@ export function HomeScrollMotion({ children }: HomeScrollMotionProps) {
             gsap.fromTo(
               element,
               {
-                clipPath: "inset(5% 0% 5% 0% round 1.5rem)",
+                clipPath: "inset(5% 0% 5% 0%)",
                 scale: 1.025,
               },
               {
-                clipPath: "inset(0% 0% 0% 0% round 1.5rem)",
+                clipPath: "inset(0% 0% 0% 0%)",
                 scale: 1,
                 duration: 0.85,
                 ease: "power3.out",
+                immediateRender: false,
                 scrollTrigger: {
                   trigger: element,
                   start: "top 88%",

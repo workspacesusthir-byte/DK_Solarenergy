@@ -18,7 +18,7 @@ export const metadata = createPageMetadata({
     "Understand PM Surya Ghar for eligible Odisha households, check official guidance, and explore agriculture and industry solar support routes.",
   path: "/government-schemes",
   image: "/images/solar-panels/residential-solar.jpg",
-  imageAlt: "Solar panels mounted on the roof of a home in India",
+  imageAlt: "Solar panels on a home roof beside palm trees",
 });
 
 interface SchemeGuide {
@@ -119,7 +119,7 @@ export default function GovernmentSchemesPage() {
             <ImageReveal className="relative aspect-[4/3.5] overflow-hidden rounded-3xl border border-white/15 bg-forest lg:col-span-6">
               <Image
                 src="/images/solar-panels/residential-solar.jpg"
-                alt="Solar panels mounted on the roof of a home in India"
+                alt="Solar panels on a home roof beside palm trees"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

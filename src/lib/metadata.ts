@@ -14,7 +14,7 @@ export function createPageMetadata({
   description,
   path,
   image = "/images/hero/hero-solar-estate.jpg",
-  imageAlt = "Rooftop solar panels on a residential home in India",
+  imageAlt = "Solar panels on a suburban rooftop with tree-lined homes in the distance",
 }: PageMetadataOptions): Metadata {
   return {
     title,

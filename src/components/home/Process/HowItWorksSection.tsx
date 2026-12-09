@@ -1,12 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import type { ProcessContent } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
 import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
-import { Reveal } from "@/components/animations/Reveal";
-import { cn } from "@/lib/utils";
 
 interface HowItWorksSectionProps {
   content: ProcessContent;
@@ -14,12 +12,11 @@ interface HowItWorksSectionProps {
 
 export function HowItWorksSection({ content }: HowItWorksSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
   const prefersReduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 75%", "end 60%"],
+    offset: ["start 78%", "end 70%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -32,116 +29,82 @@ export function HowItWorksSection({ content }: HowItWorksSectionProps) {
     <section
       id="process"
       ref={sectionRef}
-      className="bg-white py-24 lg:py-36"
+      className="overflow-hidden bg-white py-24 lg:py-36"
     >
       <Container>
         <div className="grid items-end gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
+          <div className="lg:col-span-7" data-home-gsap-reveal>
             <SectionHeader
               eyebrow={content.eyebrow}
               headline={content.headline}
             />
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-muted sm:text-lg">
-              {content.description}
-            </p>
-          </Reveal>
+          </div>
+          <p
+            className="max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:col-span-5"
+            data-home-gsap-reveal
+          >
+            {content.description}
+          </p>
         </div>
 
-        {/* Animated Horizontal Scroll Progress Track */}
-        <div className="relative mt-16 hidden lg:block">
-          <div className="h-[2px] w-full bg-charcoal/10" />
-          <motion.div
-            style={
-              prefersReduced
-                ? { scaleX: 1 }
-                : { scaleX: smoothProgress, transformOrigin: "0% 50%" }
-            }
-            className="absolute inset-y-0 left-0 h-[2px] w-full bg-gradient-to-r from-forest via-solar-lime to-solar-yellow"
+        <div className="relative mt-14 lg:mt-20">
+          <div
+            aria-hidden="true"
+            className="absolute top-3 bottom-5 left-[13px] w-px bg-charcoal/12 lg:hidden"
           />
-        </div>
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: prefersReduced ? 1 : smoothProgress }}
+            className="absolute top-3 bottom-5 left-[13px] w-px origin-top bg-gradient-to-b from-forest via-solar-lime to-solar-yellow lg:hidden"
+          />
 
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-          {content.steps.map((step, index) => {
-            const isActive = activeIndex === index;
-            return (
-              <li key={step.step} className="list-none">
-                <Reveal delay={index * 0.08} className="h-full">
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={isActive}
-                    onMouseEnter={() => setActiveIndex(index)}
-                    onClick={() => setActiveIndex(index)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        setActiveIndex(index);
-                      }
-                    }}
-                    className={cn(
-                      "group flex h-full cursor-pointer flex-col justify-between rounded-3xl p-7 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
-                      isActive
-                        ? "bg-forest text-white shadow-xl shadow-forest/15"
-                        : "bg-offwhite text-charcoal hover:bg-offwhite/80"
-                    )}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={cn(
-                            "font-display text-4xl font-semibold tabular-nums transition-colors",
-                            isActive ? "text-solar-yellow" : "text-forest/35"
-                          )}
-                        >
-                          {step.step}
-                        </span>
-                        <span
-                          className={cn(
-                            "text-xs font-semibold tabular-nums tracking-wide",
-                            isActive ? "text-solar-lime" : "text-muted"
-                          )}
-                        >
-                          {step.duration}
-                        </span>
-                      </div>
+          <div
+            aria-hidden="true"
+            className="absolute top-[13px] right-6 left-6 hidden h-px bg-charcoal/12 lg:block"
+          />
+          <motion.div
+            aria-hidden="true"
+            style={{
+              scaleX: prefersReduced ? 1 : smoothProgress,
+              transformOrigin: "0% 50%",
+            }}
+            className="absolute top-[13px] right-6 left-6 hidden h-px origin-left bg-gradient-to-r from-forest via-solar-lime to-solar-yellow lg:block"
+          />
 
-                      <h3
-                        className={cn(
-                          "mt-7 font-display text-2xl font-semibold transition-colors",
-                          isActive ? "text-white" : "text-charcoal"
-                        )}
-                      >
-                        {step.title}
-                      </h3>
+          <ol className="relative m-0 grid list-none gap-8 p-0 lg:grid-cols-4 lg:gap-0">
+            {content.steps.map((step) => (
+              <li
+                key={step.step}
+                className="relative pl-10 lg:px-6 lg:pt-12 lg:pl-6"
+                data-home-gsap-reveal
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 inline-flex h-7 w-7 items-center justify-center rounded-full border border-forest/25 bg-white ring-4 ring-white lg:left-6"
+                >
+                  <span className="h-2 w-2 rounded-full bg-solar-yellow" />
+                </span>
 
-                      <p
-                        className={cn(
-                          "mt-3 text-sm leading-relaxed transition-colors",
-                          isActive ? "text-white/75" : "text-muted"
-                        )}
-                      >
-                        {step.description}
-                      </p>
-                    </div>
-
-                    <p
-                      className={cn(
-                        "mt-8 border-t pt-4 text-xs font-semibold transition-colors",
-                        isActive
-                          ? "border-white/15 text-solar-yellow"
-                          : "border-charcoal/10 text-forest"
-                      )}
-                    >
-                      {step.deliverable}
-                    </p>
-                  </div>
-                </Reveal>
+                <p className="text-xs font-semibold tracking-[0.12em] text-forest uppercase">
+                  {step.step}
+                  <span className="mx-2 text-charcoal/25">/</span>
+                  <span className="font-medium tracking-normal text-muted normal-case">
+                    {step.duration}
+                  </span>
+                </p>
+                <h3 className="mt-3 font-display text-xl font-semibold text-charcoal sm:text-2xl">
+                  {step.title}
+                </h3>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted sm:text-base">
+                  {step.description}
+                </p>
+                <p className="mt-5 border-t border-charcoal/12 pt-4 text-xs font-semibold text-forest">
+                  {step.deliverable}
+                </p>
               </li>
-            );
-          })}
-        </ol>
+            ))}
+          </ol>
+        </div>
       </Container>
     </section>
   );

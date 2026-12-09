@@ -53,6 +53,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             stagger: 0.12,
             delay: 0.15,
             ease: "power3.out",
+            immediateRender: false,
           });
 
           const timeline = gsap.timeline({
@@ -109,6 +110,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             stagger: 0.08,
             delay: 0.1,
             ease: "power2.out",
+            immediateRender: false,
           });
         }
       );
@@ -167,22 +169,23 @@ export function HeroSection({ content }: HeroSectionProps) {
         <Container>
           <div
             data-hero-copy
-            className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10"
+            className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16"
           >
             <div className="lg:col-span-8">
               <p
                 data-hero-intro
-                className="text-xs font-semibold tracking-[0.2em] text-solar-lime uppercase sm:text-sm"
+                className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-solar-lime uppercase sm:text-sm"
               >
+                <span aria-hidden="true" className="h-px w-8 bg-solar-yellow" />
                 {content.kicker}
               </p>
 
               <h1
                 data-hero-intro
-                className="mt-6 font-display text-[clamp(3rem,6.6vw,6rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white"
+                className="mt-7 max-w-5xl font-display text-[clamp(3.2rem,7.2vw,7.4rem)] font-medium leading-[0.94] tracking-[-0.055em] text-white"
               >
                 <span className="block">{content.headlineTop}</span>
-                <span className="mt-1 block bg-gradient-to-r from-solar-yellow via-[#FFE074] to-solar-lime bg-clip-text text-transparent">
+                <span className="mt-2 block text-solar-yellow">
                   {content.headlineHighlight}
                 </span>
               </h1>
@@ -200,7 +203,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               >
                 <Link
                   href={content.primaryCta.href}
-                  className="group inline-flex items-center gap-3 rounded-full bg-solar-yellow px-8 py-4 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-solar-yellow-hover hover:shadow-lg hover:shadow-solar-yellow/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow"
+                  className="group inline-flex items-center gap-3 rounded-sm bg-solar-yellow px-7 py-4 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow"
                 >
                   <span>{content.primaryCta.label}</span>
                   <ArrowUpRight
@@ -211,7 +214,7 @@ export function HeroSection({ content }: HeroSectionProps) {
 
                 <Link
                   href={content.secondaryCta.href}
-                  className="group inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md whitespace-nowrap shrink-0 transition-all duration-200 hover:border-white/55 hover:bg-white/18 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="group inline-flex items-center gap-2 border-b border-white/50 px-1 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-solar-yellow hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   <span>{content.secondaryCta.label}</span>
                   <ArrowRight
@@ -222,18 +225,17 @@ export function HeroSection({ content }: HeroSectionProps) {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row lg:col-span-4 lg:flex-col">
+            <div className="grid grid-cols-2 gap-5 border-t border-white/25 pt-5 sm:gap-7 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               {content.floatingHighlights.map((highlight, index) => (
                 <div
                   data-hero-intro
                   key={highlight.label}
-                  style={{ animationDelay: `${index * 1.8}s` }}
-                  className="animate-subtle-float flex-1 rounded-2xl border border-white/15 bg-charcoal/45 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-solar-yellow/40"
+                  className={`py-2 ${index > 0 ? "lg:border-t lg:border-white/20 lg:pt-5" : ""}`}
                 >
-                  <p className="text-xs font-medium tracking-wide text-solar-lime">
+                  <p className="text-[10px] font-semibold tracking-[0.16em] text-solar-lime uppercase sm:text-xs">
                     {highlight.label}
                   </p>
-                  <p className="mt-2 font-display text-xl font-semibold text-white sm:text-2xl">
+                  <p className="mt-2 max-w-xs font-display text-base font-medium leading-snug text-white sm:text-lg">
                     {highlight.detail}
                   </p>
                 </div>

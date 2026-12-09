@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/hero/hero-solar-estate.jpg",
-        alt: "Rooftop solar panels on a residential home in India",
+        alt: "Solar panels on a suburban rooftop with tree-lined homes in the distance",
       },
     ],
   },

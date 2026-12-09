@@ -166,6 +166,9 @@ export function ProjectsSection({
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-charcoal/55 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"
                     />
+                    <span className="absolute top-5 left-5 rounded-full border border-white/30 bg-charcoal/45 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-md">
+                      Illustrative concept
+                    </span>
                     <div className="absolute right-5 bottom-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-forest backdrop-blur-md transition-all duration-300 group-hover:bg-solar-yellow group-hover:text-forest-deep">
                       <ArrowUpRight
                         className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -267,6 +270,9 @@ export function ProjectsSection({
 
               <div className="p-7 sm:p-9">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
+                  <span className="rounded-full bg-forest/10 px-3 py-1 font-semibold tracking-[0.12em] text-forest uppercase">
+                    Illustrative concept
+                  </span>
                   <span className="font-semibold text-forest uppercase tracking-[0.1em]">
                     {selectedProject.category}
                   </span>

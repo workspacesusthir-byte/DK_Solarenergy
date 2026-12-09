@@ -65,8 +65,8 @@ export function SchemeSection({ content }: SchemeSectionProps) {
           <div className="lg:col-span-6" data-home-gsap-reveal>
             <div className="scheme-feature relative min-h-[26rem] overflow-hidden rounded-[2rem] border border-white/15 bg-forest">
               <Image
-                src="/images/solar-panels/residential-solar.jpg"
-                alt="Solar panels mounted on the roof of a home in India"
+                src="/images/home/roof-solar-srinagar.jpg"
+                alt="Illustrative solar panels on a residential rooftop in Srinagar, India"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="scheme-feature-image object-cover"

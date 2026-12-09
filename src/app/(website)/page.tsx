@@ -1,4 +1,4 @@
-import { homeContent } from "@/data/home";
+import { homepageContent } from "@/data/homepage";
 import {
   AboutSection,
   ContactCtaSection,
@@ -8,7 +8,7 @@ import {
   ProjectsSection,
   SchemeSection,
   SchemePopup,
-  ServicesSection,
+  HomeServicesSection,
   SolarTransformationSection,
   WhyChooseUsSection,
 } from "@/components/home";
@@ -17,15 +17,18 @@ import { createPageMetadata } from "@/lib/metadata";
 export default function HomePage() {
   return (
     <HomeScrollMotion>
-      <HeroSection content={homeContent.hero} />
-      <AboutSection content={homeContent.about} />
-      <SolarTransformationSection image={homeContent.about.image} />
-      <ServicesSection content={homeContent.services} />
-      <SchemeSection content={homeContent.scheme} />
-      <WhyChooseUsSection content={homeContent.whyChooseUs} />
-      <ProjectsSection content={homeContent.projects} />
-      <HowItWorksSection content={homeContent.process} />
-      <ContactCtaSection content={homeContent.cta} />
+      <HeroSection content={homepageContent.hero} />
+      <AboutSection content={homepageContent.about} />
+      <SolarTransformationSection
+        image={homepageContent.about.image}
+        solarExampleImage={homepageContent.hero.image}
+      />
+      <HomeServicesSection content={homepageContent.services} />
+      <SchemeSection content={homepageContent.scheme} />
+      <WhyChooseUsSection content={homepageContent.whyChooseUs} />
+      <ProjectsSection content={homepageContent.projects} />
+      <HowItWorksSection content={homepageContent.process} />
+      <ContactCtaSection content={homepageContent.cta} />
       <SchemePopup />
     </HomeScrollMotion>
   );
@@ -36,6 +39,6 @@ export const metadata = createPageMetadata({
   description:
     "Explore rooftop solar for homes and businesses across Odisha. Get clear guidance on residential, commercial, and industrial solar, plus PM Surya Ghar.",
   path: "/",
-  image: homeContent.hero.image.src,
-  imageAlt: homeContent.hero.image.alt,
+  image: homepageContent.hero.image.src,
+  imageAlt: homepageContent.hero.image.alt,
 });

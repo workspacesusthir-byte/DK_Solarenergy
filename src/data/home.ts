@@ -315,7 +315,7 @@ export const homeContent: HomePageContent = {
     ctaLabel: "Prepare your enquiry",
     backgroundImage: {
       src: "/images/solar-panels/industrial-solar.jpg",
-      alt: "Solar installation crew working on an array of rooftop panels",
+      alt: "Aerial view of an industrial rooftop covered with solar panels",
     },
   },
 };

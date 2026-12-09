@@ -51,20 +51,6 @@
   }
 }
 
-@keyframes subtleFloat {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-subtle-float {
-  animation: subtleFloat 6s ease-in-out infinite;
-}
-
 .hero-scene {
   background:
     radial-gradient(ellipse at 70% 40%, rgb(244 196 48 / 12%), transparent 42%),
@@ -142,49 +128,6 @@
 
 .about-solar-scene {
   isolation: isolate;
-  box-shadow: 0 2rem 5rem -2rem rgb(7 23 17 / 35%);
-  background:
-    radial-gradient(ellipse at 74% 42%, rgb(255 199 92 / 24%), transparent 34%),
-    linear-gradient(160deg, #a4c8bc 0%, #e6c58e 54%, #f5dfb1 100%);
-}
-
-.about-solar-sky {
-  background:
-    linear-gradient(180deg, rgb(15 49 43 / 9%), transparent 66%),
-    radial-gradient(ellipse at 52% 100%, rgb(255 228 165 / 48%), transparent 45%);
-}
-
-.about-solar-glow {
-  z-index: 3;
-  top: 11%;
-  right: 22%;
-  width: 19%;
-  max-width: 7rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(255 214 126 / 30%) 0%,
-    rgb(255 205 100 / 12%) 46%,
-    transparent 74%
-  );
-  filter: blur(1.25rem);
-  transform-origin: center;
-}
-
-.about-solar-bulb {
-  z-index: 4;
-  top: 12%;
-  right: 27%;
-  width: clamp(3rem, 6vw, 4.75rem);
-  filter: drop-shadow(0 0 0.65rem rgb(255 205 100 / 30%));
-  transform-origin: 50% 80%;
-}
-
-.about-solar-bulb svg {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .about-solar-house {
@@ -194,16 +137,7 @@
 }
 
 .about-solar-photo {
-  filter: saturate(0.82) brightness(0.77);
   transform: scale(1.04);
-}
-
-.about-solar-photo-shade {
-  z-index: 2;
-  background:
-    radial-gradient(ellipse at 76% 34%, rgb(255 200 93 / 16%), transparent 32%),
-    linear-gradient(180deg, rgb(8 25 21 / 10%) 20%, transparent 46%, rgb(7 23 17 / 52%) 100%);
-  pointer-events: none;
 }
 
 .solar-compare-card {
@@ -212,24 +146,6 @@
 
 .solar-compare-frame {
   background: #39453d;
-}
-
-.solar-compare-before {
-  filter: grayscale(0.72) saturate(0.55) brightness(0.74);
-}
-
-.solar-compare-roof-cover {
-  position: absolute;
-  z-index: 1;
-  top: 24%;
-  left: 18%;
-  width: 37%;
-  height: 27%;
-  clip-path: polygon(0 62%, 39% 0, 100% 36%, 100% 92%, 11% 100%);
-  background:
-    repeating-linear-gradient(155deg, transparent 0 1.15rem, rgb(255 255 255 / 5%) 1.2rem 1.25rem),
-    linear-gradient(150deg, #454945, #292e2b 82%);
-  box-shadow: inset 0 1px rgb(255 255 255 / 12%);
 }
 
 .solar-compare-after {
@@ -259,8 +175,8 @@
 }
 
 .solar-compare-range {
-  height: 1.25rem;
-  padding-block: 0.35rem;
+  height: 2.75rem;
+  padding-block: 0.75rem;
   accent-color: #f4c430;
   cursor: ew-resize;
   touch-action: pan-y;
@@ -321,14 +237,9 @@
   html {
     scroll-behavior: auto;
   }
-  .animate-subtle-float {
-    animation: none;
-  }
   .hero-landscape,
   .hero-panels-clip,
   .about-solar-house,
-  .about-solar-bulb,
-  .about-solar-glow,
   .scheme-sun-orbit {
     will-change: auto;
   }
@@ -361,18 +272,6 @@
     grid-template-rows: repeat(3, minmax(0, 1fr));
   }
 
-  .about-solar-bulb {
-    top: 12%;
-    right: 18%;
-    width: clamp(2.5rem, 11vw, 3.25rem);
-  }
-
-  .about-solar-glow {
-    top: 10%;
-    right: 15%;
-    width: 23%;
-    filter: blur(0.9rem);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

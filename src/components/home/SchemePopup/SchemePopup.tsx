@@ -93,15 +93,15 @@ export function SchemePopup() {
 
         <div className="scheme-popup-image relative min-h-56 overflow-hidden bg-forest-deep md:min-h-full">
           <Image
-            src="/images/solar-panels/residential-solar.jpg"
-            alt="Solar panels mounted on the roof of a home in India"
+            src="/images/home/roof-solar-srinagar.jpg"
+            alt="Illustrative solar panels on a residential rooftop in Srinagar, India"
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/10 to-forest-deep/15" />
           <p className="absolute bottom-6 left-6 rounded-full border border-white/30 bg-forest-deep/45 px-4 py-2 text-[10px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-md">
-            A rooftop solar concept · Odisha
+            Illustrative rooftop solar · India
           </p>
         </div>
 

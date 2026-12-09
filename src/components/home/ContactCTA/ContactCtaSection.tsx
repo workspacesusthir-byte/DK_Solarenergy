@@ -99,7 +99,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
   return (
     <section id="quote" className="scroll-mt-24 bg-offwhite py-20 lg:py-28">
       <Container>
-        <div className="relative overflow-hidden rounded-[2rem] bg-forest-deep text-white">
+        <div className="relative overflow-hidden bg-forest-deep text-white">
           <Image
             src={content.backgroundImage.src}
             alt={content.backgroundImage.alt}
@@ -157,7 +157,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
             </Reveal>
 
             <Reveal delay={0.12} className="lg:col-span-6">
-              <div className="rounded-3xl border border-white/15 bg-white p-7 text-charcoal shadow-2xl sm:p-9">
+              <div className="rounded-2xl border border-white/15 bg-white p-7 text-charcoal shadow-2xl sm:p-9">
                 {submitted ? (
                   <div className="py-6" role="status" aria-live="polite">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-solar-lime">

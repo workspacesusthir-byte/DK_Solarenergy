@@ -27,12 +27,10 @@ export function AboutSection({ content }: AboutSectionProps) {
       media = gsap.matchMedia();
 
       const animateScene = (withParallax: boolean) => {
-        const sky = scene.querySelector<HTMLElement>(".about-solar-sky");
         const house = scene.querySelector<HTMLElement>("[data-about-house]");
-        const bulb = scene.querySelector<HTMLElement>("[data-about-bulb]");
-        const glow = scene.querySelector<HTMLElement>("[data-about-bulb-glow]");
+        const photo = scene.querySelector<HTMLElement>(".about-solar-photo");
 
-        if (!sky || !house || !bulb || !glow) return;
+        if (!house || !photo) return;
 
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -46,32 +44,23 @@ export function AboutSection({ content }: AboutSectionProps) {
 
         if (withParallax) {
           timeline.fromTo(
-            sky,
-            { yPercent: 4 },
-            { yPercent: -4, ease: "none" },
+            photo,
+            { yPercent: 3, scale: 1.04 },
+            { yPercent: -3, scale: 1.08, ease: "none" },
             0
           );
         }
 
-        timeline
-          .fromTo(
-            house,
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", ease: "none" },
-            0
-          )
-          .fromTo(
-            bulb,
-            { autoAlpha: 0.55, scale: 0.88 },
-            { autoAlpha: 0.92, scale: 1, ease: "none" },
-            0.3
-          )
-          .fromTo(
-            glow,
-            { autoAlpha: 0.2, scale: 0.85 },
-            { autoAlpha: 0.68, scale: 1, ease: "none" },
-            0.3
-          );
+        timeline.fromTo(
+          house,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            immediateRender: false,
+          },
+          0
+        );
       };
 
       media.add(
@@ -93,16 +82,15 @@ export function AboutSection({ content }: AboutSectionProps) {
   return (
     <section id="about" className="bg-offwhite py-24 lg:py-36">
       <Container>
-        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <div
               ref={sceneRef}
               data-about-solar-scene
-              className="about-solar-scene relative aspect-[4/4.6] w-full overflow-hidden rounded-3xl"
+              className="about-solar-scene relative aspect-[4/3.5] w-full overflow-hidden bg-forest-deep sm:aspect-[4/3]"
               role="img"
               aria-label={content.image.alt}
             >
-              <div className="about-solar-sky absolute inset-0" />
               <div
                 data-about-house
                 className="about-solar-house absolute inset-0"
@@ -116,68 +104,43 @@ export function AboutSection({ content }: AboutSectionProps) {
                   className="about-solar-photo object-cover"
                 />
               </div>
-              <div
-                data-about-bulb-glow
-                className="about-solar-glow absolute"
-                aria-hidden="true"
-              />
-              <div
-                data-about-bulb
-                className="about-solar-bulb absolute"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 120 160" fill="none">
-                  <path
-                    d="M60 7C30.7 7 11 28.1 11 54.2c0 18.4 10.1 29.7 21.3 42.6 6 6.9 9.7 13.3 10.8 22.2h33.8c1.1-8.9 4.8-15.3 10.8-22.2C99 83.9 109 72.6 109 54.2 109 28.1 89.3 7 60 7Z"
-                    fill="url(#bulb-fill)"
-                    stroke="#FFF3C4"
-                    strokeWidth="3"
-                  />
-                  <path
-                    d="M45 124h30m-27 10h24m-19 10h14"
-                    stroke="#F5C85B"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M60 28v21m-20-9 12 16m28-16L68 56"
-                    stroke="#FFF9DF"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    opacity=".85"
-                  />
-                  <defs>
-                    <radialGradient
-                      id="bulb-fill"
-                      cx="0"
-                      cy="0"
-                      r="1"
-                      gradientTransform="matrix(41 58 -47 33 47 39)"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop stopColor="#FFF9D8" />
-                      <stop offset=".52" stopColor="#FFD66E" />
-                      <stop offset="1" stopColor="#F4A832" />
-                    </radialGradient>
-                  </defs>
-                </svg>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/70 via-transparent to-forest-deep/10" />
+              <div className="absolute top-5 left-5 z-10 border-l border-solar-yellow pl-3 text-[10px] font-semibold tracking-[0.18em] text-white uppercase sm:top-7 sm:left-7">
+                India · Illustrative
               </div>
-              <div className="about-solar-photo-shade absolute inset-0" />
-              <div className="absolute top-5 left-5 z-10 rounded-full border border-white/30 bg-forest/45 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-md">
-                ODISHA · ROOFTOP SOLAR
-              </div>
-              <p lang="or" className="odia-text absolute right-5 bottom-5 z-10 rounded-full border border-white/20 bg-forest/75 px-4 py-2 text-sm text-solar-yellow backdrop-blur-md">
+              <p lang="or" className="odia-text absolute right-5 bottom-5 z-10 text-sm text-white sm:right-7 sm:bottom-7">
                 ଆସନ୍ତୁ, ସୌର ଶକ୍ତି ଆପଣାନ୍ତୁ
               </p>
             </div>
+            <p className="mt-3 text-xs text-muted">
+              Illustrative photo only — not a DK Solar customer installation.
+              {" "}Photo:{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Rooftop_Solar_panels_on_homes_in_Mehsana,_Gujarat,_India.jpg"
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 hover:text-forest"
+              >
+                Nizil Shah / Wikimedia Commons
+              </a>
+              {" "}·{" "}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 hover:text-forest"
+              >
+                CC BY-SA 4.0
+              </a>
+            </p>
           </div>
 
-          <div className="flex flex-col justify-center lg:col-span-6 lg:pl-6 lg:pt-6">
+          <div className="flex flex-col justify-center lg:col-span-6 lg:pl-4">
             <Reveal>
               <p className="text-xs font-semibold tracking-[0.18em] text-forest uppercase">
                 {content.eyebrow}
               </p>
-              <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.06] tracking-tight text-charcoal sm:text-4xl lg:text-5xl">
+              <h2 className="mt-5 max-w-xl font-display text-4xl font-medium leading-[1.04] tracking-[-0.045em] text-charcoal sm:text-5xl lg:text-6xl">
                 {content.headline}
               </h2>
             </Reveal>
@@ -188,7 +151,7 @@ export function AboutSection({ content }: AboutSectionProps) {
               ))}
             </Reveal>
 
-            <Reveal delay={0.28} className="mt-8 grid gap-6 sm:grid-cols-2">
+            <Reveal delay={0.28} className="mt-8 grid gap-6 border-y border-charcoal/15 py-6 sm:grid-cols-2">
               {content.strengths.map((strength) => (
                 <div key={strength.title}>
                   <h3 className="font-display text-base font-semibold text-charcoal">
@@ -201,15 +164,16 @@ export function AboutSection({ content }: AboutSectionProps) {
               ))}
             </Reveal>
 
-            <Reveal delay={0.34} className="mt-10">
+            <Reveal delay={0.34} className="mt-8 flex flex-wrap items-end justify-between gap-6">
+              <p className="max-w-sm text-sm font-medium leading-relaxed text-forest">
+                {content.mission}
+              </p>
               <Link
                 href="/about"
                 className="group inline-flex items-center gap-2.5 font-display text-sm font-semibold text-forest transition-colors hover:text-forest-mid"
               >
-                <span>Learn about our approach</span>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest text-solar-yellow transition-transform duration-200 group-hover:translate-x-1">
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <span>Our approach</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </Link>
             </Reveal>
           </div>
