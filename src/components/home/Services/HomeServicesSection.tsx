@@ -17,7 +17,7 @@ export function HomeServicesSection({
   const [residential, commercial, industrial, maintenance] = content.items;
 
   return (
-    <section id="services" className="scroll-mt-24 bg-offwhite py-24 lg:py-36">
+    <section id="services" className="scroll-mt-24 bg-offwhite py-16 lg:py-24">
       <Container>
         <div className="grid gap-8 border-b border-charcoal/15 pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div data-home-gsap-reveal>
@@ -43,7 +43,7 @@ export function HomeServicesSection({
           installations are shown.
         </p>
 
-        <div className="mt-12 space-y-14 lg:mt-16 lg:space-y-20">
+        <div className="mt-8 space-y-10 lg:mt-12 lg:space-y-14">
           {residential ? (
             <article
               id={residential.id}
@@ -247,7 +247,7 @@ export function HomeServicesSection({
           {maintenance ? (
             <article
               id={maintenance.id}
-              className="grid items-center gap-8 border-b border-charcoal/15 pb-12 lg:grid-cols-12 lg:gap-12"
+              className="grid items-center gap-6 border-b border-charcoal/15 pb-8 lg:grid-cols-12 lg:gap-10"
             >
               <div
                 data-home-gsap-reveal

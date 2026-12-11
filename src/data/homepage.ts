@@ -1,5 +1,5 @@
 import { homeContent } from "@/data/home";
-import type { HomePageContent } from "@/types/content";
+import type { HomePageContent, MediaAsset } from "@/types/content";
 
 const homepageImages = {
   rooftop: {
@@ -22,6 +22,11 @@ const homepageImages = {
     src: "/images/solar-panels/industrial-solar.jpg",
     alt: "Aerial view of a large industrial rooftop covered with solar panels",
   },
+};
+
+export const homepageSolarRoofImage: MediaAsset = {
+  src: "/images/home/rooftops-howrah.jpg",
+  alt: "Urban rooftops in Howrah, West Bengal, India",
 };
 
 export const homepageContent: HomePageContent = {
@@ -51,10 +56,18 @@ export const homepageContent: HomePageContent = {
         detail: "Plan around site conditions and power needs.",
       },
     ],
-    image: homepageImages.rooftop,
+    image: {
+      src: "/images/solar-panels/commercial-solar.jpg",
+      alt: "Solar panels covering a large commercial rooftop beneath a cloudy sky",
+    },
   },
   about: {
     ...homeContent.about,
+    eyebrow: "Odisha rooftop solar · PM Surya Ghar",
+    headline: "Your roof. A clearer solar plan.",
+    paragraphs: [
+      "Understand roof suitability, installation steps and PM Surya Ghar requirements before you decide. Eligibility and assistance depend on current official scheme rules.",
+    ],
     image: homepageImages.urbanRooftops,
   },
   services: {

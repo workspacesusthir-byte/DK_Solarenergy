@@ -57,7 +57,7 @@ export function ProjectsSection({
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="scroll-mt-24 bg-offwhite py-24 lg:py-36">
+    <section id="projects" className="scroll-mt-24 bg-offwhite py-16 lg:py-24">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
@@ -111,7 +111,7 @@ export function ProjectsSection({
         </div>
 
         {/* Asymmetrical Editorial Gallery Grid */}
-        <div className="mt-14 grid gap-8 lg:grid-cols-12">
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
           {visibleProjects.map((project, index) => {
             const isWideSpan =
               activeCategory === "All"

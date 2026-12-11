@@ -97,7 +97,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
   )}&body=${encodeURIComponent(emailBody)}`;
 
   return (
-    <section id="quote" className="scroll-mt-24 bg-offwhite py-20 lg:py-28">
+    <section id="quote" className="scroll-mt-24 bg-offwhite py-16 lg:py-20">
       <Container>
         <div className="relative overflow-hidden bg-forest-deep text-white">
           <Image
@@ -113,7 +113,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
             className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-forest-deep/90 to-forest-deep/75"
           />
 
-          <div className="relative z-10 grid items-center gap-12 p-8 sm:p-12 lg:grid-cols-12 lg:gap-14 lg:p-16">
+          <div className="relative z-10 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
             <Reveal className="lg:col-span-6">
               <p className="text-xs font-semibold tracking-[0.18em] text-solar-lime uppercase">
                 {content.eyebrow}

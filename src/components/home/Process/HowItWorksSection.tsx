@@ -29,7 +29,7 @@ export function HowItWorksSection({ content }: HowItWorksSectionProps) {
     <section
       id="process"
       ref={sectionRef}
-      className="overflow-hidden bg-white py-24 lg:py-36"
+      className="overflow-hidden bg-white py-16 lg:py-24"
     >
       <Container>
         <div className="grid items-end gap-8 lg:grid-cols-12">
@@ -47,7 +47,7 @@ export function HowItWorksSection({ content }: HowItWorksSectionProps) {
           </p>
         </div>
 
-        <div className="relative mt-14 lg:mt-20">
+        <div className="relative mt-10 lg:mt-14">
           <div
             aria-hidden="true"
             className="absolute top-3 bottom-5 left-[13px] w-px bg-charcoal/12 lg:hidden"
@@ -71,7 +71,7 @@ export function HowItWorksSection({ content }: HowItWorksSectionProps) {
             className="absolute top-[13px] right-6 left-6 hidden h-px origin-left bg-gradient-to-r from-forest via-solar-lime to-solar-yellow lg:block"
           />
 
-          <ol className="relative m-0 grid list-none gap-8 p-0 lg:grid-cols-4 lg:gap-0">
+          <ol className="relative m-0 grid list-none gap-6 p-0 lg:grid-cols-4 lg:gap-0">
             {content.steps.map((step) => (
               <li
                 key={step.step}

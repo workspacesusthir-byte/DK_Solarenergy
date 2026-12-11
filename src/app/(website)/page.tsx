@@ -1,4 +1,4 @@
-import { homepageContent } from "@/data/homepage";
+import { homepageContent, homepageSolarRoofImage } from "@/data/homepage";
 import {
   AboutSection,
   ContactCtaSection,
@@ -19,10 +19,7 @@ export default function HomePage() {
     <HomeScrollMotion>
       <HeroSection content={homepageContent.hero} />
       <AboutSection content={homepageContent.about} />
-      <SolarTransformationSection
-        image={homepageContent.about.image}
-        solarExampleImage={homepageContent.hero.image}
-      />
+      <SolarTransformationSection image={homepageSolarRoofImage} />
       <HomeServicesSection content={homepageContent.services} />
       <SchemeSection content={homepageContent.scheme} />
       <WhyChooseUsSection content={homepageContent.whyChooseUs} />

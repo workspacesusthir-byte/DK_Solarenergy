@@ -14,14 +14,14 @@ export function SchemeSection({ content }: SchemeSectionProps) {
   return (
     <section
       id="pm-surya-ghar"
-      className="relative isolate overflow-hidden bg-[#10271E] py-24 text-white lg:py-32"
+      className="relative isolate overflow-hidden bg-[#10271E] py-16 text-white lg:py-24"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 right-[-8rem] h-[32rem] w-[32rem] rounded-full bg-solar-yellow/12 blur-[130px]"
       />
       <Container className="relative z-10">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6" data-home-gsap-reveal>
             <p className="text-xs font-bold tracking-[0.2em] text-solar-lime uppercase">
               {content.eyebrow}
@@ -97,7 +97,7 @@ export function SchemeSection({ content }: SchemeSectionProps) {
 
         <div
           data-home-gsap-reveal
-          className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3 lg:mt-16"
+          className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3 lg:mt-12"
         >
           {content.points.map((point, index) => (
             <div key={point} className="bg-[#10271E] p-6 sm:p-8">

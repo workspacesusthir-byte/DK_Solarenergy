@@ -9,10 +9,10 @@ export function WhyChooseUsSection({ content }: WhyChooseUsSectionProps) {
   return (
     <section
       aria-labelledby="why-choose-us-heading"
-      className="relative overflow-hidden bg-[#F0EFE8] py-24 lg:py-36"
+      className="relative overflow-hidden bg-[#F0EFE8] py-16 lg:py-24"
     >
       <Container>
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div
             className="self-start lg:col-span-5 lg:pt-4"
             data-home-gsap-reveal
@@ -33,7 +33,7 @@ export function WhyChooseUsSection({ content }: WhyChooseUsSectionProps) {
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
               {content.description}
             </p>
-            <p className="mt-12 border-t border-charcoal/15 pt-5 text-xs font-semibold tracking-[0.16em] text-forest uppercase">
+            <p className="mt-8 border-t border-charcoal/15 pt-5 text-xs font-semibold tracking-[0.16em] text-forest uppercase">
               Local context. Clear next steps.
             </p>
           </div>
@@ -42,7 +42,7 @@ export function WhyChooseUsSection({ content }: WhyChooseUsSectionProps) {
             {content.items.map((item) => (
               <li
                 key={item.title}
-                className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-charcoal/15 py-7 sm:grid-cols-[5rem_1fr] sm:gap-6 sm:py-9"
+                className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-charcoal/15 py-5 sm:grid-cols-[5rem_1fr] sm:gap-6 sm:py-6"
                 data-home-gsap-reveal
               >
                 <span
