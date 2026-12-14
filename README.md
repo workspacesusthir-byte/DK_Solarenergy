@@ -33,7 +33,8 @@ Next.js App Router foundation for the **DK Solar & Energy** corporate website, b
 │   │   ├── (website)/        # Public corporate website routes
 │   │   │   ├── layout.tsx
 │   │   │   └── page.tsx
-│   │   ├── cms/              # Future admin CMS route placeholder
+│   │   ├── api/              # Enquiry submission and authenticated CMS APIs
+│   │   ├── cms/              # Private enquiry inbox
 │   │   │   └── page.tsx
 │   │   ├── globals.css       # Tailwind v4 imports & brand theme tokens
 │   │   └── layout.tsx        # Root layout with Google Fonts & metadata
@@ -75,6 +76,34 @@ Next.js App Router foundation for the **DK Solar & Energy** corporate website, b
    npm run start
    ```
 
+## Enquiry Inbox Setup
+
+The homepage and contact form save enquiries to the MongoDB `inquiries`
+collection. Each record includes its source (`home` or `contact`), submission
+time, requested service, optional bill range, and a status for the CMS inbox.
+
+Add these values to the ignored `.env.local` file:
+
+```env
+MONGODB_URI=
+MONGODB_DB=dk_solarenergy
+CMS_ADMIN_USERNAME=
+CMS_ADMIN_PASSWORD=
+CMS_SESSION_SECRET=
+```
+
+Use the MongoDB connection string from Compass or Atlas without sharing it in
+source control. Choose a unique CMS password and set `CMS_SESSION_SECRET` to a
+random value of at least 32 characters. To generate one locally, run:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+The `/cms` inbox requires the CMS credentials and shows the latest 250
+submissions. Configure the same environment variables in the production
+hosting environment; local `.env.local` values are not deployed.
+
 ## Routes
 
 - `/` — Public website homepage foundation
@@ -83,4 +112,4 @@ Next.js App Router foundation for the **DK Solar & Energy** corporate website, b
 - `/projects` — Illustrative solar project concepts
 - `/government-schemes` — Official solar support pathways for Odisha
 - `/contact` — Solar consultation contact form
-- `/cms` — CMS workspace placeholder for future phases
+- `/cms` — Authenticated enquiry inbox for homepage and contact form submissions

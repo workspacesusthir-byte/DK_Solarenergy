@@ -306,13 +306,13 @@ export const homeContent: HomePageContent = {
     eyebrow: "Solar in Odisha",
     headline: "Start with your property and power needs.",
     description:
-      "Share a few details to prepare an email for DK Solar. Review it and send it from your email app.",
+      "Share a few details and send your enquiry securely to the DK Solar team.",
     highlights: [
       "Discuss rooftop options for your property",
       "Understand installation and utility steps",
       "Ask which scheme requirements to verify",
     ],
-    ctaLabel: "Prepare your enquiry",
+    ctaLabel: "Submit your enquiry",
     backgroundImage: {
       src: "/images/solar-panels/industrial-solar.jpg",
       alt: "Aerial view of an industrial rooftop covered with solar panels",

@@ -18,7 +18,7 @@ export default function HomePage() {
       <SolarTransformationSection image={homepageSolarRoofImage} />
       <SchemeSection content={homepageContent.scheme} />
       <HowItWorksSection content={homepageContent.process} />
-      <ContactCtaSection content={homepageContent.cta} />
+      <ContactCtaSection content={homepageContent.cta} source="home" />
     </HomeScrollMotion>
   );
 }

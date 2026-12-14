@@ -4,12 +4,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Check, CheckCircle2, Mail } from "lucide-react";
 import type { CtaContent } from "@/types/content";
+import type { InquirySource } from "@/types/inquiry";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/shared/Container/Container";
 import { Reveal } from "@/components/animations/Reveal";
 
 interface ContactCtaSectionProps {
   content: CtaContent;
+  source: InquirySource;
 }
 
 interface QuoteFormState {
@@ -35,11 +37,15 @@ const INITIAL_FORM_STATE: QuoteFormState = {
   monthlyBill: "",
 };
 
-export function ContactCtaSection({ content }: ContactCtaSectionProps) {
+export function ContactCtaSection({
+  content,
+  source,
+}: ContactCtaSectionProps) {
   const [formState, setFormState] =
     useState<QuoteFormState>(INITIAL_FORM_STATE);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const syncServiceFromUrl = () => {
@@ -59,7 +65,7 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
     };
   }, []);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
 
@@ -82,19 +88,39 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
       return;
     }
 
-    setSubmitted(true);
-  };
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formState,
+          fullName: trimmedName,
+          email: trimmedEmail,
+          phone: trimmedPhone,
+          source,
+        }),
+      });
+      const result = (await response.json()) as { error?: string };
 
-  const emailBody = [
-    `Name: ${formState.fullName.trim()}`,
-    `Email: ${formState.email.trim()}`,
-    `Phone: ${formState.phone.trim() || "Not provided"}`,
-    `Solar solution: ${formState.propertyType}`,
-    `Monthly electricity bill: ${formState.monthlyBill}`,
-  ].join("\n");
-  const emailHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-    "Solar consultation enquiry"
-  )}&body=${encodeURIComponent(emailBody)}`;
+      if (!response.ok) {
+        setErrorMessage(
+          result.error ??
+            "We couldn't save your enquiry. Please try again or email us."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Could not submit solar enquiry.", error);
+      setErrorMessage(
+        "We couldn't reach the server. Please check your connection and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section id="quote" className="scroll-mt-24 bg-offwhite py-16 lg:py-20">
@@ -164,24 +190,18 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                       <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <h3 className="mt-5 font-display text-2xl font-semibold text-charcoal">
-                      Solar consultation enquiry
+                      Enquiry received
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted">
-                      Your details are ready. Open an email with your enquiry,
-                      review it, and send it to contact DK Solar.
+                      Your details have been securely saved. The DK Solar team
+                      will follow up using the contact information you provided.
                     </p>
-                    <a
-                      href={emailHref}
-                      className="mt-6 inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-mid"
-                    >
-                      Email your enquiry
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
                     <button
                       type="button"
                       onClick={() => {
                         setFormState(INITIAL_FORM_STATE);
                         setSubmitted(false);
+                        setErrorMessage(null);
                       }}
                       className="mt-7 inline-flex items-center gap-2 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:bg-offwhite"
                     >
@@ -189,15 +209,13 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
                       <h3 className="font-display text-2xl font-semibold text-charcoal">
                         {content.ctaLabel}
                       </h3>
                       <p className="mt-1 text-sm text-muted">
-                        Choose “Email your enquiry” to open a draft, review the
-                        details, and send it. This website does not transmit the
-                        form.
+                        Share a few details and our team will be in touch.
                       </p>
                     </div>
 
@@ -287,10 +305,9 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
                       <div>
                         <label
                           htmlFor="quote-bill"
-                          className="block text-xs font-semibold text-charcoal"
+                          className="block whitespace-nowrap text-xs font-semibold text-charcoal"
                         >
-                          Average Monthly Electricity Bill
-                          {" "}(optional)
+                          Monthly bill (optional)
                         </label>
                         <select
                           id="quote-bill"
@@ -360,9 +377,12 @@ export function ContactCtaSection({ content }: ContactCtaSectionProps) {
 
                     <button
                       type="submit"
-                      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-7 py-4 text-sm font-semibold text-forest-deep transition-all duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow"
+                      disabled={isSubmitting}
+                      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-7 py-4 text-sm font-semibold text-forest-deep transition-all duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow disabled:cursor-wait disabled:opacity-70"
                     >
-                      <span>{content.ctaLabel}</span>
+                      <span>
+                        {isSubmitting ? "Saving enquiry…" : content.ctaLabel}
+                      </span>
                       <ArrowUpRight
                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
