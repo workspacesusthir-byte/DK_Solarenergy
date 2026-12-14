@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { readPublicSiteSettings } from "@/lib/site-settings";
 
 interface PageMetadataOptions {
   title: string;
@@ -9,33 +10,37 @@ interface PageMetadataOptions {
   imageAlt?: string;
 }
 
-export function createPageMetadata({
+export async function createPageMetadata({
   title,
   description,
   path,
   image = "/images/hero/hero-solar-estate.jpg",
   imageAlt = "Solar panels on a suburban rooftop with tree-lined homes in the distance",
-}: PageMetadataOptions): Metadata {
+}: PageMetadataOptions): Promise<Metadata> {
+  const settings = await readPublicSiteSettings();
+  const socialTitle = settings.ogTitle || title;
+  const socialDescription = settings.ogDescription || description;
+  const socialImage = settings.ogImage || image;
   return {
-    title,
-    description,
+    title: path === "/" ? settings.seoTitle || title : title,
+    description: path === "/" ? settings.seoDescription || description : description,
     alternates: {
       canonical: path,
     },
     openGraph: {
-      title,
-      description,
+      title: socialTitle,
+      description: socialDescription,
       url: path,
-      siteName: siteConfig.name,
+      siteName: settings.siteName || siteConfig.name,
       locale: "en_IN",
       type: "website",
-      images: [{ url: image, alt: imageAlt }],
+      images: [{ url: socialImage, alt: settings.ogTitle || imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
-      images: [image],
+      title: socialTitle,
+      description: socialDescription,
+      images: [socialImage],
     },
   };
 }

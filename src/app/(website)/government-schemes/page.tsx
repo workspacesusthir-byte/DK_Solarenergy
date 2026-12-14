@@ -12,14 +12,16 @@ import { Container } from "@/components/shared/Container/Container";
 import { homeContent } from "@/data/home";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
+export async function generateMetadata() {
+  return createPageMetadata({
   title: "PM Surya Ghar Yojana Odisha | Solar Schemes | DK Solar",
   description:
     "Understand PM Surya Ghar for eligible Odisha households, check official guidance, and explore agriculture and industry solar support routes.",
   path: "/government-schemes",
   image: "/images/solar-panels/residential-solar.jpg",
   imageAlt: "Solar panels on a home roof beside palm trees",
-});
+  });
+}
 
 interface SchemeGuide {
   audience: string;

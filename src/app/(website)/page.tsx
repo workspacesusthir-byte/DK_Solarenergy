@@ -9,8 +9,10 @@ import {
   SolarTransformationSection,
 } from "@/components/home";
 import { createPageMetadata } from "@/lib/metadata";
+import { readPublicSiteSettings } from "@/lib/site-settings";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const settings = await readPublicSiteSettings();
   return (
     <HomeScrollMotion>
       <HeroSection content={homepageContent.hero} />
@@ -18,16 +20,18 @@ export default function HomePage() {
       <SolarTransformationSection image={homepageSolarRoofImage} />
       <SchemeSection content={homepageContent.scheme} />
       <HowItWorksSection content={homepageContent.process} />
-      <ContactCtaSection content={homepageContent.cta} source="home" />
+      <ContactCtaSection content={homepageContent.cta} source="home" contactEmail={settings.contactEmail} />
     </HomeScrollMotion>
   );
 }
 
-export const metadata = createPageMetadata({
-  title: "Solar Panel Installation in Odisha | DK Solar & Energy",
-  description:
-    "Explore rooftop solar for homes and businesses across Odisha. Get clear guidance on residential, commercial, and industrial solar, plus PM Surya Ghar.",
-  path: "/",
-  image: homepageContent.hero.image.src,
-  imageAlt: homepageContent.hero.image.alt,
-});
+export async function generateMetadata() {
+  return createPageMetadata({
+    title: "Solar Panel Installation in Odisha | DK Solar & Energy",
+    description:
+      "Explore rooftop solar for homes and businesses across Odisha. Get clear guidance on residential, commercial, and industrial solar, plus PM Surya Ghar.",
+    path: "/",
+    image: homepageContent.hero.image.src,
+    imageAlt: homepageContent.hero.image.alt,
+  });
+}

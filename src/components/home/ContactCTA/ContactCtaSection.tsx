@@ -5,13 +5,13 @@ import Image from "next/image";
 import { ArrowUpRight, Check, CheckCircle2, Mail } from "lucide-react";
 import type { CtaContent } from "@/types/content";
 import type { InquirySource } from "@/types/inquiry";
-import { siteConfig } from "@/config/site";
 import { Container } from "@/components/shared/Container/Container";
 import { Reveal } from "@/components/animations/Reveal";
 
 interface ContactCtaSectionProps {
   content: CtaContent;
   source: InquirySource;
+  contactEmail: string;
 }
 
 interface QuoteFormState {
@@ -40,6 +40,7 @@ const INITIAL_FORM_STATE: QuoteFormState = {
 export function ContactCtaSection({
   content,
   source,
+  contactEmail,
 }: ContactCtaSectionProps) {
   const [formState, setFormState] =
     useState<QuoteFormState>(INITIAL_FORM_STATE);
@@ -167,16 +168,16 @@ export function ContactCtaSection({
               </ul>
 
               <div className="mt-10 flex flex-wrap gap-6 border-t border-white/15 pt-8 text-sm text-white/80">
-                {siteConfig.contact.email ? (
+                {contactEmail ? (
                   <a
-                    href={`mailto:${siteConfig.contact.email}`}
+                    href={`mailto:${contactEmail}`}
                     className="inline-flex items-center gap-2 transition-colors hover:text-solar-yellow"
                   >
                     <Mail
                       className="h-4 w-4 text-solar-yellow"
                       aria-hidden="true"
                     />
-                    {siteConfig.contact.email}
+                    {contactEmail}
                   </a>
                 ) : null}
               </div>

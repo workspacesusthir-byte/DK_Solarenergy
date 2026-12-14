@@ -7,14 +7,16 @@ import { Container } from "@/components/shared/Container/Container";
 import { homeContent } from "@/data/home";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
+export async function generateMetadata() {
+  return createPageMetadata({
   title: "Residential & Commercial Solar Services in Odisha | DK Solar",
   description:
     "Explore residential, commercial, industrial, and solar support services in Odisha, shaped around your roof, energy use, and site requirements.",
   path: "/services",
   image: homeContent.services.items[0].image.src,
   imageAlt: homeContent.services.items[0].image.alt,
-});
+  });
+}
 
 export default function ServicesPage() {
   const { services, hero } = homeContent;

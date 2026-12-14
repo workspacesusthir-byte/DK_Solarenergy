@@ -98,9 +98,11 @@ CMS_SESSION_SECRET=
 Create a MySQL database and user in your hosting control panel, then grant the
 user access to that database. Use the exact database host shown by your host;
 `localhost` only works when the application runs on the same host. Import
-[`database/create-inquiries.sql`](./database/create-inquiries.sql) into that
-database using phpMyAdmin or your host's database tool. Keep database
-credentials out of source control and never use a `NEXT_PUBLIC_` prefix.
+[`database/create-inquiries.sql`](./database/create-inquiries.sql) and
+[`database/create-site-settings.sql`](./database/create-site-settings.sql)
+into that database using phpMyAdmin or your host's database tool. Keep
+database credentials out of source control and never use a `NEXT_PUBLIC_`
+prefix.
 
 Choose a unique CMS password and set `CMS_SESSION_SECRET` to a random value of
 at least 32 characters. To generate one locally, run:
@@ -109,10 +111,20 @@ at least 32 characters. To generate one locally, run:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-The `/cms` inbox requires the CMS credentials and shows the latest 250
-submissions. Configure the same environment variables in the production
-hosting environment; local `.env.local` values are not deployed. Restart the
-application after changing environment variables.
+The `/cms` admin workspace requires the server environment variables above in the
+production hosting environment; local `.env.local` values are not deployed.
+Configure them in the hosting provider's app service and redeploy/restart the
+app after changing them. If CMS says sign-in is not configured, check the
+three `CMS_*` variables in the deployed service. If enquiries or settings do
+not load, verify the MySQL connection details and that both SQL scripts were
+imported into that database.
+
+The admin workspace includes an enquiry inbox, header/footer link and contact
+settings, search/Open Graph metadata and site icon settings, plus enquiry
+analytics. Changes are stored in MySQL and applied to the live website. Image
+settings accept a public URL or a path to an image already hosted by the site;
+the CMS does not provide file uploads. Analytics summarize the latest 250
+enquiries and do not require a separate tracking service.
 
 ## Routes
 
@@ -122,4 +134,4 @@ application after changing environment variables.
 - `/projects` — Illustrative solar project concepts
 - `/government-schemes` — Official solar support pathways for Odisha
 - `/contact` — Solar consultation contact form
-- `/cms` — Authenticated enquiry inbox for homepage and contact form submissions
+- `/cms` — Authenticated admin workspace for enquiries and site settings

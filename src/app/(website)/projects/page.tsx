@@ -8,14 +8,16 @@ import { Container } from "@/components/shared/Container/Container";
 import { homeContent } from "@/data/home";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
+export async function generateMetadata() {
+  return createPageMetadata({
   title: "Solar Project Concepts for Odisha | DK Solar & Energy",
   description:
     "Browse illustrative residential, commercial, and industrial solar concepts. These are design examples, not completed DK Solar customer installations.",
   path: "/projects",
   image: homeContent.projects.items[0].image.src,
   imageAlt: homeContent.projects.items[0].image.alt,
-});
+  });
+}
 
 export default function ProjectsPage() {
   const { projects } = homeContent;

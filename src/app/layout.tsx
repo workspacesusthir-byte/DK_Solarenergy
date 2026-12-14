@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Noto_Sans_Oriya, Space_Grotesk } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { readPublicSiteSettings } from "@/lib/site-settings";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -23,34 +24,34 @@ const notoSansOriya = Noto_Sans_Oriya({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: siteConfig.title,
-  description: siteConfig.description,
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: "/images/hero/hero-solar-estate.jpg",
-        alt: "Solar panels on a suburban rooftop with tree-lined homes in the distance",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: ["/images/hero/hero-solar-estate.jpg"],
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await readPublicSiteSettings();
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: settings.seoTitle || settings.siteTitle,
+    description: settings.seoDescription || settings.siteDescription,
+    icons: settings.siteIcon ? { icon: settings.siteIcon } : undefined,
+    robots: { index: true, follow: true },
+    openGraph: {
+      title: settings.ogTitle || settings.seoTitle,
+      description: settings.ogDescription || settings.seoDescription,
+      siteName: settings.siteName,
+      locale: "en_IN",
+      type: "website",
+      images: settings.ogImage
+        ? [{ url: settings.ogImage, alt: settings.ogTitle || settings.siteName }]
+        : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: settings.ogTitle || settings.seoTitle,
+      description: settings.ogDescription || settings.seoDescription,
+      images: settings.ogImage ? [settings.ogImage] : [],
+    },
+  };
+}
 
 export default function RootLayout({
   children,

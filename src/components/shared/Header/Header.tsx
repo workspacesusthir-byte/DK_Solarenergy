@@ -5,12 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
-import { headerCta, mainNavigation } from "@/config/navigation";
 import { Logo } from "@/components/shared/Logo/Logo";
 import { Container } from "@/components/shared/Container/Container";
 import { cn } from "@/lib/utils";
+import type { SiteSettings } from "@/types/site-settings";
 
-export function Header() {
+export function Header({ settings }: { settings: SiteSettings }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -60,7 +60,7 @@ export function Header() {
             aria-label="Primary Navigation"
             className="hidden items-center gap-4 lg:flex xl:gap-8"
           >
-            {mainNavigation.map((item) => (
+            {settings.navigation.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
@@ -78,17 +78,17 @@ export function Header() {
 
           <div className="flex items-center gap-3 shrink-0">
             <Link
-              href={headerCta.href}
-              aria-label={headerCta.label}
+              href={settings.headerCtaHref}
+              aria-label={settings.headerCtaLabel}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-solar-yellow text-forest-deep transition-colors hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:hidden"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href={headerCta.href}
+              href={settings.headerCtaHref}
               className="group hidden items-center gap-2 rounded-full bg-solar-yellow px-5 py-2.5 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:inline-flex"
             >
-              <span>{headerCta.label}</span>
+              <span>{settings.headerCtaLabel}</span>
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
@@ -128,7 +128,7 @@ export function Header() {
           >
             <Container className="py-6">
               <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-                {mainNavigation.map((item) => (
+                {settings.navigation.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
@@ -140,11 +140,11 @@ export function Header() {
                 ))}
                 <div className="mt-4 border-t border-charcoal/10 pt-5">
                   <Link
-                    href={headerCta.href}
+                    href={settings.headerCtaHref}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex w-full items-center justify-center gap-2 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-colors hover:bg-solar-yellow-hover"
                   >
-                    {headerCta.label}
+                    {settings.headerCtaLabel}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>

@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { footerLinkGroups } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
 import { Container } from "@/components/shared/Container/Container";
 import { Logo } from "@/components/shared/Logo/Logo";
+import type { SiteSettings } from "@/types/site-settings";
 
-export function Footer() {
+export function Footer({ settings }: { settings: SiteSettings }) {
   return (
     <footer className="bg-charcoal text-white/75">
       <Container className="pt-20 pb-12 lg:pt-28 lg:pb-14">
@@ -22,10 +21,10 @@ export function Footer() {
           </div>
 
           <Link
-            href="/contact"
+            href={settings.footerCtaHref}
             className="group inline-flex items-center gap-3 rounded-full bg-solar-yellow px-7 py-4 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-solar-yellow-hover"
           >
-            <span>Talk to Our Solar Team</span>
+            <span>{settings.footerCtaLabel}</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
@@ -37,11 +36,11 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
-              {siteConfig.footerIntro}
+              {settings.footerIntro}
             </p>
           </div>
 
-          {footerLinkGroups.map((group) => (
+          {settings.footerLinkGroups.map((group) => (
             <div key={group.title} className="lg:col-span-2">
               <h3 className="font-sans text-xs font-semibold tracking-[0.16em] text-solar-lime uppercase">
                 {group.title}
@@ -66,17 +65,27 @@ export function Footer() {
               Contact
             </h3>
             <ul className="mt-5 space-y-3.5 text-sm text-white/75">
-              {siteConfig.contact.email ? (
+              {settings.contactEmail ? (
                 <li className="flex items-start gap-3">
                   <Mail
                     className="mt-0.5 h-4 w-4 shrink-0 text-solar-yellow"
                     aria-hidden="true"
                   />
                   <a
-                    href={`mailto:${siteConfig.contact.email}`}
+                    href={`mailto:${settings.contactEmail}`}
                     className="transition-colors hover:text-white"
                   >
-                    {siteConfig.contact.email}
+                    {settings.contactEmail}
+                  </a>
+                </li>
+              ) : null}
+              {settings.contactPhone ? (
+                <li>
+                  <a
+                    href={`tel:${settings.contactPhone}`}
+                    className="transition-colors hover:text-white"
+                  >
+                    {settings.contactPhone}
                   </a>
                 </li>
               ) : null}
@@ -86,12 +95,12 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row sm:items-center">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
+            &copy; {new Date().getFullYear()}             {settings.siteName}. All rights
             reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/contact" className="transition-colors hover:text-white">
-              Solar Consultation
+            <Link href={settings.footerCtaHref} className="transition-colors hover:text-white">
+              {settings.footerCtaLabel}
             </Link>
             <Link href="/cms" className="transition-colors hover:text-white">
               CMS Portal

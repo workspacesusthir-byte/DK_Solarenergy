@@ -7,14 +7,16 @@ import { Container } from "@/components/shared/Container/Container";
 import { homeContent } from "@/data/home";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
+export async function generateMetadata() {
+  return createPageMetadata({
   title: "Solar Company in Odisha | About DK Solar & Energy",
   description:
     "Meet DK Solar & Energy, helping Odisha households and businesses understand rooftop solar options, site needs, and installation steps.",
   path: "/about",
   image: homeContent.about.image.src,
   imageAlt: homeContent.about.image.alt,
-});
+  });
+}
 
 export default function AboutPage() {
   const { about, hero } = homeContent;

@@ -3,21 +3,24 @@ import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { ContactCtaSection } from "@/components/home/ContactCTA/ContactCtaSection";
 import { Container } from "@/components/shared/Container/Container";
-import { siteConfig } from "@/config/site";
 import { homeContent } from "@/data/home";
 import { createPageMetadata } from "@/lib/metadata";
+import { readPublicSiteSettings } from "@/lib/site-settings";
 
-export const metadata = createPageMetadata({
-  title: "Contact DK Solar | Solar Consultation in Odisha",
-  description:
-    "Discuss rooftop solar for your Odisha home, business, or facility. Email DK Solar or prepare an enquiry through the simple contact form.",
-  path: "/contact",
-  image: homeContent.cta.backgroundImage.src,
-  imageAlt: homeContent.cta.backgroundImage.alt,
-});
+export async function generateMetadata() {
+  return createPageMetadata({
+    title: "Contact DK Solar | Solar Consultation in Odisha",
+    description:
+      "Discuss rooftop solar for your Odisha home, business, or facility. Email DK Solar or prepare an enquiry through the simple contact form.",
+    path: "/contact",
+    image: homeContent.cta.backgroundImage.src,
+    imageAlt: homeContent.cta.backgroundImage.alt,
+  });
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
   const { cta } = homeContent;
+  const settings = await readPublicSiteSettings();
 
   return (
     <>
@@ -67,11 +70,11 @@ export default function ContactPage() {
                   Write to DK Solar directly.
                 </p>
                 <a
-                  href={`mailto:${siteConfig.contact.email}`}
+                  href={`mailto:${settings.contactEmail}`}
                   className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-solar-yellow transition-colors hover:text-white"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>{siteConfig.contact.email}</span>
+                  <span>{settings.contactEmail}</span>
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
@@ -83,7 +86,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <ContactCtaSection content={cta} source="contact" />
+      <ContactCtaSection content={cta} source="contact" contactEmail={settings.contactEmail} />
     </>
   );
 }
