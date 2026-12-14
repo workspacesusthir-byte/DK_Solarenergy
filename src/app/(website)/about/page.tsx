@@ -21,7 +21,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#F0EDE3] pt-32 pb-16 text-charcoal sm:pt-36 lg:pt-40 lg:pb-24">
+      <section className="site-page-hero relative isolate overflow-hidden bg-offwhite text-charcoal">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-32 -right-36 h-[34rem] w-[34rem] rounded-full bg-solar-yellow/10 blur-[120px]"
@@ -84,7 +84,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section id="our-approach" className="scroll-mt-24 bg-offwhite py-20 sm:py-24 lg:py-32">
+      <section id="our-approach" className="site-content-section scroll-mt-24 bg-offwhite">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <ImageReveal className="relative aspect-[4/4.2] overflow-hidden rounded-3xl bg-forest/10 lg:col-span-5">
@@ -137,7 +137,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
+      <section className="site-content-section bg-white">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
             <Reveal className="lg:col-span-5">

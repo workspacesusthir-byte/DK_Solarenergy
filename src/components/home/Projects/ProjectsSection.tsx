@@ -57,7 +57,7 @@ export function ProjectsSection({
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="scroll-mt-24 bg-offwhite py-16 lg:py-24">
+    <section id="projects" className="site-content-section scroll-mt-24 bg-offwhite">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>

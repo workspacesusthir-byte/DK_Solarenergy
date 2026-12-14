@@ -74,7 +74,7 @@ const schemeGuides: SchemeGuide[] = [
 export default function GovernmentSchemesPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#F0EDE3] pt-32 pb-16 text-charcoal sm:pt-36 lg:pt-40 lg:pb-20">
+      <section className="site-page-hero relative isolate overflow-hidden bg-offwhite text-charcoal">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-32 -right-36 h-[34rem] w-[34rem] rounded-full bg-solar-yellow/20 blur-[120px]"
@@ -139,7 +139,7 @@ export default function GovernmentSchemesPage() {
 
       <section
         id="pm-surya-ghar"
-        className="scroll-mt-24 bg-forest-deep py-20 text-white sm:py-24 lg:py-28"
+        className="site-content-section scroll-mt-24 bg-forest-deep text-white"
       >
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -228,7 +228,7 @@ export default function GovernmentSchemesPage() {
 
       <section
         id="scheme-guides"
-        className="scroll-mt-24 bg-offwhite py-20 sm:py-24 lg:py-32"
+        className="site-content-section scroll-mt-24 bg-offwhite"
       >
         <Container>
           <Reveal className="max-w-3xl">

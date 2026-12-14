@@ -1,5 +1,9 @@
-import type { Collection, Document } from "mongodb";
-import { getMongoDatabase } from "@/lib/mongodb";
+import type { ResultSetHeader } from "mysql2";
+import {
+  getMysqlErrorCode,
+  getMysqlPool,
+  hasMysqlConfig,
+} from "@/lib/mysql";
 import {
   inquirySources,
   type InquirySource,
@@ -26,18 +30,6 @@ const MONTHLY_BILL_RANGES = [
 type SolarSolution = (typeof SOLAR_SOLUTIONS)[number];
 type MonthlyBillRange = (typeof MONTHLY_BILL_RANGES)[number];
 
-interface InquiryDocument extends Document {
-  fullName: string;
-  email: string;
-  phone: string | null;
-  propertyType: SolarSolution;
-  monthlyBill: MonthlyBillRange | null;
-  source: InquirySource;
-  status: InquiryStatus;
-  createdAt: Date;
-  updatedAt?: Date;
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -57,13 +49,8 @@ function isInquirySource(value: unknown): value is InquirySource {
   );
 }
 
-async function getInquiryCollection(): Promise<Collection<InquiryDocument>> {
-  const database = await getMongoDatabase();
-  return database.collection<InquiryDocument>("inquiries");
-}
-
 export async function POST(request: Request) {
-  if (!process.env.MONGODB_URI) {
+  if (!hasMysqlConfig()) {
     return Response.json(
       { error: "Enquiry storage is not configured. Please contact us by email." },
       { status: 503 }
@@ -148,26 +135,28 @@ export async function POST(request: Request) {
   }
 
   try {
-    const collection = await getInquiryCollection();
-    const result = await collection.insertOne({
-      fullName,
-      email,
-      phone: phone || null,
-      propertyType,
-      monthlyBill: selectedMonthlyBill,
-      source,
-      status: "new",
-      createdAt: new Date(),
-    });
+    const [result] = await getMysqlPool().execute<ResultSetHeader>(
+      `INSERT INTO inquiries
+        (full_name, email, phone, property_type, monthly_bill, source, status)
+       VALUES (?, ?, ?, ?, ?, ?, 'new')`,
+      [
+        fullName,
+        email,
+        phone || null,
+        propertyType,
+        selectedMonthlyBill,
+        source,
+      ]
+    );
 
     return Response.json(
-      { id: result.insertedId.toString() },
+      { id: result.insertId.toString() },
       { status: 201, headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
     console.error(
-      "Could not save solar enquiry to MongoDB.",
-      error instanceof Error ? error.name : "Unknown error"
+      "Could not save solar enquiry to MySQL.",
+      getMysqlErrorCode(error)
     );
     return Response.json(
       { error: "We couldn't save your enquiry. Please try again or email us." },

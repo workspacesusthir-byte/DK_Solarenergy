@@ -51,6 +51,49 @@
   }
 }
 
+.site-page-hero {
+  padding-block: 8rem 4rem;
+}
+
+.site-content-section {
+  padding-block: clamp(4rem, 6.5vw, 6rem);
+}
+
+.chat-assistant-panel {
+  width: min(24rem, calc(100vw - 2rem));
+  height: min(38rem, calc(100dvh - 7rem - env(safe-area-inset-bottom)));
+}
+
+.chat-assistant-messages {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(13 38 28 / 22%) transparent;
+}
+
+@media (min-width: 640px) {
+  .site-page-hero {
+    padding-block-start: 9rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .chat-assistant {
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .chat-assistant-panel {
+    width: calc(100vw - 1.5rem);
+    height: min(38rem, calc(100dvh - 6.5rem - env(safe-area-inset-bottom)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-page-hero {
+    padding-block: 10rem 6rem;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */

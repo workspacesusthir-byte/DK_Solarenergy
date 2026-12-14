@@ -14,7 +14,7 @@ export function SchemeSection({ content }: SchemeSectionProps) {
   return (
     <section
       id="pm-surya-ghar"
-      className="relative isolate overflow-hidden bg-[#10271E] py-16 text-white lg:py-24"
+      className="relative isolate overflow-hidden bg-forest py-16 text-white lg:py-24"
     >
       <div
         aria-hidden="true"
@@ -100,7 +100,7 @@ export function SchemeSection({ content }: SchemeSectionProps) {
           className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3 lg:mt-12"
         >
           {content.points.map((point, index) => (
-            <div key={point} className="bg-[#10271E] p-6 sm:p-8">
+            <div key={point} className="bg-forest p-6 sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="font-display text-sm font-semibold tabular-nums text-solar-yellow">
                   0{index + 1}

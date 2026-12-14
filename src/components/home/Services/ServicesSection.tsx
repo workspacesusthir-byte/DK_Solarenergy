@@ -18,7 +18,7 @@ export function ServicesSection({
   const [residential, commercial, industrial, maintenance] = content.items;
 
   return (
-    <section id="services" className="scroll-mt-24 bg-white py-24 lg:py-36">
+    <section id="services" className="site-content-section scroll-mt-24 bg-white">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>

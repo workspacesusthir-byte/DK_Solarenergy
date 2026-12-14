@@ -1,5 +1,7 @@
 import { Header } from "@/components/shared/Header/Header";
 import { Footer } from "@/components/shared/Footer/Footer";
+import { WebsiteScrollMotion } from "@/components/animations/WebsiteScrollMotion";
+import { ChatAssistant } from "@/components/shared/ChatAssistant/ChatAssistant";
 import { brand } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 
@@ -29,8 +31,11 @@ export default function WebsiteLayout({
         dangerouslySetInnerHTML={{ __html: organizationJsonLd }}
       />
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <WebsiteScrollMotion>{children}</WebsiteScrollMotion>
+      </main>
       <Footer />
+      <ChatAssistant />
     </div>
   );
 }

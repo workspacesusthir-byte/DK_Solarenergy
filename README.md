@@ -78,23 +78,32 @@ Next.js App Router foundation for the **DK Solar & Energy** corporate website, b
 
 ## Enquiry Inbox Setup
 
-The homepage and contact form save enquiries to the MongoDB `inquiries`
-collection. Each record includes its source (`home` or `contact`), submission
-time, requested service, optional bill range, and a status for the CMS inbox.
+The homepage and contact form save enquiries to the MySQL `inquiries` table.
+Each record includes its source (`home` or `contact`), submission time,
+requested service, optional bill range, and a status for the CMS inbox.
 
 Add these values to the ignored `.env.local` file:
 
 ```env
-MONGODB_URI=
-MONGODB_DB=dk_solarenergy
+MYSQL_HOST=
+MYSQL_PORT=3306
+MYSQL_DATABASE=
+MYSQL_USER=
+MYSQL_PASSWORD=
 CMS_ADMIN_USERNAME=
 CMS_ADMIN_PASSWORD=
 CMS_SESSION_SECRET=
 ```
 
-Use the MongoDB connection string from Compass or Atlas without sharing it in
-source control. Choose a unique CMS password and set `CMS_SESSION_SECRET` to a
-random value of at least 32 characters. To generate one locally, run:
+Create a MySQL database and user in your hosting control panel, then grant the
+user access to that database. Use the exact database host shown by your host;
+`localhost` only works when the application runs on the same host. Import
+[`database/create-inquiries.sql`](./database/create-inquiries.sql) into that
+database using phpMyAdmin or your host's database tool. Keep database
+credentials out of source control and never use a `NEXT_PUBLIC_` prefix.
+
+Choose a unique CMS password and set `CMS_SESSION_SECRET` to a random value of
+at least 32 characters. To generate one locally, run:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -102,7 +111,8 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 The `/cms` inbox requires the CMS credentials and shows the latest 250
 submissions. Configure the same environment variables in the production
-hosting environment; local `.env.local` values are not deployed.
+hosting environment; local `.env.local` values are not deployed. Restart the
+application after changing environment variables.
 
 ## Routes
 

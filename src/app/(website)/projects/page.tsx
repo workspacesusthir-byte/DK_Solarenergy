@@ -22,7 +22,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <section className="overflow-hidden bg-[#F0EDE3] pt-32 pb-16 sm:pt-36 lg:pt-40 lg:pb-24">
+      <section className="site-page-hero overflow-hidden bg-offwhite">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">

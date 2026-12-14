@@ -1,6 +1,10 @@
-import { ObjectId, type Document } from "mongodb";
+import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { getCmsAuthConfig, hasValidCmsSession } from "@/lib/cms-auth";
-import { getMongoDatabase } from "@/lib/mongodb";
+import {
+  getMysqlErrorCode,
+  getMysqlPool,
+  hasMysqlConfig,
+} from "@/lib/mysql";
 import {
   inquiryStatuses,
   type InquiryRecord,
@@ -9,7 +13,8 @@ import {
 
 export const runtime = "nodejs";
 
-interface InquiryDocument extends Document {
+interface InquiryRow extends RowDataPacket {
+  id: string;
   fullName: string;
   email: string;
   phone: string | null;
@@ -17,7 +22,7 @@ interface InquiryDocument extends Document {
   monthlyBill: string | null;
   source: InquiryRecord["source"];
   status: InquiryStatus;
-  createdAt: Date;
+  createdAt: Date | string;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -28,6 +33,17 @@ function isInquiryStatus(value: unknown): value is InquiryStatus {
   return (
     typeof value === "string" &&
     inquiryStatuses.some((status) => status === value)
+  );
+}
+
+function isMysqlId(value: unknown): value is string {
+  if (typeof value !== "string" || !/^[1-9]\d{0,19}$/.test(value)) {
+    return false;
+  }
+
+  return (
+    value.length < 20 ||
+    value <= "18446744073709551615"
   );
 }
 
@@ -54,31 +70,39 @@ export async function GET(request: Request) {
   const authorizationError = authorize(request);
   if (authorizationError) return authorizationError;
 
-  if (!process.env.MONGODB_URI) {
+  if (!hasMysqlConfig()) {
     return Response.json(
-      { error: "MongoDB is not configured on this server." },
+      { error: "MySQL is not configured on this server." },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
 
   try {
-    const database = await getMongoDatabase();
-    const documents = await database
-      .collection<InquiryDocument>("inquiries")
-      .find({})
-      .sort({ createdAt: -1 })
-      .limit(250)
-      .toArray();
-    const inquiries: InquiryRecord[] = documents.map((document) => ({
-      id: document._id.toString(),
-      fullName: document.fullName,
-      email: document.email,
-      phone: document.phone,
-      propertyType: document.propertyType,
-      monthlyBill: document.monthlyBill,
-      source: document.source,
-      status: document.status,
-      createdAt: document.createdAt.toISOString(),
+    const [rows] = await getMysqlPool().query<InquiryRow[]>(
+      `SELECT
+        id,
+        full_name AS fullName,
+        email,
+        phone,
+        property_type AS propertyType,
+        monthly_bill AS monthlyBill,
+        source,
+        status,
+        created_at AS createdAt
+       FROM inquiries
+       ORDER BY created_at DESC, id DESC
+       LIMIT 250`
+    );
+    const inquiries: InquiryRecord[] = rows.map((row) => ({
+      id: row.id.toString(),
+      fullName: row.fullName,
+      email: row.email,
+      phone: row.phone,
+      propertyType: row.propertyType,
+      monthlyBill: row.monthlyBill,
+      source: row.source,
+      status: row.status,
+      createdAt: new Date(row.createdAt).toISOString(),
     }));
 
     return Response.json(
@@ -87,11 +111,11 @@ export async function GET(request: Request) {
     );
   } catch (error) {
     console.error(
-      "Could not load CMS enquiries from MongoDB.",
-      error instanceof Error ? error.name : "Unknown error"
+      "Could not load CMS enquiries from MySQL.",
+      getMysqlErrorCode(error)
     );
     return Response.json(
-      { error: "Enquiries could not be loaded. Check the MongoDB connection." },
+      { error: "Enquiries could not be loaded. Check the MySQL connection." },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
@@ -101,9 +125,9 @@ export async function PATCH(request: Request) {
   const authorizationError = authorize(request);
   if (authorizationError) return authorizationError;
 
-  if (!process.env.MONGODB_URI) {
+  if (!hasMysqlConfig()) {
     return Response.json(
-      { error: "MongoDB is not configured on this server." },
+      { error: "MySQL is not configured on this server." },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
@@ -117,8 +141,7 @@ export async function PATCH(request: Request) {
 
   if (
     !isRecord(body) ||
-    typeof body.id !== "string" ||
-    !/^[\da-f]{24}$/i.test(body.id) ||
+    !isMysqlId(body.id) ||
     !isInquiryStatus(body.status)
   ) {
     return Response.json(
@@ -128,16 +151,22 @@ export async function PATCH(request: Request) {
   }
 
   try {
-    const database = await getMongoDatabase();
-    const result = await database
-      .collection<InquiryDocument>("inquiries")
-      .updateOne(
-        { _id: new ObjectId(body.id) },
-        { $set: { status: body.status, updatedAt: new Date() } }
-      );
+    const pool = getMysqlPool();
+    const [result] = await pool.execute<ResultSetHeader>(
+      `UPDATE inquiries
+       SET status = ?, updated_at = CURRENT_TIMESTAMP(3)
+       WHERE id = ?`,
+      [body.status, body.id]
+    );
 
-    if (result.matchedCount === 0) {
-      return Response.json({ error: "Enquiry not found." }, { status: 404 });
+    if (result.affectedRows === 0) {
+      const [rows] = await pool.execute<InquiryRow[]>(
+        "SELECT id FROM inquiries WHERE id = ? LIMIT 1",
+        [body.id]
+      );
+      if (rows.length === 0) {
+        return Response.json({ error: "Enquiry not found." }, { status: 404 });
+      }
     }
 
     return Response.json(
@@ -146,8 +175,8 @@ export async function PATCH(request: Request) {
     );
   } catch (error) {
     console.error(
-      "Could not update CMS enquiry in MongoDB.",
-      error instanceof Error ? error.name : "Unknown error"
+      "Could not update CMS enquiry in MySQL.",
+      getMysqlErrorCode(error)
     );
     return Response.json(
       { error: "The enquiry status could not be updated." },

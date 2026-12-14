@@ -40,7 +40,7 @@ export function SolarTransformationSection({ image }: SolarTransformationSection
   return (
     <section
       id="solar-transformation"
-      className="relative overflow-hidden bg-[#F0EDE3] py-16 lg:py-24"
+      className="relative overflow-hidden bg-offwhite py-16 lg:py-24"
     >
       <div
         aria-hidden="true"
