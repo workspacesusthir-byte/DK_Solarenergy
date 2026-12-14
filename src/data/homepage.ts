@@ -44,7 +44,7 @@ export const homepageContent: HomePageContent = {
     },
     secondaryCta: {
       label: "Explore our services",
-      href: "#services",
+      href: "/services",
     },
     floatingHighlights: [
       {

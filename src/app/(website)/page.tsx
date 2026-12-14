@@ -5,12 +5,8 @@ import {
   HeroSection,
   HomeScrollMotion,
   HowItWorksSection,
-  ProjectsSection,
   SchemeSection,
-  SchemePopup,
-  HomeServicesSection,
   SolarTransformationSection,
-  WhyChooseUsSection,
 } from "@/components/home";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -20,13 +16,9 @@ export default function HomePage() {
       <HeroSection content={homepageContent.hero} />
       <AboutSection content={homepageContent.about} />
       <SolarTransformationSection image={homepageSolarRoofImage} />
-      <HomeServicesSection content={homepageContent.services} />
       <SchemeSection content={homepageContent.scheme} />
-      <WhyChooseUsSection content={homepageContent.whyChooseUs} />
-      <ProjectsSection content={homepageContent.projects} />
       <HowItWorksSection content={homepageContent.process} />
       <ContactCtaSection content={homepageContent.cta} />
-      <SchemePopup />
     </HomeScrollMotion>
   );
 }
