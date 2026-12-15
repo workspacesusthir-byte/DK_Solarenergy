@@ -250,7 +250,7 @@ export function HeroSection({ content }: HeroSectionProps) {
       id="hero"
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="hero-cinematic relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-forest-deep pt-18 text-white sm:pt-22 lg:pt-24"
+      className="hero-cinematic relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-forest-deep pt-16 text-white sm:pt-18 lg:pt-20"
     >
       <div aria-hidden="true" className="hero-scene absolute inset-0 z-0">
         <div
@@ -418,16 +418,16 @@ export function HeroSection({ content }: HeroSectionProps) {
         />
       </div>
 
-      <div className="relative z-10 flex flex-1 items-center py-8 sm:py-12 lg:py-16">
+      <div className="relative z-10 flex flex-1 items-center py-5 sm:py-7 lg:py-8">
         <Container>
           <div
             data-hero-copy
-            className="grid items-end gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16"
+            className="grid items-end gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12"
           >
             <div className="lg:col-span-8">
               <p
                 data-hero-intro
-                className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] text-solar-lime uppercase sm:gap-3 sm:text-sm sm:tracking-[0.2em]"
+                className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] text-solar-lime uppercase sm:gap-3 sm:text-xs sm:tracking-[0.2em]"
               >
                 <span
                   aria-hidden="true"
@@ -440,28 +440,28 @@ export function HeroSection({ content }: HeroSectionProps) {
               <h1
                 id="hero-heading"
                 data-hero-intro
-                className="mt-5 max-w-5xl font-display text-[clamp(2.45rem,9.8vw,7.2rem)] font-medium leading-[0.96] tracking-[-0.05em] text-white sm:mt-7 sm:leading-[0.94] sm:tracking-[-0.055em]"
+                className="mt-3.5 max-w-4xl font-display text-[clamp(2.2rem,4.9vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.04em] text-white sm:mt-4 sm:leading-[1.02] sm:tracking-[-0.045em]"
               >
                 <span className="block">{content.headlineTop}</span>
-                <span className="mt-1.5 block text-solar-yellow sm:mt-2">
+                <span className="mt-1 block text-solar-yellow sm:mt-1.5">
                   {content.headlineHighlight}
                 </span>
               </h1>
 
               <p
                 data-hero-intro
-                className="mt-5 max-w-xl text-sm leading-relaxed text-white/85 sm:mt-7 sm:text-lg"
+                className="mt-4 max-w-lg text-sm leading-relaxed text-white/85 sm:mt-5 sm:text-base lg:text-[1.0625rem]"
               >
                 {content.supportingText}
               </p>
 
               <div
                 data-hero-intro
-                className="mt-7 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+                className="mt-6 flex flex-col items-stretch gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
               >
                 <Link
                   href={content.primaryCta.href}
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:px-7 sm:py-4"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-sm bg-solar-yellow px-6 py-3 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:min-h-12 sm:px-6 sm:py-3.5"
                 >
                   <span>{content.primaryCta.label}</span>
                   <ArrowUpRight
@@ -472,7 +472,7 @@ export function HeroSection({ content }: HeroSectionProps) {
 
                 <Link
                   href={content.secondaryCta.href}
-                  className="group inline-flex min-h-11 items-center justify-center gap-2 border-b border-white/50 px-1 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-solar-yellow hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:justify-start sm:py-3"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2 border-b border-white/50 px-1 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-solar-yellow hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:justify-start sm:py-2.5"
                 >
                   <span>{content.secondaryCta.label}</span>
                   <ArrowRight
@@ -485,22 +485,22 @@ export function HeroSection({ content }: HeroSectionProps) {
 
             <ul
               role="list"
-              className="grid grid-cols-2 gap-4 rounded-xl border border-white/15 bg-forest-deep/50 p-4 backdrop-blur-sm sm:gap-6 sm:p-5 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:bg-forest-deep/40 lg:p-6"
+              className="grid grid-cols-2 gap-4 rounded-xl border border-white/15 bg-forest-deep/50 p-4 backdrop-blur-sm sm:gap-5 sm:p-5 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:bg-forest-deep/40 lg:p-5"
             >
               {content.floatingHighlights.map((highlight, index) => (
                 <li
                   data-hero-intro
                   key={highlight.label}
-                  className={`py-1 sm:py-2 ${
+                  className={`py-0.5 sm:py-1.5 ${
                     index > 0
-                      ? "border-l border-white/15 pl-4 sm:pl-6 lg:border-t lg:border-l-0 lg:pt-5 lg:pl-0"
+                      ? "border-l border-white/15 pl-4 sm:pl-5 lg:mt-3.5 lg:border-t lg:border-l-0 lg:pt-3.5 lg:pl-0"
                       : ""
                   }`}
                 >
-                  <p className="text-[10px] font-semibold tracking-[0.16em] text-solar-lime uppercase sm:text-xs">
+                  <p className="text-[10px] font-semibold tracking-[0.16em] text-solar-lime uppercase sm:text-[11px]">
                     {highlight.label}
                   </p>
-                  <p className="mt-1.5 max-w-xs font-display text-sm font-medium leading-snug text-white sm:mt-2 sm:text-lg">
+                  <p className="mt-1 max-w-xs font-display text-sm font-medium leading-snug text-white sm:mt-1.5 sm:text-base">
                     {highlight.detail}
                   </p>
                 </li>
@@ -514,13 +514,13 @@ export function HeroSection({ content }: HeroSectionProps) {
         data-hero-scroll-cue
         className="relative z-10 border-t border-white/15"
       >
-        <Container className="flex items-center justify-between gap-4 py-4 pr-18 text-xs text-white/75 sm:py-5 sm:pr-6 lg:pr-10">
+        <Container className="flex items-center justify-between gap-4 py-3 pr-18 text-xs text-white/75 sm:py-3.5 sm:pr-6 lg:pr-10">
           <span lang="or" className="odia-text truncate text-xs text-white/85 sm:text-sm">
             ସୂର୍ଯ୍ୟରୁ ଶକ୍ତି, ଘରେ ଆଲୋକ
           </span>
           <Link
             href="#about"
-            className="group inline-flex min-h-10 shrink-0 items-center gap-1.5 font-medium text-white whitespace-nowrap transition-colors hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:gap-2"
+            className="group inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-white whitespace-nowrap transition-colors hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:gap-2"
           >
             <span>Scroll to Explore</span>
             <span data-hero-arrow className="inline-flex" aria-hidden="true">
