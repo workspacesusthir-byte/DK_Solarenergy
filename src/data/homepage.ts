@@ -3,8 +3,8 @@ import type { HomePageContent, MediaAsset } from "@/types/content";
 
 const homepageImages = {
   hero: {
-    src: "/images/home/hero-odisha-solar.jpg",
-    alt: "Monocrystalline rooftop solar array overlooking coastal palms in Odisha at twilight",
+    src: "/images/solar-panels/commercial-solar.jpg",
+    alt: "Solar panels covering a large commercial rooftop beneath a cloudy sky",
   },
   rooftop: {
     src: "/images/home/odisha-pm-surya-ghar.jpg",
