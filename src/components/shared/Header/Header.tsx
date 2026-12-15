@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Mail, Menu, Sun, X } from "lucide-react";
 import { Logo } from "@/components/shared/Logo/Logo";
 import { Container } from "@/components/shared/Container/Container";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -73,7 +74,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-4 lg:flex xl:gap-8"
+            className="hidden items-center gap-5 lg:flex xl:gap-8"
           >
             {settings.navigation.map((item) => {
               const isActive =
@@ -87,18 +88,69 @@ export function Header({ settings }: { settings: SiteSettings }) {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100",
-                    isActive ? "after:scale-x-100" : "after:scale-x-0",
+                    "relative py-2.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200",
+                    !isActive &&
+                      "after:absolute after:inset-x-0 after:bottom-1 after:h-[1.5px] after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100",
                     isLightHeader
                       ? isActive
-                        ? "text-forest after:bg-forest"
-                        : "text-charcoal/75 hover:text-forest after:bg-forest"
+                        ? "font-semibold text-forest"
+                        : "text-charcoal/75 hover:text-forest after:bg-forest/50"
                       : isActive
-                        ? "text-white after:bg-solar-yellow"
-                        : "text-white/85 hover:text-white after:bg-solar-yellow"
+                        ? "font-semibold text-white"
+                        : "text-white/82 hover:text-white after:bg-solar-yellow/75"
                   )}
                 >
                   {item.label}
+
+                  {isActive ? (
+                    <motion.span
+                      layoutId="header-active-solar-bar"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 360, damping: 32 }
+                      }
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-x-1 bottom-0 flex items-center gap-1"
+                    >
+                      <span
+                        className={cn(
+                          "h-[2px] flex-1 rounded-full bg-gradient-to-r from-transparent",
+                          isLightHeader
+                            ? "via-solar-yellow/70 to-solar-yellow"
+                            : "via-solar-yellow/65 to-solar-yellow"
+                        )}
+                      />
+                      <motion.span
+                        animate={prefersReduced ? undefined : { rotate: 360 }}
+                        transition={
+                          prefersReduced
+                            ? undefined
+                            : {
+                                duration: 14,
+                                repeat: Infinity,
+                                ease: "linear",
+                              }
+                        }
+                        className={cn(
+                          "relative inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full",
+                          isLightHeader
+                            ? "bg-forest text-solar-yellow shadow-[0_0_8px_rgba(244,196,48,0.45)]"
+                            : "bg-solar-yellow/15 text-solar-yellow drop-shadow-[0_0_6px_rgba(244,196,48,0.75)]"
+                        )}
+                      >
+                        <Sun className="h-2.5 w-2.5" strokeWidth={2.4} />
+                      </motion.span>
+                      <span
+                        className={cn(
+                          "h-[2px] flex-1 rounded-full bg-gradient-to-l from-transparent",
+                          isLightHeader
+                            ? "via-solar-yellow/70 to-solar-yellow"
+                            : "via-solar-yellow/65 to-solar-yellow"
+                        )}
+                      />
+                    </motion.span>
+                  ) : null}
                 </Link>
               );
             })}
@@ -192,11 +244,31 @@ export function Header({ settings }: { settings: SiteSettings }) {
                           className={cn(
                             "flex min-h-12 items-center justify-between rounded-xl px-3.5 py-3 font-display text-lg font-medium transition-colors active:bg-forest/10",
                             isActive
-                              ? "bg-forest/8 text-forest font-semibold"
+                              ? "border-l-2 border-solar-yellow bg-forest/8 font-semibold text-forest"
                               : "text-charcoal hover:bg-forest/5 hover:text-forest"
                           )}
                         >
-                          <span>{item.label}</span>
+                          <span className="inline-flex items-center gap-2.5">
+                            {isActive ? (
+                              <motion.span
+                                animate={prefersReduced ? undefined : { rotate: 360 }}
+                                transition={
+                                  prefersReduced
+                                    ? undefined
+                                    : {
+                                        duration: 14,
+                                        repeat: Infinity,
+                                        ease: "linear",
+                                      }
+                                }
+                                aria-hidden="true"
+                                className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-forest text-solar-yellow"
+                              >
+                                <Sun className="h-3 w-3" strokeWidth={2.4} />
+                              </motion.span>
+                            ) : null}
+                            <span>{item.label}</span>
+                          </span>
                           <ArrowUpRight
                             className={cn(
                               "h-4 w-4",

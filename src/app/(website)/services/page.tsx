@@ -2,100 +2,143 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
-import { ServicesSection } from "@/components/home/Services/ServicesSection";
+import { ServicesFoldingShowcase } from "@/components/services/ServicesFoldingShowcase";
 import { Container } from "@/components/shared/Container/Container";
-import { homeContent } from "@/data/home";
 import { createPageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   return createPageMetadata({
-  title: "Residential & Commercial Solar Services in Odisha | DK Solar",
-  description:
-    "Explore residential, commercial, industrial, and solar support services in Odisha, shaped around your roof, energy use, and site requirements.",
-  path: "/services",
-  image: homeContent.services.items[0].image.src,
-  imageAlt: homeContent.services.items[0].image.alt,
+    title: "Residential & Commercial Solar Services in Odisha | DK Solar",
+    description:
+      "Explore residential PM Surya Ghar, commercial, industrial, and solar maintenance services in Odisha, engineered around your roof, energy use, and DISCOM requirements.",
+    path: "/services",
+    image: "/images/home/odisha-pm-surya-ghar.jpg",
+    imageAlt: "Modern Odisha home equipped with rooftop solar panels",
   });
 }
 
-export default function ServicesPage() {
-  const { services, hero } = homeContent;
+const DISCOM_STRIP = [
+  { code: "TPCODL", region: "Central Odisha" },
+  { code: "TPNODL", region: "North Odisha" },
+  { code: "TPSODL", region: "South Odisha" },
+  { code: "TPWODL", region: "West Odisha" },
+];
 
+export default function ServicesPage() {
   return (
     <>
-      <section className="relative isolate flex min-h-[70svh] overflow-hidden bg-forest-deep pt-20 text-white sm:min-h-[78svh] sm:pt-24 lg:min-h-[82svh]">
+      {/* Dark Odisha Solar Hero — Fits cleanly within the first viewport */}
+      <section className="relative isolate flex min-h-[76svh] overflow-hidden bg-forest-deep pt-20 text-white sm:min-h-[82svh] sm:pt-24 lg:min-h-[84svh]">
         <Image
-          src={hero.image.src}
+          src="/images/home/odisha-consultation-solar.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[64%_center] sm:object-[62%_center]"
+          className="object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-forest-deep/60 via-forest-deep/75 to-forest-deep/95 lg:bg-gradient-to-r lg:from-forest-deep/95 lg:via-forest-deep/75 lg:to-forest-deep/20"
+          className="absolute inset-0 bg-gradient-to-b from-forest-deep/65 via-forest-deep/72 to-forest-deep/94 lg:bg-gradient-to-r lg:from-forest-deep/94 lg:via-forest-deep/75 lg:to-forest-deep/28"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-transparent to-forest-deep/20"
+          className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-transparent to-forest-deep/30"
         />
-        <Container className="relative z-10 flex flex-1 items-end pb-10 sm:pb-16 lg:pb-20">
-          <Reveal className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.18em] text-solar-lime uppercase">
-              {services.eyebrow} · Odisha
-            </p>
-            <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:mt-5 sm:text-5xl lg:text-7xl">
-              Rooftop solar for{" "}
-              <span className="text-solar-yellow">homes and businesses.</span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:mt-6 sm:text-lg">
-              {services.description}
-            </p>
-            <div className="mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-              <Link
-                href="#services"
-                className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-all active:scale-[0.98] hover:bg-solar-yellow-hover"
-              >
-                <span>Explore solar services</span>
-                <ArrowDown
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-              <Link
-                href="/contact#quote"
-                className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-white/90 transition-colors hover:text-white sm:justify-start"
-              >
-                <span>Talk to our solar team</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
+
+        <Container className="relative z-10 flex flex-1 flex-col justify-end pb-10 sm:pb-14 lg:pb-18">
+          <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="lg:col-span-8">
+              <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.2em] text-solar-lime uppercase sm:text-xs">
+                <span className="h-px w-5 bg-solar-yellow sm:w-7" aria-hidden="true" />
+                <span>Residential · Commercial · Industrial · Odisha</span>
+              </div>
+
+              <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.2rem,4.9vw,4.35rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-white">
+                Rooftop solar engineered for{" "}
+                <span className="text-solar-yellow">Odisha rooftops.</span>
+              </h1>
+
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/82 sm:mt-5 sm:text-base lg:text-lg">
+                From PM Surya Ghar subsidized home systems to commercial
+                campuses and industrial sheds — planned around your electricity
+                bill, wind load, and DISCOM net metering.
+              </p>
+
+              <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+                <Link
+                  href="#services"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-all active:scale-[0.98] hover:bg-solar-yellow-hover"
+                >
+                  <span>Explore solar services</span>
+                  <ArrowDown
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link
+                  href="/government-schemes"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-white/90 transition-colors hover:text-solar-yellow sm:justify-start"
+                >
+                  <span>PM Surya Ghar subsidy guide</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal
+              delay={0.1}
+              className="hidden border-l border-white/15 pl-6 lg:col-span-4 lg:block"
+            >
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-solar-lime uppercase">
+                Odisha Coverage
+              </p>
+              <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4">
+                {DISCOM_STRIP.map((discom) => (
+                  <div key={discom.code}>
+                    <dt className="font-display text-base font-semibold text-white">
+                      {discom.code}
+                    </dt>
+                    <dd className="text-xs text-white/65">{discom.region}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p lang="or" className="odia-text mt-5 text-xs text-solar-yellow/90">
+                ଓଡ଼ିଶାର ପ୍ରତି ଛାତ ପାଇଁ ସୌର ଶକ୍ତି
+              </p>
+            </Reveal>
+          </div>
         </Container>
       </section>
 
-      <ServicesSection content={services} quoteHref="/contact#quote" />
+      {/* Light Section — GSAP Folding Scroll Services Showcase */}
+      <ServicesFoldingShowcase />
 
-      <section className="bg-forest-deep py-12 text-white sm:py-20">
+      {/* Dark Section — Cohesive Site-Specific Consultation CTA */}
+      <section className="bg-forest-deep py-16 text-white sm:py-22 lg:py-24">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:gap-8 sm:rounded-3xl sm:p-10 lg:flex-row lg:items-center lg:p-12">
-            <Reveal className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.18em] text-solar-lime uppercase">
-                A site-specific conversation
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight sm:mt-4 sm:text-4xl">
-                Let’s find the right questions to start with.
+          <div className="grid items-center gap-8 rounded-[1.5rem] border border-white/12 bg-white/[0.04] p-6 sm:rounded-[2rem] sm:p-10 lg:grid-cols-12 lg:p-12">
+            <Reveal className="lg:col-span-8">
+              <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.2em] text-solar-lime uppercase sm:text-xs">
+                <span className="h-px w-5 bg-solar-yellow sm:w-7" aria-hidden="true" />
+                <span>Site-Specific Solar Planning</span>
+              </div>
+              <h2 className="mt-4 font-display text-2xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl">
+                Not sure which capacity fits your roof or bill?
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:mt-4 sm:text-base">
-                Share what kind of property you have and what you want to
-                understand. We’ll help you explore the next steps.
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:mt-4 sm:text-base">
+                Share your property type, approximate monthly electricity bill,
+                and Odisha district. We’ll help you compare kW sizing, subsidy
+                rules, and practical installation steps with zero pressure.
               </p>
             </Reveal>
-            <Reveal delay={0.12} className="w-full sm:w-auto">
+            <Reveal delay={0.1} className="lg:col-span-4 lg:flex lg:justify-end">
               <Link
                 href="/contact#quote"
-                className="group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-all active:scale-[0.98] hover:bg-solar-yellow-hover sm:w-auto"
+                className="group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-7 py-3.5 text-sm font-semibold text-forest-deep transition-all active:scale-[0.98] hover:bg-solar-yellow-hover sm:w-auto"
               >
                 <span>Request a consultation</span>
                 <ArrowUpRight

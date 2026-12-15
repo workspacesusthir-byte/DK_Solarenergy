@@ -11,43 +11,61 @@ export async function generateMetadata() {
   return createPageMetadata({
     title: "Contact DK Solar | Solar Consultation in Odisha",
     description:
-      "Discuss rooftop solar for your Odisha home, business, or facility. Email DK Solar or prepare an enquiry through the simple contact form.",
+      "Discuss rooftop solar for your Odisha home, business, or facility across TPCODL, TPNODL, TPSODL, and TPWODL. Email DK Solar or prepare an enquiry.",
     path: "/contact",
-    image: homeContent.cta.backgroundImage.src,
-    imageAlt: homeContent.cta.backgroundImage.alt,
+    image: "/images/home/odisha-consultation-solar.jpg",
+    imageAlt: "Golden-hour rooftop solar array in Odisha",
   });
 }
 
+const DISCOM_COVERAGE = [
+  { code: "TPCODL", area: "Central Odisha" },
+  { code: "TPNODL", area: "North Odisha" },
+  { code: "TPSODL", area: "South Odisha" },
+  { code: "TPWODL", area: "West Odisha" },
+];
+
 export default async function ContactPage() {
-  const { cta } = homeContent;
   const settings = await readPublicSiteSettings();
+  const contactCtaContent = {
+    ...homeContent.cta,
+    backgroundImage: {
+      src: "/images/home/odisha-consultation-solar.jpg",
+      alt: "Golden-hour rooftop solar array in Odisha",
+    },
+  };
 
   return (
     <>
-      <section className="site-page-hero relative overflow-hidden bg-offwhite">
+      {/* Light Section 1 — Crisp Contact Hero */}
+      <section className="site-page-hero relative overflow-hidden bg-offwhite text-charcoal">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-40 right-[-8rem] h-[22rem] w-[22rem] rounded-full bg-solar-yellow/20 blur-[100px] sm:h-[30rem] sm:w-[30rem] sm:blur-[120px]"
         />
         <Container>
-          <div className="relative z-10 grid items-end gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="relative z-10 grid items-end gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-7">
-              <p className="text-[11px] font-semibold tracking-[0.18em] text-forest uppercase sm:text-xs">
-                Contact DK Solar &amp; Energy · Odisha
-              </p>
-              <h1 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-[1.05] tracking-tight text-charcoal sm:mt-5 sm:text-5xl lg:text-6xl">
+              <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.2em] text-forest uppercase sm:text-xs">
+                <span className="h-px w-5 bg-solar-yellow sm:w-7" aria-hidden="true" />
+                <span>Contact DK Solar &amp; Energy · Odisha</span>
+              </div>
+
+              <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.15rem,4.7vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-charcoal sm:mt-5">
                 Let’s talk solar for{" "}
                 <span className="text-forest-mid">your property.</span>
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:mt-6 sm:text-lg">
-                Tell us whether you’re planning residential, commercial, or
-                industrial solar. Start with your site, electricity use, and
-                questions.
+
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:mt-5 sm:text-base lg:text-lg">
+                Tell us whether you’re planning residential PM Surya Ghar,
+                commercial, or industrial rooftop solar. Start with your roof,
+                monthly bill, and district — no obligation.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-4 sm:mt-9 sm:gap-5">
+
+              <div className="mt-7 flex flex-col items-stretch gap-3.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                 <Link
                   href="#quote"
-                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-mid active:scale-[0.98] sm:w-auto"
+                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-forest-mid active:scale-[0.98] sm:w-auto"
                 >
                   <span>Prepare an enquiry</span>
                   <ArrowDown
@@ -55,18 +73,30 @@ export default async function ContactPage() {
                     aria-hidden="true"
                   />
                 </Link>
+                <Link
+                  href="/government-schemes"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-forest-mid sm:justify-start"
+                >
+                  <span>Check PM Surya Ghar tiers</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
               </div>
+
               <p lang="or" className="odia-text mt-5 text-sm text-forest sm:mt-6">
                 ଆସନ୍ତୁ, ସୌର ଶକ୍ତି ଆପଣାନ୍ତୁ।
               </p>
             </Reveal>
 
-            <Reveal delay={0.12} className="lg:col-span-5">
-              <div className="rounded-2xl bg-forest-deep p-6 text-white sm:rounded-3xl sm:p-8">
-                <p className="text-[11px] font-semibold tracking-[0.16em] text-solar-lime uppercase sm:text-xs">
-                  Prefer email?
-                </p>
-                <p className="mt-2.5 font-display text-lg font-semibold sm:mt-3 sm:text-xl">
+            <Reveal delay={0.1} className="lg:col-span-5">
+              <div className="rounded-[1.5rem] bg-forest-deep p-6 text-white sm:rounded-[2rem] sm:p-8">
+                <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] text-solar-lime uppercase sm:text-xs">
+                  <span className="h-px w-4 bg-solar-yellow" aria-hidden="true" />
+                  <span>Direct Desk · Odisha</span>
+                </div>
+                <p className="mt-3 font-display text-xl font-semibold sm:text-2xl">
                   Write to DK Solar directly.
                 </p>
                 <a
@@ -76,17 +106,33 @@ export default async function ContactPage() {
                   <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{settings.contactEmail}</span>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </a>
+
+                <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-white/12 pt-5">
+                  {DISCOM_COVERAGE.map((item) => (
+                    <div key={item.code}>
+                      <dt className="font-display text-xs font-semibold text-white">
+                        {item.code}
+                      </dt>
+                      <dd className="text-[11px] text-white/60">{item.area}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </Reveal>
           </div>
         </Container>
       </section>
 
-      <ContactCtaSection content={cta} source="contact" contactEmail={settings.contactEmail} />
+      {/* Enquiry Form Card */}
+      <ContactCtaSection
+        content={contactCtaContent}
+        source="contact"
+        contactEmail={settings.contactEmail}
+      />
     </>
   );
 }

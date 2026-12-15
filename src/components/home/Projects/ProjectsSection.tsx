@@ -11,7 +11,6 @@ import type {
   ProjectsContent,
 } from "@/types/content";
 import { Container } from "@/components/shared/Container/Container";
-import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
 import { Reveal } from "@/components/animations/Reveal";
 import { ImageReveal } from "@/components/animations/ImageReveal";
 import { cn } from "@/lib/utils";
@@ -62,22 +61,32 @@ export function ProjectsSection({
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="site-content-section scroll-mt-20 bg-offwhite sm:scroll-mt-24">
+    <section
+      id="projects"
+      className="scroll-mt-20 bg-forest-deep py-16 text-white sm:scroll-mt-24 sm:py-24 lg:py-28"
+    >
       <Container>
-        <div className="flex flex-col items-start justify-between gap-6 sm:gap-8 lg:flex-row lg:items-end">
-          <Reveal>
-            <SectionHeader
-              eyebrow={content.eyebrow}
-              headline={content.headline}
-              description={content.description}
-            />
+        <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 pb-8 sm:gap-8 sm:pb-10 lg:flex-row lg:items-end">
+          <Reveal className="max-w-2xl">
+            <div className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.2em] text-solar-lime uppercase sm:text-xs">
+              <span className="h-px w-5 bg-solar-yellow sm:w-7" aria-hidden="true" />
+              <span>{content.eyebrow}</span>
+            </div>
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-4xl lg:text-[3.25rem]">
+              {content.headline}
+            </h2>
+            {content.description ? (
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+                {content.description}
+              </p>
+            ) : null}
           </Reveal>
 
-          <Reveal delay={0.1} className="w-full lg:w-auto">
+          <Reveal delay={0.08} className="w-full lg:w-auto">
             <div
               role="tablist"
-              aria-label="Filter projects by category"
-              className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-charcoal/10 bg-white p-1.5 sm:inline-flex"
+              aria-label="Filter solar concepts by category"
+              className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/14 bg-white/[0.05] p-1.5 sm:inline-flex"
             >
               {FILTER_OPTIONS.map((category) => {
                 const isActive = activeCategory === category;
@@ -91,18 +100,19 @@ export function ProjectsSection({
                     className={cn(
                       "relative min-h-10 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors sm:px-5",
                       isActive
-                        ? "text-white"
-                        : "text-muted hover:text-charcoal"
+                        ? "text-forest-deep"
+                        : "text-white/75 hover:text-white"
                     )}
                   >
                     {isActive ? (
                       <motion.span
                         layoutId="projects-filter-pill"
-                        transition={{
-                          duration: prefersReduced ? 0 : 0.22,
-                          ease: [0.16, 1, 0.3, 1],
-                        }}
-                        className="absolute inset-0 rounded-full bg-forest"
+                        transition={
+                          prefersReduced
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 360, damping: 32 }
+                        }
+                        className="absolute inset-0 rounded-full bg-solar-yellow"
                       />
                     ) : null}
                     <span className="relative z-10">
@@ -115,8 +125,8 @@ export function ProjectsSection({
           </Reveal>
         </div>
 
-        {/* Asymmetrical Editorial Gallery Grid */}
-        <div className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-12">
+        {/* Editorial Asymmetrical Concept Grid */}
+        <div className="mt-10 grid gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-12">
           {visibleProjects.map((project, index) => {
             const isWideSpan =
               activeCategory === "All"
@@ -127,15 +137,12 @@ export function ProjectsSection({
               <motion.article
                 key={project.id}
                 layout={prefersReduced !== true}
-                initial={
-                  prefersReduced
-                    ? false
-                    : { opacity: 0, y: 14 }
-                }
-                animate={{ opacity: 1, y: 0 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: prefersReduced ? 0 : 0.38,
-                  delay: prefersReduced ? 0 : Math.min(index * 0.055, 0.22),
+                  duration: prefersReduced ? 0 : 0.48,
+                  delay: prefersReduced ? 0 : Math.min(index * 0.06, 0.24),
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className={cn(
@@ -146,14 +153,14 @@ export function ProjectsSection({
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="flex h-full w-full flex-col text-left transition-transform active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+                  className="flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.04] text-left transition-all duration-300 hover:border-solar-yellow/35 hover:bg-white/[0.06] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solar-yellow sm:rounded-[2rem]"
                 >
                   <ImageReveal
                     className={cn(
-                      "relative w-full rounded-2xl bg-forest/10 sm:rounded-3xl",
+                      "relative w-full bg-forest",
                       isWideSpan
                         ? "aspect-[16/10]"
-                        : "aspect-[4/3.4] lg:aspect-[16/14.4]"
+                        : "aspect-[4/3.3] lg:aspect-[16/14]"
                     )}
                   >
                     <Image
@@ -165,16 +172,13 @@ export function ProjectsSection({
                           ? "(max-width: 1024px) 100vw, 58vw"
                           : "(max-width: 1024px) 100vw, 42vw"
                       }
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-charcoal/55 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"
+                      className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/15 to-transparent"
                     />
-                    <span className="absolute top-4 left-4 rounded-full border border-white/30 bg-charcoal/50 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-md sm:top-5 sm:left-5">
-                      Illustrative concept
-                    </span>
-                    <div className="absolute right-4 bottom-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-forest backdrop-blur-md transition-all duration-300 group-hover:bg-solar-yellow group-hover:text-forest-deep sm:right-5 sm:bottom-5">
+                    <div className="absolute right-4 bottom-4 flex h-11 w-11 items-center justify-center rounded-full bg-solar-yellow text-forest-deep transition-transform duration-300 group-hover:scale-105 sm:right-5 sm:bottom-5">
                       <ArrowUpRight
                         className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
@@ -182,39 +186,48 @@ export function ProjectsSection({
                     </div>
                   </ImageReveal>
 
-                  <div className="mt-4 flex flex-1 flex-col justify-between px-1 sm:mt-5">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
-                        <span className="font-semibold text-forest uppercase tracking-[0.1em]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-white/65 sm:text-xs">
+                        <span className="font-semibold tracking-[0.14em] text-solar-lime uppercase">
                           {project.category}
                         </span>
+                        <span aria-hidden="true">·</span>
+                        <span>Illustrative concept</span>
                         {project.location ? (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="inline-flex items-center gap-1">
-                              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1 text-white/80">
+                              <MapPin className="h-3.5 w-3.5 text-solar-yellow" aria-hidden="true" />
                               {project.location}
-                            </span>
-                          </>
-                        ) : null}
-                        {project.capacity ? (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span className="tabular-nums text-charcoal">
-                              {project.capacity}
                             </span>
                           </>
                         ) : null}
                       </div>
 
-                      <h3 className="mt-2 font-display text-xl font-semibold text-charcoal transition-colors group-hover:text-forest sm:text-3xl">
+                      <h3 className="mt-2.5 font-display text-xl font-semibold text-white transition-colors group-hover:text-solar-yellow sm:text-2xl">
                         {project.title}
                       </h3>
 
-                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/72">
                         {project.summary}
                       </p>
                     </div>
+
+                    {project.capacity || project.annualOutput ? (
+                      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-white/10 pt-4 text-xs">
+                        {project.capacity ? (
+                          <span className="font-display font-semibold tabular-nums text-solar-yellow">
+                            {project.capacity}
+                          </span>
+                        ) : null}
+                        {project.annualOutput ? (
+                          <span className="tabular-nums text-white/70">
+                            {project.annualOutput}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 </button>
               </motion.article>
@@ -233,29 +246,28 @@ export function ProjectsSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="fixed inset-0 z-[70] flex items-end justify-center bg-charcoal/75 p-0 backdrop-blur-md sm:items-center sm:p-4"
+            className="fixed inset-0 z-[70] flex items-end justify-center bg-forest-deep/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
               initial={
-                prefersReduced
-                  ? false
-                  : { opacity: 0, y: 32, scale: 0.98 }
+                prefersReduced ? false : { opacity: 0, y: 32, scale: 0.98 }
               }
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={
-                prefersReduced
-                  ? undefined
-                  : { opacity: 0, y: 24, scale: 0.98 }
+                prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }
               }
               transition={{
                 duration: prefersReduced ? 0 : 0.28,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-3xl"
+              className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white text-charcoal shadow-2xl sm:max-h-[90vh] sm:rounded-3xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex justify-center pt-3 pb-2 sm:hidden" aria-hidden="true">
+              <div
+                className="flex justify-center pt-3 pb-2 sm:hidden"
+                aria-hidden="true"
+              >
                 <span className="h-1.5 w-10 rounded-full bg-charcoal/20" />
               </div>
 
@@ -270,7 +282,7 @@ export function ProjectsSection({
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  aria-label="Close project details"
+                  aria-label="Close concept details"
                   className="absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-sm transition-colors hover:bg-solar-yellow sm:top-4 sm:right-4"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
@@ -279,12 +291,11 @@ export function ProjectsSection({
 
               <div className="p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-9">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
-                  <span className="rounded-full bg-forest/10 px-3 py-1 font-semibold tracking-[0.12em] text-forest uppercase">
-                    Illustrative concept
-                  </span>
-                  <span className="font-semibold text-forest uppercase tracking-[0.1em]">
+                  <span className="font-semibold tracking-[0.14em] text-forest uppercase">
                     {selectedProject.category}
                   </span>
+                  <span aria-hidden="true">·</span>
+                  <span>Illustrative concept</span>
                   {selectedProject.location ? (
                     <>
                       <span aria-hidden="true">·</span>
@@ -308,7 +319,7 @@ export function ProjectsSection({
                   <dl className="mt-5 grid grid-cols-2 gap-4 rounded-2xl bg-offwhite p-4 sm:mt-6 sm:p-5">
                     {selectedProject.capacity ? (
                       <div>
-                        <dt className="text-xs text-muted">System Capacity</dt>
+                        <dt className="text-xs text-muted">Indicative Capacity</dt>
                         <dd className="mt-1 font-display text-base font-semibold tabular-nums text-forest sm:text-lg">
                           {selectedProject.capacity}
                         </dd>
