@@ -123,10 +123,19 @@ export function ContactCtaSection({
     }
   };
 
+  const isHome = source === "home";
+
   return (
-    <section id="quote" className="scroll-mt-20 bg-offwhite py-12 sm:scroll-mt-24 sm:py-16 lg:py-20">
-      <Container>
-        <div className="relative overflow-hidden rounded-2xl bg-forest-deep text-white sm:rounded-3xl">
+    <section
+      id="quote"
+      className={
+        isHome
+          ? "relative isolate scroll-mt-20 overflow-hidden border-b border-white/10 bg-forest-deep py-14 text-white sm:scroll-mt-24 sm:py-20 lg:py-24"
+          : "scroll-mt-20 bg-offwhite py-12 sm:scroll-mt-24 sm:py-16 lg:py-20"
+      }
+    >
+      {isHome ? (
+        <>
           <Image
             src={content.backgroundImage.src}
             alt={content.backgroundImage.alt}
@@ -137,18 +146,55 @@ export function ContactCtaSection({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-charcoal/92 via-forest-deep/90 to-forest-deep/82 lg:bg-gradient-to-r lg:from-charcoal/95 lg:via-forest-deep/90 lg:to-forest-deep/75"
+            className="absolute inset-0 bg-gradient-to-b from-forest-deep/90 via-forest-deep/85 to-forest-deep/95 lg:bg-gradient-to-r lg:from-forest-deep/95 lg:via-forest-deep/88 lg:to-forest-deep/75"
           />
+        </>
+      ) : null}
 
-          <div className="relative z-10 grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
+      <Container className="relative z-10">
+        <div
+          className={
+            isHome
+              ? "relative"
+              : "relative overflow-hidden rounded-2xl bg-forest-deep text-white sm:rounded-3xl"
+          }
+        >
+          {!isHome ? (
+            <>
+              <Image
+                src={content.backgroundImage.src}
+                alt={content.backgroundImage.alt}
+                fill
+                sizes="100vw"
+                className="object-cover object-center opacity-35"
+                data-home-gsap-parallax
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-b from-charcoal/92 via-forest-deep/90 to-forest-deep/82 lg:bg-gradient-to-r lg:from-charcoal/95 lg:via-forest-deep/90 lg:to-forest-deep/75"
+              />
+            </>
+          ) : null}
+
+          <div
+            className={
+              isHome
+                ? "relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+                : "relative z-10 grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
+            }
+          >
             <Reveal className="lg:col-span-6">
-              <p className="text-xs font-semibold tracking-[0.18em] text-solar-lime uppercase">
+              <p className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] text-solar-lime uppercase sm:text-xs">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-5 bg-solar-yellow sm:w-7"
+                />
                 {content.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.06] tracking-tight text-white sm:mt-4 sm:text-5xl">
+              <h2 className="mt-3.5 font-display text-3xl font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:mt-4 sm:text-4xl lg:text-[3.25rem]">
                 {content.headline}
               </h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/80 sm:mt-5 sm:text-base lg:text-lg">
                 {content.description}
               </p>
 

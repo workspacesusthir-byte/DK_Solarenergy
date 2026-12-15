@@ -1,4 +1,8 @@
-import { homepageContent, homepageSolarRoofImage } from "@/data/homepage";
+import {
+  homepageContent,
+  homepageSolarRoofAfterImage,
+  homepageSolarRoofBeforeImage,
+} from "@/data/homepage";
 import {
   AboutSection,
   ContactCtaSection,
@@ -17,7 +21,10 @@ export default async function HomePage() {
     <HomeScrollMotion>
       <HeroSection content={homepageContent.hero} />
       <AboutSection content={homepageContent.about} />
-      <SolarTransformationSection image={homepageSolarRoofImage} />
+      <SolarTransformationSection
+        beforeImage={homepageSolarRoofBeforeImage}
+        afterImage={homepageSolarRoofAfterImage}
+      />
       <SchemeSection content={homepageContent.scheme} />
       <HowItWorksSection content={homepageContent.process} />
       <ContactCtaSection content={homepageContent.cta} source="home" contactEmail={settings.contactEmail} />

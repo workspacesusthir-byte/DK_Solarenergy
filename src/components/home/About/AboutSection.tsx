@@ -311,12 +311,16 @@ export function AboutSection({ content }: AboutSectionProps) {
 
           <div className="flex flex-col justify-center lg:col-span-5 lg:col-start-8">
             <Reveal>
-              <p className="text-xs font-semibold tracking-[0.18em] text-solar-lime uppercase">
+              <p className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] text-solar-lime uppercase sm:text-xs">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-5 bg-solar-yellow sm:w-7"
+                />
                 {content.eyebrow}
               </p>
               <h2
                 id="about-heading"
-                className="mt-4 max-w-xl font-display text-3xl font-medium leading-[1.05] tracking-[-0.04em] text-white sm:mt-5 sm:text-5xl lg:text-6xl"
+                className="mt-3.5 max-w-xl font-display text-3xl font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:mt-4 sm:text-4xl lg:text-[3.25rem]"
               >
                 {content.headline}
               </h2>
@@ -324,7 +328,7 @@ export function AboutSection({ content }: AboutSectionProps) {
 
             <Reveal
               delay={0.12}
-              className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:mt-6 sm:text-lg"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:mt-5 sm:text-base lg:text-lg"
             >
               <p>{content.paragraphs[0]}</p>
             </Reveal>
@@ -348,10 +352,10 @@ export function AboutSection({ content }: AboutSectionProps) {
               ))}
             </Reveal>
 
-            <Reveal delay={0.32} className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <Reveal delay={0.32} className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <Link
-                href="/government-schemes"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-solar-yellow px-5 py-3 text-sm font-semibold text-forest-deep transition-all active:scale-[0.98] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solar-yellow"
+                href="#pm-surya-ghar"
+                className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-6 py-3 text-sm font-semibold text-forest-deep transition-all active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solar-yellow"
               >
                 <span>PM Surya Ghar guidance</span>
                 <ArrowUpRight
@@ -361,7 +365,7 @@ export function AboutSection({ content }: AboutSectionProps) {
               </Link>
               <Link
                 href="/about"
-                className="inline-flex min-h-11 items-center justify-center px-3 text-sm font-semibold text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:justify-start"
+                className="inline-flex min-h-11 items-center justify-center px-2 text-sm font-semibold text-white/80 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:justify-start"
               >
                 Our approach
               </Link>

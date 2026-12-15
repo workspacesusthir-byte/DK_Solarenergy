@@ -461,7 +461,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               >
                 <Link
                   href={content.primaryCta.href}
-                  className="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-sm bg-solar-yellow px-6 py-3 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:min-h-12 sm:px-6 sm:py-3.5"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-6 py-3 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:min-h-12 sm:px-6 sm:py-3.5"
                 >
                   <span>{content.primaryCta.label}</span>
                   <ArrowUpRight

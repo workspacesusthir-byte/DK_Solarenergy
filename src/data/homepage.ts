@@ -2,21 +2,25 @@ import { homeContent } from "@/data/home";
 import type { HomePageContent, MediaAsset } from "@/types/content";
 
 const homepageImages = {
+  hero: {
+    src: "/images/home/hero-odisha-solar.jpg",
+    alt: "Monocrystalline rooftop solar array overlooking coastal palms in Odisha at twilight",
+  },
   rooftop: {
-    src: "/images/home/roof-solar-srinagar.jpg",
-    alt: "Solar panels on a residential rooftop in Srinagar, India",
+    src: "/images/home/odisha-pm-surya-ghar.jpg",
+    alt: "Modern Indian family home in Odisha with rooftop solar panels in warm golden sunlight",
   },
   urbanRooftops: {
-    src: "/images/home/rooftops-mehsana.jpg",
-    alt: "Rooftop solar panels across concrete homes in Mehsana, Gujarat, India",
+    src: "/images/home/odisha-rooftop-after.jpg",
+    alt: "Contemporary Bhubaneswar residential villa fitted with sleek rooftop solar panels",
   },
   urbanSolar: {
     src: "/images/home/solar-water-tower.jpg",
-    alt: "Solar panels on a water tower in Thiruvananthapuram, India",
+    alt: "Solar panels on an elevated structure surrounded by tropical greenery",
   },
   technicians: {
-    src: "/images/home/solar-technicians.jpg",
-    alt: "Solar technicians working among rooftop panels; location not specified",
+    src: "/images/home/odisha-consultation-solar.jpg",
+    alt: "Rows of precision-angled rooftop solar panels reflecting golden sunset light",
   },
   industrial: {
     src: "/images/solar-panels/industrial-solar.jpg",
@@ -24,10 +28,17 @@ const homepageImages = {
   },
 };
 
-export const homepageSolarRoofImage: MediaAsset = {
-  src: "/images/home/rooftops-howrah.jpg",
-  alt: "Urban rooftops in Howrah, West Bengal, India",
+export const homepageSolarRoofBeforeImage: MediaAsset = {
+  src: "/images/home/odisha-rooftop-before.jpg",
+  alt: "Modern residential concrete RCC rooftop in Odisha before solar installation",
 };
+
+export const homepageSolarRoofAfterImage: MediaAsset = {
+  src: "/images/home/odisha-rooftop-after.jpg",
+  alt: "Modern residential concrete RCC rooftop in Odisha equipped with black monocrystalline solar panels",
+};
+
+export const homepageSolarRoofImage: MediaAsset = homepageSolarRoofAfterImage;
 
 export const homepageContent: HomePageContent = {
   ...homeContent,
@@ -56,17 +67,14 @@ export const homepageContent: HomePageContent = {
         detail: "Plan around site conditions and power needs.",
       },
     ],
-    image: {
-      src: "/images/solar-panels/commercial-solar.jpg",
-      alt: "Solar panels covering a large commercial rooftop beneath a cloudy sky",
-    },
+    image: homepageImages.hero,
   },
   about: {
     ...homeContent.about,
-    eyebrow: "Odisha rooftop solar · PM Surya Ghar",
+    eyebrow: "Odisha rooftop solar · Built for local roofs",
     headline: "Your roof. A clearer solar plan.",
     paragraphs: [
-      "Understand roof suitability, installation steps and PM Surya Ghar requirements before you decide. Eligibility and assistance depend on current official scheme rules.",
+      "Understand roof suitability, net-metering steps with your Odisha DISCOM, and PM Surya Ghar requirements before you decide. Every plan starts with real site conditions.",
     ],
     image: homepageImages.urbanRooftops,
   },
@@ -113,7 +121,7 @@ export const homepageContent: HomePageContent = {
         ...homeContent.projects.items[0],
         image: {
           ...homepageImages.urbanRooftops,
-          alt: "Illustrative rooftop solar panels on concrete homes in Mehsana, Gujarat, India",
+          alt: "Illustrative rooftop solar panels on a residential villa in Odisha",
         },
       },
       {
@@ -123,14 +131,14 @@ export const homepageContent: HomePageContent = {
           "An illustrative urban solar concept for discussing property conditions and site requirements.",
         image: {
           ...homepageImages.urbanSolar,
-          alt: "Illustrative solar panels on a water tower in Thiruvananthapuram, India",
+          alt: "Illustrative solar panels in an urban setting",
         },
       },
       {
         ...homeContent.projects.items[2],
         image: {
           ...homepageImages.rooftop,
-          alt: "Illustrative solar panels on a residential rooftop in Srinagar, India",
+          alt: "Illustrative rooftop solar panels on a modern Odisha family home",
         },
       },
       {
@@ -142,8 +150,28 @@ export const homepageContent: HomePageContent = {
       },
     ],
   },
+  scheme: {
+    ...homeContent.scheme,
+    eyebrow: "PM Surya Ghar · Muft Bijli Yojana · Odisha",
+    headline: "Subsidy clarity for Odisha homes.",
+    description:
+      "Eligible residential consumers can receive direct central subsidy up to ₹78,000 under PM Surya Ghar, alongside complementary Odisha state incentives via OREDA and DISCOM net metering.",
+    points: [
+      "Central DBT subsidy of ₹30,000 for 1 kW, ₹60,000 for 2 kW, and ₹78,000 max for 3 kW and above.",
+      "Odisha homeowners may check additional state top-up incentives via OREDA with ALMM-approved components.",
+      "Seamless grid sync across TPCODL, TPNODL, TPSODL, and TPWODL; final eligibility follows official portal rules.",
+    ],
+    ctaLabel: "Check official portal",
+    ctaHref: "https://pmsuryaghar.gov.in/",
+    sourceLabel: "pmsuryaghar.gov.in",
+    sourceHref: "https://pmsuryaghar.gov.in/",
+  },
   cta: {
     ...homeContent.cta,
+    eyebrow: "Start your solar plan · Odisha",
+    headline: "Start with your roof and power needs.",
+    description:
+      "Share your property type and approximate monthly bill—our Odisha solar team will map out realistic sizing, site checks, and next steps.",
     backgroundImage: homepageImages.technicians,
   },
 };
