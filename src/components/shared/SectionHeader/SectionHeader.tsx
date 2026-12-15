@@ -30,7 +30,7 @@ export function SectionHeader({
     >
       <p
         className={cn(
-          "text-xs font-semibold tracking-[0.18em] uppercase",
+          "text-[11px] font-semibold tracking-[0.18em] uppercase sm:text-xs",
           isDark ? "text-solar-lime" : "text-forest"
         )}
       >
@@ -38,7 +38,7 @@ export function SectionHeader({
       </p>
       <h2
         className={cn(
-          "mt-4 font-display text-3xl font-semibold leading-[1.06] tracking-tight sm:text-4xl lg:text-5xl",
+          "mt-3 font-display text-2xl font-semibold leading-[1.08] tracking-tight sm:mt-4 sm:text-4xl lg:text-5xl",
           isDark ? "text-white" : "text-charcoal"
         )}
       >
@@ -47,7 +47,7 @@ export function SectionHeader({
       {description ? (
         <p
           className={cn(
-            "mt-5 max-w-2xl text-base leading-relaxed sm:text-lg",
+            "mt-3.5 max-w-2xl text-sm leading-relaxed sm:mt-5 sm:text-lg",
             isCenter && "mx-auto",
             isDark ? "text-white/70" : "text-muted"
           )}

@@ -124,9 +124,9 @@ export function ContactCtaSection({
   };
 
   return (
-    <section id="quote" className="scroll-mt-24 bg-offwhite py-16 lg:py-20">
+    <section id="quote" className="scroll-mt-20 bg-offwhite py-12 sm:scroll-mt-24 sm:py-16 lg:py-20">
       <Container>
-        <div className="relative overflow-hidden bg-forest-deep text-white">
+        <div className="relative overflow-hidden rounded-2xl bg-forest-deep text-white sm:rounded-3xl">
           <Image
             src={content.backgroundImage.src}
             alt={content.backgroundImage.alt}
@@ -137,22 +137,22 @@ export function ContactCtaSection({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-forest-deep/90 to-forest-deep/75"
+            className="absolute inset-0 bg-gradient-to-b from-charcoal/92 via-forest-deep/90 to-forest-deep/82 lg:bg-gradient-to-r lg:from-charcoal/95 lg:via-forest-deep/90 lg:to-forest-deep/75"
           />
 
-          <div className="relative z-10 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
+          <div className="relative z-10 grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
             <Reveal className="lg:col-span-6">
               <p className="text-xs font-semibold tracking-[0.18em] text-solar-lime uppercase">
                 {content.eyebrow}
               </p>
-              <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.06] tracking-tight text-white sm:mt-4 sm:text-5xl">
                 {content.headline}
               </h2>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
                 {content.description}
               </p>
 
-              <ul className="mt-8 space-y-3">
+              <ul className="mt-6 space-y-2.5 sm:mt-8 sm:space-y-3">
                 {content.highlights.map((item) => (
                   <li
                     key={item}
@@ -167,24 +167,24 @@ export function ContactCtaSection({
                 ))}
               </ul>
 
-              <div className="mt-10 flex flex-wrap gap-6 border-t border-white/15 pt-8 text-sm text-white/80">
+              <div className="mt-7 flex flex-wrap gap-6 border-t border-white/15 pt-6 text-sm text-white/85 sm:mt-10 sm:pt-8">
                 {contactEmail ? (
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="inline-flex items-center gap-2 transition-colors hover:text-solar-yellow"
+                    className="inline-flex min-h-11 items-center gap-2 break-all transition-colors hover:text-solar-yellow sm:min-h-0"
                   >
                     <Mail
-                      className="h-4 w-4 text-solar-yellow"
+                      className="h-4 w-4 shrink-0 text-solar-yellow"
                       aria-hidden="true"
                     />
-                    {contactEmail}
+                    <span>{contactEmail}</span>
                   </a>
                 ) : null}
               </div>
             </Reveal>
 
             <Reveal delay={0.12} className="lg:col-span-6">
-              <div className="rounded-2xl border border-white/15 bg-white p-7 text-charcoal shadow-2xl sm:p-9">
+              <div className="rounded-2xl border border-white/15 bg-white p-5 text-charcoal shadow-2xl sm:p-8 lg:p-9">
                 {submitted ? (
                   <div className="py-6" role="status" aria-live="polite">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-solar-lime">
@@ -204,15 +204,15 @@ export function ContactCtaSection({
                         setSubmitted(false);
                         setErrorMessage(null);
                       }}
-                      className="mt-7 inline-flex items-center gap-2 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:bg-offwhite"
+                      className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:bg-offwhite"
                     >
                       Submit Another Request
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                     <div>
-                      <h3 className="font-display text-2xl font-semibold text-charcoal">
+                      <h3 className="font-display text-xl font-semibold text-charcoal sm:text-2xl">
                         {content.ctaLabel}
                       </h3>
                       <p className="mt-1 text-sm text-muted">
@@ -241,6 +241,7 @@ export function ContactCtaSection({
                           id="quote-name"
                           name="fullName"
                           type="text"
+                          autoComplete="name"
                           required
                           value={formState.fullName}
                           onChange={(e) =>
@@ -250,7 +251,7 @@ export function ContactCtaSection({
                             }))
                           }
                           placeholder="Your name"
-                          className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
+                          className="mt-1.5 min-h-12 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-base text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none sm:text-sm"
                         />
                       </div>
 
@@ -265,6 +266,8 @@ export function ContactCtaSection({
                           id="quote-email"
                           name="email"
                           type="email"
+                          autoComplete="email"
+                          inputMode="email"
                           required
                           value={formState.email}
                           onChange={(e) =>
@@ -274,7 +277,7 @@ export function ContactCtaSection({
                             }))
                           }
                           placeholder="you@example.com"
-                          className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
+                          className="mt-1.5 min-h-12 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-base text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none sm:text-sm"
                         />
                       </div>
                     </div>
@@ -291,6 +294,8 @@ export function ContactCtaSection({
                           id="quote-phone"
                           name="phone"
                           type="tel"
+                          autoComplete="tel"
+                          inputMode="tel"
                           value={formState.phone}
                           onChange={(e) =>
                             setFormState((prev) => ({
@@ -299,7 +304,7 @@ export function ContactCtaSection({
                             }))
                           }
                           placeholder="+91 98765 43210"
-                          className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none"
+                          className="mt-1.5 min-h-12 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-base text-charcoal placeholder:text-muted/60 focus:border-forest focus:bg-white focus:outline-none sm:text-sm"
                         />
                       </div>
 
@@ -320,7 +325,7 @@ export function ContactCtaSection({
                               monthlyBill: e.target.value,
                             }))
                           }
-                          className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal focus:border-forest focus:bg-white focus:outline-none"
+                          className="mt-1.5 min-h-12 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-base text-charcoal focus:border-forest focus:bg-white focus:outline-none sm:text-sm"
                         >
                           <option value="">Select a range (optional)</option>
                           <option value="Under ₹5,000 / month">
@@ -359,7 +364,7 @@ export function ContactCtaSection({
                             propertyType: e.target.value,
                           }))
                         }
-                        className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-sm text-charcoal focus:border-forest focus:bg-white focus:outline-none"
+                        className="mt-1.5 min-h-12 w-full rounded-xl border border-charcoal/15 bg-offwhite/60 px-4 py-3 text-base text-charcoal focus:border-forest focus:bg-white focus:outline-none sm:text-sm"
                       >
                         <option value="Residential Solar Installation">
                           Residential Solar Installation
@@ -379,7 +384,7 @@ export function ContactCtaSection({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-7 py-4 text-sm font-semibold text-forest-deep transition-all duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow disabled:cursor-wait disabled:opacity-70"
+                      className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-solar-yellow px-7 py-3.5 text-sm font-semibold text-forest-deep transition-all duration-200 active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow disabled:cursor-wait disabled:opacity-70 sm:py-4"
                     >
                       <span>
                         {isSubmitting ? "Saving enquiry…" : content.ctaLabel}

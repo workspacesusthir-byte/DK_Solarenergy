@@ -26,6 +26,19 @@ export function Header({ settings }: { settings: SiteSettings }) {
   }, []);
 
   useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
@@ -43,15 +56,17 @@ export function Header({ settings }: { settings: SiteSettings }) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         isLightHeader
-          ? "border-b border-charcoal/8 bg-offwhite/92 backdrop-blur-xl"
-          : "border-b border-white/10 bg-forest-deep/25 backdrop-blur-md"
+          ? "border-b border-charcoal/8 bg-offwhite/94 backdrop-blur-xl"
+          : "border-b border-white/10 bg-forest-deep/30 backdrop-blur-md"
       )}
     >
       <Container>
         <div
           className={cn(
-            "flex items-center justify-between gap-4 transition-all duration-300 xl:gap-8",
-            scrolled ? "h-18" : "h-22"
+            "flex items-center justify-between gap-3 transition-all duration-300 sm:gap-4 xl:gap-8",
+            scrolled
+              ? "h-14 sm:h-16 lg:h-18"
+              : "h-16 sm:h-18 lg:h-20"
           )}
         >
           <Logo variant={isLightHeader ? "dark" : "light"} />
@@ -60,33 +75,46 @@ export function Header({ settings }: { settings: SiteSettings }) {
             aria-label="Primary Navigation"
             className="hidden items-center gap-4 lg:flex xl:gap-8"
           >
-            {settings.navigation.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={cn(
-                  "relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100",
-                  isLightHeader
-                    ? "text-charcoal/75 hover:text-forest after:bg-forest"
-                    : "text-white/85 hover:text-white after:bg-solar-yellow"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {settings.navigation.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100",
+                    isActive ? "after:scale-x-100" : "after:scale-x-0",
+                    isLightHeader
+                      ? isActive
+                        ? "text-forest after:bg-forest"
+                        : "text-charcoal/75 hover:text-forest after:bg-forest"
+                      : isActive
+                        ? "text-white after:bg-solar-yellow"
+                        : "text-white/85 hover:text-white after:bg-solar-yellow"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 sm:gap-3">
             <Link
               href={settings.headerCtaHref}
               aria-label={settings.headerCtaLabel}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-solar-yellow text-forest-deep transition-colors hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-solar-yellow text-forest-deep transition-transform duration-150 active:scale-95 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:hidden"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href={settings.headerCtaHref}
-              className="group hidden items-center gap-2 rounded-full bg-solar-yellow px-5 py-2.5 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:inline-flex"
+              className="group hidden min-h-11 items-center gap-2 rounded-full bg-solar-yellow px-5 py-2.5 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:inline-flex"
             >
               <span>{settings.headerCtaLabel}</span>
               <ArrowUpRight
@@ -101,7 +129,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
               className={cn(
-                "inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors lg:hidden",
+                "inline-flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-150 active:scale-95 lg:hidden",
                 isLightHeader
                   ? "text-forest hover:bg-charcoal/6"
                   : "text-white hover:bg-white/10"
@@ -119,38 +147,93 @@ export function Header({ settings }: { settings: SiteSettings }) {
 
       <AnimatePresence>
         {mobileMenuOpen ? (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-charcoal/10 bg-offwhite lg:hidden"
-          >
-            <Container className="py-6">
-              <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-                {settings.navigation.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-xl px-3 py-3.5 font-display text-xl font-medium text-forest transition-colors hover:bg-forest/5"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <div className="mt-4 border-t border-charcoal/10 pt-5">
-                  <Link
-                    href={settings.headerCtaHref}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-colors hover:bg-solar-yellow-hover"
-                  >
-                    {settings.headerCtaLabel}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </nav>
-            </Container>
-          </motion.div>
+          <>
+            <motion.div
+              key="mobile-nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-0 top-14 z-[-1] bg-forest-deep/45 backdrop-blur-xs sm:top-16 lg:hidden"
+            />
+            <motion.div
+              key="mobile-nav-panel"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-charcoal/10 bg-offwhite shadow-2xl lg:hidden"
+            >
+              <Container className="py-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+                <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+                  {settings.navigation.map((item, index) => {
+                    const isActive =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : pathname.startsWith(item.href);
+
+                    return (
+                      <motion.div
+                        key={item.label}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.2,
+                          delay: index * 0.035,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          aria-current={isActive ? "page" : undefined}
+                          className={cn(
+                            "flex min-h-12 items-center justify-between rounded-xl px-3.5 py-3 font-display text-lg font-medium transition-colors active:bg-forest/10",
+                            isActive
+                              ? "bg-forest/8 text-forest font-semibold"
+                              : "text-charcoal hover:bg-forest/5 hover:text-forest"
+                          )}
+                        >
+                          <span>{item.label}</span>
+                          <ArrowUpRight
+                            className={cn(
+                              "h-4 w-4",
+                              isActive ? "text-forest" : "text-charcoal/35"
+                            )}
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+
+                  <div className="mt-4 space-y-3 border-t border-charcoal/10 pt-5">
+                    <Link
+                      href={settings.headerCtaHref}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep transition-transform active:scale-[0.98] hover:bg-solar-yellow-hover"
+                    >
+                      <span>{settings.headerCtaLabel}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+
+                    {settings.contactEmail ? (
+                      <a
+                        href={`mailto:${settings.contactEmail}`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-charcoal/12 bg-white px-5 py-2.5 text-xs font-semibold text-forest transition-colors hover:bg-forest/5"
+                      >
+                        <Mail className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
+                        <span>{settings.contactEmail}</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </nav>
+              </Container>
+            </motion.div>
+          </>
         ) : null}
       </AnimatePresence>
     </header>

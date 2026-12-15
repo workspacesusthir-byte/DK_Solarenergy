@@ -106,7 +106,7 @@ function Field({
   placeholder?: string;
 }) {
   const className =
-    "mt-2 w-full rounded-xl border border-[#e6e5df] bg-white px-4 py-3 text-sm text-[#202923] outline-none transition focus:border-[#3b7653] focus:ring-4 focus:ring-[#3b7653]/10";
+    "mt-2 min-h-11 w-full rounded-xl border border-[#e6e5df] bg-white px-4 py-3 text-base text-[#202923] outline-none transition focus:border-[#3b7653] focus:ring-4 focus:ring-[#3b7653]/10 sm:text-sm";
   return (
     <label className="block text-sm font-semibold text-[#303a33]">
       {label}
@@ -359,24 +359,24 @@ export function CmsInquiries() {
             </div>
             <p className="relative text-xs text-white/45">Secure access · DK Solar &amp; Energy</p>
           </div>
-          <form onSubmit={handleLogin} className="flex flex-col justify-center p-7 sm:p-12">
-            <div className="mb-9 md:hidden">
+          <form onSubmit={handleLogin} className="flex flex-col justify-center p-6 sm:p-12">
+            <div className="mb-7 md:hidden">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#143723] text-[#c4e86a]"><Sun size={22} /></span>
             </div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#56805c]">Welcome back</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-[#1d2921]">Sign in to your CMS</h2>
+            <h2 className="mt-2 font-display text-2xl font-semibold text-[#1d2921] sm:text-3xl">Sign in to your CMS</h2>
             <p className="mt-2 text-sm text-[#7b857d]">Use your administrator credentials to continue.</p>
             {errorMessage ? <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{errorMessage}</p> : null}
-            <label className="mt-7 block text-sm font-semibold text-[#303a33]">Username
-              <input required autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-[#e6e5df] bg-white px-4 text-sm outline-none focus:border-[#3b7653] focus:ring-4 focus:ring-[#3b7653]/10" />
+            <label className="mt-6 block text-sm font-semibold text-[#303a33] sm:mt-7">Username
+              <input required autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-[#e6e5df] bg-white px-4 text-base outline-none focus:border-[#3b7653] focus:ring-4 focus:ring-[#3b7653]/10 sm:text-sm" />
             </label>
             <label className="mt-4 block text-sm font-semibold text-[#303a33]">Password
-              <input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-[#e6e5df] bg-white px-4 text-sm outline-none focus:border-[#3b7653] focus:ring-4 focus:ring-[#3b7653]/10" />
+              <input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-[#e6e5df] bg-white px-4 text-base outline-none focus:border-[#3b7653] focus:ring-4 focus:ring-[#3b7653]/10 sm:text-sm" />
             </label>
-            <button type="submit" disabled={busy} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#153622] px-5 text-sm font-bold text-white transition hover:bg-[#244d32] disabled:opacity-60">
+            <button type="submit" disabled={busy} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#153622] px-5 text-sm font-bold text-white transition hover:bg-[#244d32] active:scale-[0.98] disabled:opacity-60">
               {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />} Sign in securely
             </button>
-            <Link href="/" className="mt-5 text-center text-sm font-medium text-[#67736a] hover:text-[#173823]">Back to website</Link>
+            <Link href="/" className="mt-4 inline-flex min-h-11 items-center justify-center text-sm font-medium text-[#67736a] hover:text-[#173823]">Back to website</Link>
           </form>
         </div>
       </main>
@@ -427,19 +427,19 @@ export function CmsInquiries() {
       </aside>
 
       <div className="lg:pl-[248px]">
-        <header className="sticky top-0 z-20 flex min-h-[68px] items-center justify-between border-b border-[#e7e9e2] bg-white/90 px-5 backdrop-blur-xl sm:px-8">
-          <div className="flex items-center gap-2 text-sm text-[#89928b]"><span className="font-medium">Admin</span><ChevronRight size={14} /><span className="font-bold text-[#344139]">{title.title}</span></div>
-          <div className="flex items-center gap-2">
+        <header className="sticky top-0 z-20 flex min-h-[60px] items-center justify-between gap-2 border-b border-[#e7e9e2] bg-white/90 px-4 backdrop-blur-xl sm:min-h-[68px] sm:px-8">
+          <div className="flex min-w-0 items-center gap-1.5 text-sm text-[#89928b] sm:gap-2"><span className="shrink-0 font-medium">Admin</span><ChevronRight size={14} className="shrink-0" /><span className="truncate font-bold text-[#344139]">{title.title}</span></div>
+          <div className="flex shrink-0 items-center gap-2">
             <span className="hidden items-center gap-2 rounded-full bg-[#f0f5ed] px-3 py-1.5 text-[11px] font-semibold text-[#4c7651] sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-[#69a76b]" /> Website active</span>
-            <button type="button" onClick={() => void handleLogout()} aria-label="Sign out" className="grid h-9 w-9 place-items-center rounded-xl border border-[#e8eae4] text-[#657168] transition hover:bg-[#f7f8f5] hover:text-[#a83b31] lg:hidden"><LogOut size={16} /></button>
-            <Link href="/" target="_blank" className="inline-flex h-9 items-center gap-2 rounded-xl bg-[#183923] px-3 text-xs font-bold text-white transition hover:bg-[#2b5638]">View site <ArrowUpRight size={14} /></Link>
+            <button type="button" onClick={() => void handleLogout()} aria-label="Sign out" className="grid h-10 w-10 place-items-center rounded-xl border border-[#e8eae4] text-[#657168] transition hover:bg-[#f7f8f5] hover:text-[#a83b31] lg:hidden"><LogOut size={16} /></button>
+            <Link href="/" target="_blank" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#183923] px-3 text-xs font-bold text-white transition hover:bg-[#2b5638] sm:h-9 sm:gap-2">View site <ArrowUpRight size={14} /></Link>
           </div>
         </header>
 
-        <div className="mx-auto max-w-[1320px] px-5 py-7 sm:px-8 sm:py-9">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#678c64]">DK Solar &amp; Energy · Admin</p><h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#202923] sm:text-[38px]">{title.title}</h1><p className="mt-1.5 text-sm text-[#78837a]">{title.description}</p></div>
-            <button type="button" onClick={() => void refreshDashboard()} disabled={busy} className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#e4e7e0] bg-white px-3.5 text-xs font-bold text-[#536057] transition hover:border-[#cbd6c9] disabled:opacity-60"><RefreshCw size={14} className={busy ? "animate-spin" : ""} /> Refresh</button>
+        <div className="mx-auto max-w-[1320px] px-4 pt-6 pb-28 sm:px-8 sm:pt-9 lg:pb-10">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
+            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#678c64]">DK Solar &amp; Energy · Admin</p><h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#202923] sm:mt-2 sm:text-[38px]">{title.title}</h1><p className="mt-1 text-sm text-[#78837a] sm:mt-1.5">{title.description}</p></div>
+            <button type="button" onClick={() => void refreshDashboard()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e4e7e0] bg-white px-3.5 text-xs font-bold text-[#536057] transition hover:border-[#cbd6c9] disabled:opacity-60 sm:h-10 sm:min-h-0"><RefreshCw size={14} className={busy ? "animate-spin" : ""} /> Refresh</button>
           </div>
 
           {errorMessage ? <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-[#f1d9cb] bg-[#fff8f3] px-4 py-3 text-sm text-[#854a30]"><Settings2 size={17} className="mt-0.5 shrink-0" /><span>{errorMessage}</span></div> : null}
@@ -473,11 +473,13 @@ export function CmsInquiries() {
           {activeModule === "enquiries" ? (
             <Panel title="Consultation requests" description={`Showing ${visibleInquiries.length} of ${inquiries.length} latest submissions.`}>
               <div className="mb-5 grid gap-3 md:grid-cols-[1fr_auto_auto]">
-                <label className="relative"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ba49c]" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, email or service" className="h-10 w-full rounded-xl border border-[#e6e5df] bg-white pl-9 pr-3 text-sm outline-none focus:border-[#3b7653]" /></label>
-                <select value={sourceFilter} onChange={(event) => setSourceFilter(event.target.value as "all" | InquirySource)} aria-label="Filter by source" className="h-10 rounded-xl border border-[#e6e5df] bg-white px-3 text-xs font-semibold text-[#536057]"><option value="all">All sources</option><option value="home">Homepage</option><option value="contact">Contact page</option></select>
-                <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as "all" | InquiryStatus)} aria-label="Filter by status" className="h-10 rounded-xl border border-[#e6e5df] bg-white px-3 text-xs font-semibold capitalize text-[#536057]"><option value="all">All statuses</option>{inquiryStatuses.map((status) => <option key={status} value={status}>{status}</option>)}</select>
+                <label className="relative"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ba49c]" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, email or service" className="h-11 w-full rounded-xl border border-[#e6e5df] bg-white pl-9 pr-3 text-base outline-none focus:border-[#3b7653] sm:h-10 sm:text-sm" /></label>
+                <div className="grid grid-cols-2 gap-2.5 md:contents">
+                  <select value={sourceFilter} onChange={(event) => setSourceFilter(event.target.value as "all" | InquirySource)} aria-label="Filter by source" className="h-11 rounded-xl border border-[#e6e5df] bg-white px-3 text-sm font-semibold text-[#536057] sm:h-10 sm:text-xs"><option value="all">All sources</option><option value="home">Homepage</option><option value="contact">Contact page</option></select>
+                  <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as "all" | InquiryStatus)} aria-label="Filter by status" className="h-11 rounded-xl border border-[#e6e5df] bg-white px-3 text-sm font-semibold capitalize text-[#536057] sm:h-10 sm:text-xs"><option value="all">All statuses</option>{inquiryStatuses.map((status) => <option key={status} value={status}>{status}</option>)}</select>
+                </div>
               </div>
-              {visibleInquiries.length === 0 ? <div className="rounded-xl bg-[#f7f8f5] p-8 text-center text-sm text-[#7c877e]">No enquiries match these filters.</div> : <div className="space-y-3">{visibleInquiries.map((inquiry) => <article key={inquiry.id} className="rounded-xl border border-[#eff0eb] p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#eff5eb] text-sm font-bold text-[#416d48]">{inquiry.fullName.slice(0, 1).toUpperCase()}</span><div><h3 className="font-bold">{inquiry.fullName}</h3><p className="mt-1 text-xs text-[#89938b]">{new Date(inquiry.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · {inquiry.source === "home" ? "Homepage" : "Contact page"}</p></div></div><select value={inquiry.status} onChange={(event) => void handleStatusChange(inquiry.id, event.target.value as InquiryStatus)} aria-label={`Status for ${inquiry.fullName}`} className="h-9 rounded-lg border border-[#e6e5df] bg-white px-3 text-xs font-semibold capitalize">{inquiryStatuses.map((status) => <option key={status} value={status}>{status}</option>)}</select></div><div className="mt-4 grid gap-3 border-t border-[#eff0eb] pt-4 sm:grid-cols-2 xl:grid-cols-4"><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Email</p><a href={`mailto:${inquiry.email}`} className="mt-1 block break-all text-sm font-semibold text-[#3d7149]">{inquiry.email}</a></div><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Phone</p><p className="mt-1 text-sm font-semibold">{inquiry.phone || "Not provided"}</p></div><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Solar solution</p><p className="mt-1 text-sm font-semibold">{inquiry.propertyType}</p></div><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Monthly bill</p><p className="mt-1 text-sm font-semibold">{inquiry.monthlyBill || "Not provided"}</p></div></div></article>)}</div>}
+              {visibleInquiries.length === 0 ? <div className="rounded-xl bg-[#f7f8f5] p-8 text-center text-sm text-[#7c877e]">No enquiries match these filters.</div> : <div className="space-y-3">{visibleInquiries.map((inquiry) => <article key={inquiry.id} className="rounded-xl border border-[#eff0eb] p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#eff5eb] text-sm font-bold text-[#416d48]">{inquiry.fullName.slice(0, 1).toUpperCase()}</span><div><h3 className="font-bold">{inquiry.fullName}</h3><p className="mt-1 text-xs text-[#89938b]">{new Date(inquiry.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · {inquiry.source === "home" ? "Homepage" : "Contact page"}</p></div></div><select value={inquiry.status} onChange={(event) => void handleStatusChange(inquiry.id, event.target.value as InquiryStatus)} aria-label={`Status for ${inquiry.fullName}`} className="h-10 rounded-lg border border-[#e6e5df] bg-white px-3 text-sm font-semibold capitalize sm:h-9 sm:text-xs">{inquiryStatuses.map((status) => <option key={status} value={status}>{status}</option>)}</select></div><div className="mt-4 grid gap-3 border-t border-[#eff0eb] pt-4 sm:grid-cols-2 xl:grid-cols-4"><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Email</p><a href={`mailto:${inquiry.email}`} className="mt-1 block break-all text-sm font-semibold text-[#3d7149]">{inquiry.email}</a></div><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Phone</p><p className="mt-1 text-sm font-semibold">{inquiry.phone || "Not provided"}</p></div><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Solar solution</p><p className="mt-1 text-sm font-semibold">{inquiry.propertyType}</p></div><div><p className="text-[10px] font-semibold uppercase tracking-wide text-[#9aa29b]">Monthly bill</p><p className="mt-1 text-sm font-semibold">{inquiry.monthlyBill || "Not provided"}</p></div></div></article>)}</div>}
             </Panel>
           ) : null}
 
@@ -557,17 +559,30 @@ export function CmsInquiries() {
           ) : null}
 
           {(activeModule === "header-footer" || activeModule === "seo") ? (
-            <div className="sticky bottom-4 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e9e1] bg-white/95 p-3 shadow-[0_12px_36px_-18px_rgba(24,49,31,.3)] backdrop-blur">
-              <p className="pl-2 text-xs text-[#7b857d]">{saved ? <span className="inline-flex items-center gap-1.5 font-semibold text-[#43784b]"><Check size={14} /> Changes saved and live on your site</span> : "Save your changes to update the live website."}</p>
-              <button type="button" onClick={() => void handleSaveSettings()} disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#173823] px-4 text-xs font-bold text-white transition hover:bg-[#2b5638] disabled:opacity-60">{saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />} {saving ? "Saving…" : "Save changes"}</button>
+            <div className="sticky bottom-[4.5rem] z-10 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e9e1] bg-white/95 p-3 shadow-[0_12px_36px_-18px_rgba(24,49,31,.3)] backdrop-blur lg:bottom-4">
+              <p className="pl-1.5 text-xs text-[#7b857d] sm:pl-2">{saved ? <span className="inline-flex items-center gap-1.5 font-semibold text-[#43784b]"><Check size={14} /> Changes saved and live on your site</span> : "Save your changes to update the live website."}</p>
+              <button type="button" onClick={() => void handleSaveSettings()} disabled={saving} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#173823] px-4 text-xs font-bold text-white transition hover:bg-[#2b5638] active:scale-[0.98] disabled:opacity-60 sm:h-10 sm:min-h-0 sm:w-auto">{saving ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />} {saving ? "Saving…" : "Save changes"}</button>
             </div>
           ) : null}
 
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-[#e7e9e2] pt-5 text-[10px] text-[#9aa29b]"><span>DK Solar &amp; Energy · Admin workspace</span><span>Secure, private access</span></footer>
         </div>
       </div>
-      <nav aria-label="Admin modules" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-[#e7e9e2] bg-white px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
-        {modules.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => openModule(id)} className={`flex min-w-0 flex-1 flex-col items-center gap-1 py-2 text-[9px] font-semibold ${activeModule === id ? "text-[#235b35]" : "text-[#89938b]"}`}><Icon size={17} />{label}</button>)}
+      <nav aria-label="Admin modules" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-[#e7e9e2] bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+        {modules.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => openModule(id)}
+            className={`relative flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-semibold transition-colors ${activeModule === id ? "text-[#1d5732]" : "text-[#89938b]"}`}
+          >
+            {activeModule === id ? (
+              <span aria-hidden="true" className="absolute top-0 h-0.5 w-8 rounded-full bg-[#1d5732]" />
+            ) : null}
+            <Icon size={18} />
+            <span className="truncate max-w-full">{label}</span>
+          </button>
+        ))}
       </nav>
     </main>
   );

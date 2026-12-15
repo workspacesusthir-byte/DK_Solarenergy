@@ -40,15 +40,15 @@ export function SolarTransformationSection({ image }: SolarTransformationSection
   return (
     <section
       id="solar-transformation"
-      className="relative overflow-hidden bg-offwhite py-16 lg:py-24"
+      className="relative overflow-hidden bg-offwhite py-12 sm:py-16 lg:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-[-10rem] h-[28rem] w-[28rem] rounded-full bg-solar-yellow/20 blur-[120px]"
+        className="pointer-events-none absolute -top-32 left-[-10rem] h-[22rem] w-[22rem] rounded-full bg-solar-yellow/20 blur-[100px] sm:h-[28rem] sm:w-[28rem] sm:blur-[120px]"
         data-home-gsap-parallax
       />
       <Container className="relative z-10">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div
             data-home-gsap-reveal
             className="lg:col-span-6"
@@ -56,7 +56,7 @@ export function SolarTransformationSection({ image }: SolarTransformationSection
             <p className="text-xs font-bold tracking-[0.2em] text-forest uppercase">
               Rooftop solar · Howrah, India
             </p>
-            <h2 className="mt-5 max-w-xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-charcoal sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 max-w-xl font-display text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-charcoal sm:mt-5 sm:text-5xl lg:text-6xl">
               One rooftop.
               <br />
               <span className="text-forest-mid">A solar possibility.</span>
@@ -66,14 +66,14 @@ export function SolarTransformationSection({ image }: SolarTransformationSection
             data-home-gsap-reveal
             className="lg:col-span-5 lg:col-start-8"
           >
-            <p className="text-base leading-relaxed text-charcoal/70 sm:text-lg">
+            <p className="text-sm leading-relaxed text-charcoal/75 sm:text-lg">
               Explore the same Indian rooftop with and without an illustrative
               solar-panel layout. Drag the divider to preview the concept, then
               plan around your own property.
             </p>
             <Link
               href="#quote"
-              className="mt-6 inline-flex items-center gap-2 font-semibold text-forest transition-colors hover:text-charcoal"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-charcoal sm:mt-6"
             >
               Talk through your roof options
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -83,13 +83,13 @@ export function SolarTransformationSection({ image }: SolarTransformationSection
 
         <div
           data-home-gsap-reveal
-          className="solar-compare-card mt-8 border-y border-charcoal/15 py-4 lg:mt-12"
+          className="solar-compare-card mt-7 border-y border-charcoal/15 py-4 sm:mt-8 lg:mt-12"
         >
           <div
             ref={frameRef}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
-            className="solar-compare-frame relative isolate aspect-[4/3] overflow-hidden sm:aspect-[16/8.5]"
+            className="solar-compare-frame relative isolate aspect-[4/3.2] overflow-hidden rounded-2xl sm:aspect-[16/8.5]"
           >
             <Image
               src={image.src}
@@ -174,21 +174,47 @@ export function SolarTransformationSection({ image }: SolarTransformationSection
               </span>
             </div>
 
-            <span className="absolute top-4 left-3 z-20 max-w-[44%] border-l border-solar-yellow bg-charcoal/70 px-2 py-1.5 text-center text-[8px] leading-tight font-bold tracking-[0.1em] text-white uppercase backdrop-blur-md sm:top-7 sm:left-7 sm:max-w-none sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em]">
-              Before · Existing rooftop
+            <span className="absolute top-3 left-3 z-20 rounded-md border border-white/15 bg-charcoal/75 px-2.5 py-1.5 text-[10px] leading-tight font-semibold tracking-[0.08em] text-white uppercase backdrop-blur-md sm:top-6 sm:left-6 sm:px-3.5 sm:py-2 sm:text-xs sm:tracking-[0.14em]">
+              Before · Existing
             </span>
-            <span className="absolute top-4 right-3 z-20 max-w-[44%] border-l border-solar-yellow bg-forest/75 px-2 py-1.5 text-center text-[8px] leading-tight font-bold tracking-[0.1em] text-white uppercase backdrop-blur-md sm:top-7 sm:right-7 sm:max-w-none sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em]">
-              After · Solar concept
+            <span className="absolute top-3 right-3 z-20 rounded-md border border-white/15 bg-forest/80 px-2.5 py-1.5 text-[10px] leading-tight font-semibold tracking-[0.08em] text-white uppercase backdrop-blur-md sm:top-6 sm:right-6 sm:px-3.5 sm:py-2 sm:text-xs sm:tracking-[0.14em]">
+              After · Solar
             </span>
           </div>
 
-          <div className="grid gap-4 px-1 pt-5 pb-2 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
-            <label
-              htmlFor="solar-compare"
-              className="text-sm leading-relaxed text-charcoal/75"
-            >
-              Drag the image or slider to compare. Arrow keys work too.
-            </label>
+          <div className="mt-4 flex flex-col gap-3 px-1 pb-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-4">
+              <label
+                htmlFor="solar-compare"
+                className="text-xs leading-relaxed text-charcoal/75 sm:text-sm"
+              >
+                Drag image or slide to compare
+              </label>
+              <div className="inline-flex items-center gap-1 rounded-lg bg-charcoal/6 p-1">
+                <button
+                  type="button"
+                  onClick={() => setPosition(88)}
+                  className={`min-h-9 rounded-md px-3 text-xs font-semibold transition-colors ${
+                    position >= 75
+                      ? "bg-white text-forest shadow-xs"
+                      : "text-charcoal/70 hover:text-charcoal"
+                  }`}
+                >
+                  Existing
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPosition(14)}
+                  className={`min-h-9 rounded-md px-3 text-xs font-semibold transition-colors ${
+                    position <= 25
+                      ? "bg-forest text-white shadow-xs"
+                      : "text-charcoal/70 hover:text-charcoal"
+                  }`}
+                >
+                  Solar
+                </button>
+              </div>
+            </div>
             <input
               id="solar-compare"
               type="range"

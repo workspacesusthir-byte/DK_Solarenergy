@@ -39,6 +39,7 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1,
@@ -51,17 +52,33 @@
   }
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile-first page spacing */
 .site-page-hero {
-  padding-block: 8rem 4rem;
+  padding-block: 6.25rem 3rem;
 }
 
 .site-content-section {
-  padding-block: clamp(4rem, 6.5vw, 6rem);
+  padding-block: clamp(3rem, 6.5vw, 6rem);
+}
+
+/* Mobile-first chat assistant dimensions */
+.chat-assistant {
+  right: 0.875rem;
+  bottom: max(0.875rem, env(safe-area-inset-bottom));
 }
 
 .chat-assistant-panel {
-  width: min(24rem, calc(100vw - 2rem));
-  height: min(38rem, calc(100dvh - 7rem - env(safe-area-inset-bottom)));
+  width: calc(100vw - 1.75rem);
+  height: min(35rem, calc(100dvh - 6.25rem - env(safe-area-inset-bottom)));
 }
 
 .chat-assistant-messages {
@@ -72,19 +89,17 @@
 
 @media (min-width: 640px) {
   .site-page-hero {
-    padding-block-start: 9rem;
+    padding-block: 8rem 4rem;
   }
-}
 
-@media (max-width: 639px) {
   .chat-assistant {
-    right: 0.75rem;
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    right: 1.5rem;
+    bottom: 1.5rem;
   }
 
   .chat-assistant-panel {
-    width: calc(100vw - 1.5rem);
-    height: min(38rem, calc(100dvh - 6.5rem - env(safe-area-inset-bottom)));
+    width: min(24rem, calc(100vw - 3rem));
+    height: min(38rem, calc(100dvh - 7rem - env(safe-area-inset-bottom)));
   }
 }
 
@@ -95,7 +110,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero                                                                */
+/* Hero (Mobile-First)                                                 */
 /* ------------------------------------------------------------------ */
 
 /* Fallback sky shown before / behind the photo: dusk teal into brand forest */
@@ -107,32 +122,90 @@
 
 .hero-atmosphere {
   background:
-    linear-gradient(90deg, rgb(7 23 17 / 82%) 0%, rgb(7 23 17 / 52%) 46%, rgb(7 23 17 / 12%) 100%),
-    linear-gradient(180deg, rgb(7 23 17 / 16%) 0%, transparent 36%, rgb(7 23 17 / 45%) 100%);
+    linear-gradient(90deg, rgb(7 23 17 / 82%) 0%, rgb(7 23 17 / 52%) 100%),
+    linear-gradient(180deg, rgb(7 23 17 / 24%) 0%, transparent 32%, rgb(7 23 17 / 82%) 100%);
 }
 
 .hero-sun {
-  top: 16%;
-  left: 70%;
-  width: clamp(10rem, 19vw, 22rem);
+  top: 7.5%;
+  right: 5%;
+  width: clamp(7.25rem, 27vw, 9.25rem);
   aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.hero-sun-corona {
+  position: absolute;
+  inset: 12%;
   border-radius: 9999px;
-  background: radial-gradient(circle at 38% 34%, #fff6cf 0%, #ffd768 30%, #f4a841 66%, #e87539 100%);
-  box-shadow:
-    0 0 4rem 1rem rgb(255 193 87 / 38%),
-    0 0 12rem 5rem rgb(255 166 75 / 19%);
+  background: radial-gradient(
+    circle,
+    rgb(255 232 138 / 46%) 0%,
+    rgb(244 196 48 / 24%) 42%,
+    rgb(183 228 92 / 8%) 68%,
+    transparent 100%
+  );
+  filter: blur(18px);
+}
+
+.hero-sun-flare {
+  position: absolute;
+  inset: -4%;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgb(255 230 140 / 16%) 18deg,
+    transparent 42deg,
+    transparent 110deg,
+    rgb(183 228 92 / 11%) 132deg,
+    transparent 160deg,
+    transparent 230deg,
+    rgb(244 196 48 / 15%) 255deg,
+    transparent 290deg,
+    transparent 360deg
+  );
+  mask-image: radial-gradient(circle, black 22%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, black 22%, transparent 72%);
+}
+
+.hero-sun-pulse {
+  position: absolute;
+  inset: 28%;
+  border-radius: 9999px;
+  border: 1px solid rgb(244 196 48 / 45%);
+  opacity: 0;
+}
+
+.hero-sun-svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 1.25rem rgb(244 196 48 / 38%));
+}
+
+.hero-sun-orbit-outer,
+.hero-sun-orbit-inner,
+.hero-sun-rays {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
 }
 
 /* Static warm bloom under the sun's setting point, fading into brand forest */
 .hero-horizon {
-  height: 48%;
+  height: 52%;
   background:
-    radial-gradient(ellipse 62% 72% at 70% 100%, rgb(244 196 48 / 17%), transparent 70%),
-    linear-gradient(180deg, transparent 0%, rgb(10 29 24 / 22%) 28%, rgb(7 23 17 / 82%) 100%);
+    radial-gradient(ellipse 68% 72% at 76% 100%, rgb(244 196 48 / 18%), transparent 70%),
+    linear-gradient(180deg, transparent 0%, rgb(10 29 24 / 26%) 28%, rgb(7 23 17 / 86%) 100%);
 }
 
 .hero-panels-clip {
-  perspective: 1300px;
+  right: -36%;
+  bottom: -24%;
+  left: -36%;
+  height: 46%;
+  opacity: 0.88;
+  perspective: 1100px;
   transform-style: preserve-3d;
 }
 
@@ -140,11 +213,11 @@
   display: grid;
   width: 100%;
   height: 100%;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.25rem, 0.6vw, 0.65rem);
+  gap: clamp(0.25rem, 0.7vw, 0.65rem);
   padding: clamp(0.5rem, 1.3vw, 1.5rem);
-  transform: rotateX(58deg) scale(1.16);
+  transform: rotateX(56deg) scale(1.14);
   transform-origin: center bottom;
 }
 
@@ -164,12 +237,17 @@
 .hero-panel-cell::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgb(255 214 120 / 22%), transparent 40%);
+  background: linear-gradient(
+    125deg,
+    transparent 15%,
+    rgb(255 226 132 / 24%) 46%,
+    transparent 74%
+  );
   content: "";
 }
 
 .hero-vignette {
-  background: radial-gradient(ellipse at 52% 43%, transparent 38%, rgb(4 13 12 / 42%) 100%);
+  background: radial-gradient(ellipse at 52% 43%, transparent 38%, rgb(4 13 12 / 46%) 100%);
 }
 
 .hero-cinematic::after {
@@ -177,14 +255,51 @@
   z-index: 1;
   inset-inline: 0;
   bottom: 0;
-  height: clamp(10rem, 28vh, 20rem);
+  height: clamp(8rem, 24vh, 20rem);
   background: linear-gradient(180deg, transparent 0%, #071711 100%);
   content: "";
   pointer-events: none;
 }
 
-/* Compositor hints only where the pinned scroll animation actually runs */
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) {
+  .hero-atmosphere {
+    background:
+      linear-gradient(90deg, rgb(7 23 17 / 82%) 0%, rgb(7 23 17 / 52%) 46%, rgb(7 23 17 / 12%) 100%),
+      linear-gradient(180deg, rgb(7 23 17 / 16%) 0%, transparent 36%, rgb(7 23 17 / 45%) 100%);
+  }
+
+  .hero-sun {
+    top: 14%;
+    right: 9.5%;
+    width: clamp(10.5rem, 15.5vw, 14.25rem);
+  }
+
+  .hero-sun-corona {
+    filter: blur(26px);
+  }
+
+  .hero-horizon {
+    height: 48%;
+  }
+
+  .hero-panels-clip {
+    right: -18%;
+    bottom: -27%;
+    left: -18%;
+    height: 62%;
+    opacity: 1;
+    perspective: 1300px;
+  }
+
+  .hero-panel-field {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    transform: rotateX(58deg) scale(1.16);
+  }
+}
+
+/* Smooth GPU compositor hints on both mobile and desktop */
+@media (prefers-reduced-motion: no-preference) {
   .hero-landscape,
   .hero-sun {
     will-change: transform;
@@ -193,32 +308,83 @@
   .hero-panels-clip {
     will-change: clip-path, transform;
   }
+
+  .hero-sun-corona {
+    animation: hero-sun-breathe 5.5s ease-in-out infinite;
+  }
+
+  .hero-sun-flare {
+    animation: hero-sun-spin 34s linear infinite;
+  }
+
+  .hero-sun-orbit-outer {
+    animation: hero-sun-spin 42s linear infinite;
+  }
+
+  .hero-sun-orbit-inner {
+    animation: hero-sun-spin-reverse 26s linear infinite;
+  }
+
+  .hero-sun-pulse-1 {
+    animation: hero-sun-pulse 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .hero-sun-pulse-2 {
+    animation: hero-sun-pulse 4.8s cubic-bezier(0.22, 1, 0.36, 1) 2.4s infinite;
+  }
+
+  .scheme-sun-orbit {
+    animation: solar-orbit-breathe 7s ease-in-out infinite;
+  }
 }
 
-@media (max-width: 767px) {
-  .hero-atmosphere {
-    background:
-      linear-gradient(90deg, rgb(7 23 17 / 76%) 0%, rgb(7 23 17 / 42%) 100%),
-      linear-gradient(180deg, rgb(7 23 17 / 18%) 0%, transparent 32%, rgb(7 23 17 / 72%) 100%);
+@keyframes hero-sun-spin {
+  to {
+    transform: rotate(360deg);
   }
+}
 
-  .hero-sun {
-    top: 5%;
-    left: 80%;
-    width: clamp(6rem, 24vw, 8rem);
+@keyframes hero-sun-spin-reverse {
+  to {
+    transform: rotate(-360deg);
   }
+}
 
-  .hero-panels-clip {
-    right: -44%;
-    bottom: -34%;
-    left: -44%;
-    height: 48%;
-    opacity: 0.82;
+@keyframes hero-sun-breathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.78;
   }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
 
-  .hero-panel-field {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
+@keyframes hero-sun-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+@keyframes solar-orbit-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
   }
 }
 
@@ -228,10 +394,18 @@
   .hero-landscape {
     transform: none !important;
   }
+
+  .hero-sun-corona,
+  .hero-sun-flare,
+  .hero-sun-orbit-outer,
+  .hero-sun-orbit-inner,
+  .hero-sun-pulse {
+    animation: none !important;
+  }
 }
 
 /* ------------------------------------------------------------------ */
-/* About / Compare / Schemes (unchanged)                               */
+/* About / Compare / Schemes                                           */
 /* ------------------------------------------------------------------ */
 
 .about-journey-section {
@@ -268,12 +442,12 @@
   width: 3rem;
   height: 3rem;
   place-items: center;
-  border: 2px solid rgb(255 255 255 / 90%);
+  border: 2px solid rgb(255 255 255 / 92%);
   border-radius: 9999px;
   background: #f4c430;
   color: #071711;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0.5rem 1.5rem rgb(7 23 17 / 30%);
+  box-shadow: 0 0.5rem 1.5rem rgb(7 23 17 / 34%);
 }
 
 .solar-compare-range {
@@ -296,7 +470,6 @@
 .scheme-feature-image {
   transform-origin: center;
 }
-
 
 .scheme-sun-orbit {
   border-color: rgb(244 196 48 / 28%);
@@ -342,6 +515,7 @@
   }
 
   .scheme-sun-orbit {
+    animation: none;
     will-change: auto;
   }
 }

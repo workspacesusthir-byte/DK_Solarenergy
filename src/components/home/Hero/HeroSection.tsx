@@ -110,7 +110,9 @@ export function HeroSection({ content }: HeroSectionProps) {
             },
           });
 
-          // Original sun-down / parallax / panel timings, unchanged.
+          const sunRays = hero.querySelector<HTMLElement>("[data-hero-sun-rays]");
+
+          // Refined sun-to-panel scroll choreography
           timeline
             .fromTo(
               background,
@@ -121,9 +123,15 @@ export function HeroSection({ content }: HeroSectionProps) {
             .fromTo(
               sun,
               { yPercent: 0, scale: 1 },
-              { yPercent: 132, scale: 0.76, ease: "none" },
+              { yPercent: 118, scale: 0.82, ease: "none" },
               0
-            )
+            );
+
+          if (sunRays) {
+            timeline.to(sunRays, { rotate: 45, svgOrigin: "120 120", ease: "none" }, 0);
+          }
+
+          timeline
             .fromTo(
               panels,
               {
@@ -138,15 +146,95 @@ export function HeroSection({ content }: HeroSectionProps) {
               0.12
             )
             .to(copy, { yPercent: -14, autoAlpha: 0, ease: "none" }, 0.72)
-            .to(scrollCue, { y: -10, autoAlpha: 0, ease: "none" }, 0.68);
-          timeline.to(transition, { autoAlpha: 0.38, ease: "none" }, 0.93);
+            .to(scrollCue, { y: -10, autoAlpha: 0, ease: "none" }, 0.68)
+            .to(transition, { autoAlpha: 0.38, ease: "none" }, 0.93);
         }
       );
 
       media.add(
         "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
         () => {
+          const sun = hero.querySelector<HTMLElement>("[data-hero-sun]");
+          const background = hero.querySelector<HTMLElement>(
+            "[data-hero-background]"
+          );
+          const panels = hero.querySelector<HTMLElement>(
+            "[data-hero-panels]"
+          );
+          const copy = hero.querySelector<HTMLElement>("[data-hero-copy]");
+          const scrollCue = hero.querySelector<HTMLElement>(
+            "[data-hero-scroll-cue]"
+          );
+          const transition = hero.querySelector<HTMLElement>(
+            "[data-hero-transition]"
+          );
+
           playIntro(false);
+
+          if (!sun || !background || !panels || !copy || !scrollCue || !transition) {
+            return;
+          }
+
+          const sunRays = hero.querySelector<HTMLElement>("[data-hero-sun-rays]");
+
+          // Subtle entrance for the solar emblem on mobile load
+          gsap.fromTo(
+            sun,
+            { scale: 0.86, autoAlpha: 0 },
+            {
+              scale: 1,
+              autoAlpha: 1,
+              duration: 1,
+              ease: "power2.out",
+            }
+          );
+
+          // Fluid scroll-scrubbed animation on mobile (no pin trap on touch devices)
+          const mobileTimeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom 15%",
+              scrub: 0.65,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          mobileTimeline
+            .fromTo(
+              background,
+              { yPercent: 0, scale: 1 },
+              { yPercent: 7, scale: 1.09, ease: "none" },
+              0
+            )
+            .fromTo(
+              sun,
+              { yPercent: 0, scale: 1 },
+              { yPercent: 86, scale: 0.82, ease: "none" },
+              0
+            );
+
+          if (sunRays) {
+            mobileTimeline.to(sunRays, { rotate: 38, svgOrigin: "120 120", ease: "none" }, 0);
+          }
+
+          mobileTimeline
+            .fromTo(
+              panels,
+              {
+                clipPath: "inset(58% 0% 0% 0% round 1rem)",
+                yPercent: 10,
+              },
+              {
+                clipPath: "inset(0% 0% 0% 0% round 1rem)",
+                yPercent: 0,
+                ease: "none",
+              },
+              0.05
+            )
+            .to(copy, { yPercent: -8, autoAlpha: 0.25, ease: "none" }, 0.55)
+            .to(scrollCue, { y: -8, autoAlpha: 0, ease: "none" }, 0.45)
+            .to(transition, { autoAlpha: 0.42, ease: "none" }, 0.75);
         }
       );
     }, hero);
@@ -162,12 +250,12 @@ export function HeroSection({ content }: HeroSectionProps) {
       id="hero"
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="hero-cinematic relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-forest-deep pt-24 text-white"
+      className="hero-cinematic relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-forest-deep pt-18 text-white sm:pt-22 lg:pt-24"
     >
       <div aria-hidden="true" className="hero-scene absolute inset-0 z-0">
         <div
           data-hero-background
-          className="hero-landscape absolute -inset-[8%] md:will-change-transform"
+          className="hero-landscape absolute -inset-[8%] will-change-transform"
         >
           <Image
             src={content.image.src}
@@ -175,7 +263,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[62%_center]"
+            className="object-cover object-[64%_center] sm:object-[62%_center]"
           />
         </div>
 
@@ -183,13 +271,138 @@ export function HeroSection({ content }: HeroSectionProps) {
 
         <div
           data-hero-sun
-          className="hero-sun absolute md:will-change-transform"
-        />
+          className="hero-sun pointer-events-none absolute will-change-transform"
+        >
+          {/* Ambient solar corona bloom */}
+          <span className="hero-sun-corona" />
+          {/* Expanding irradiance pulse waves */}
+          <span className="hero-sun-pulse hero-sun-pulse-1" />
+          <span className="hero-sun-pulse hero-sun-pulse-2" />
+          {/* Soft rotating sunlight flare */}
+          <span className="hero-sun-flare" />
+
+          {/* Architectural solar heliostat & azimuth rings */}
+          <svg
+            viewBox="0 0 240 240"
+            fill="none"
+            className="hero-sun-svg h-full w-full overflow-visible"
+          >
+            <defs>
+              <radialGradient id="heroSunCoreGrad" cx="38%" cy="34%" r="65%">
+                <stop offset="0%" stopColor="#FFFDF0" />
+                <stop offset="35%" stopColor="#FFE074" />
+                <stop offset="75%" stopColor="#F4C430" />
+                <stop offset="100%" stopColor="#E49A28" />
+              </radialGradient>
+              <linearGradient id="heroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FFE68C" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#B7E45C" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="#F4C430" stopOpacity="0.15" />
+              </linearGradient>
+            </defs>
+
+            {/* Outer solar azimuth compass ring (slow clockwise orbit) */}
+            <g className="hero-sun-orbit-outer">
+              <circle
+                cx="120"
+                cy="120"
+                r="108"
+                stroke="url(#heroRingGrad)"
+                strokeWidth="1"
+                strokeDasharray="4 7"
+              />
+              {Array.from({ length: 12 }, (_, idx) => {
+                const angle = idx * 30;
+                const isCardinal = idx % 3 === 0;
+                return (
+                  <line
+                    key={angle}
+                    x1="120"
+                    y1={isCardinal ? "6" : "10"}
+                    x2="120"
+                    y2={isCardinal ? "19" : "16"}
+                    stroke={isCardinal ? "#F4C430" : "#FFF6CF"}
+                    strokeOpacity={isCardinal ? "0.8" : "0.35"}
+                    strokeWidth={isCardinal ? "1.6" : "1"}
+                    strokeLinecap="round"
+                    transform={`rotate(${angle} 120 120)`}
+                  />
+                );
+              })}
+              <circle cx="120" cy="12" r="3.2" fill="#F4C430" />
+              <circle cx="120" cy="228" r="2.2" fill="#B7E45C" fillOpacity="0.85" />
+            </g>
+
+            {/* Middle orbital track with travelling solar energy node */}
+            <g className="hero-sun-orbit-inner">
+              <circle
+                cx="120"
+                cy="120"
+                r="82"
+                stroke="#FFF6CF"
+                strokeOpacity="0.22"
+                strokeWidth="1"
+              />
+              <path
+                d="M 120 38 A 82 82 0 0 1 198 94"
+                stroke="#F4C430"
+                strokeOpacity="0.7"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 120 202 A 82 82 0 0 1 48 160"
+                stroke="#B7E45C"
+                strokeOpacity="0.55"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              <circle cx="198" cy="94" r="3.5" fill="#FFF6CF" />
+              <circle cx="48" cy="160" r="2.8" fill="#B7E45C" />
+            </g>
+
+            {/* Scroll-coupled solar ray crown */}
+            <g data-hero-sun-rays="" className="hero-sun-rays">
+              {Array.from({ length: 16 }, (_, idx) => {
+                const angle = idx * 22.5;
+                const isLong = idx % 2 === 0;
+                return (
+                  <line
+                    key={angle}
+                    x1="120"
+                    y1={isLong ? "54" : "60"}
+                    x2="120"
+                    y2="71"
+                    stroke="#FFE68C"
+                    strokeOpacity={isLong ? "0.78" : "0.42"}
+                    strokeWidth={isLong ? "1.8" : "1.1"}
+                    strokeLinecap="round"
+                    transform={`rotate(${angle} 120 120)`}
+                  />
+                );
+              })}
+            </g>
+
+            {/* Delicate refraction halo around compact sun core */}
+            <circle
+              cx="120"
+              cy="120"
+              r="46"
+              stroke="#FFF6CF"
+              strokeOpacity="0.32"
+              strokeWidth="1"
+            />
+            {/* Compact luminous solar core */}
+            <circle cx="120" cy="120" r="38" fill="url(#heroSunCoreGrad)" />
+            {/* Crisp specular highlight */}
+            <circle cx="109" cy="108" r="11" fill="#FFFFFF" fillOpacity="0.42" />
+          </svg>
+        </div>
         <div className="hero-horizon absolute inset-x-0 bottom-0" />
 
         <div
           data-hero-panels
-          className="hero-panels-clip absolute inset-x-[-18%] bottom-[-27%] h-[62%] md:will-change-[clip-path,transform]"
+          className="hero-panels-clip absolute will-change-[clip-path,transform]"
         >
           <div className="hero-panel-field">
             {Array.from({ length: 18 }, (_, index) => (
@@ -205,21 +418,21 @@ export function HeroSection({ content }: HeroSectionProps) {
         />
       </div>
 
-      <div className="relative z-10 flex flex-1 items-center py-12 lg:py-16">
+      <div className="relative z-10 flex flex-1 items-center py-8 sm:py-12 lg:py-16">
         <Container>
           <div
             data-hero-copy
-            className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16"
+            className="grid items-end gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16"
           >
             <div className="lg:col-span-8">
               <p
                 data-hero-intro
-                className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-solar-lime uppercase sm:text-sm"
+                className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] text-solar-lime uppercase sm:gap-3 sm:text-sm sm:tracking-[0.2em]"
               >
                 <span
                   aria-hidden="true"
                   data-hero-rule
-                  className="h-px w-8 bg-solar-yellow"
+                  className="h-px w-6 bg-solar-yellow sm:w-8"
                 />
                 {content.kicker}
               </p>
@@ -227,28 +440,28 @@ export function HeroSection({ content }: HeroSectionProps) {
               <h1
                 id="hero-heading"
                 data-hero-intro
-                className="mt-7 max-w-5xl font-display text-[clamp(3.2rem,7.2vw,7.4rem)] font-medium leading-[0.94] tracking-[-0.055em] text-white"
+                className="mt-5 max-w-5xl font-display text-[clamp(2.45rem,9.8vw,7.2rem)] font-medium leading-[0.96] tracking-[-0.05em] text-white sm:mt-7 sm:leading-[0.94] sm:tracking-[-0.055em]"
               >
                 <span className="block">{content.headlineTop}</span>
-                <span className="mt-2 block text-solar-yellow">
+                <span className="mt-1.5 block text-solar-yellow sm:mt-2">
                   {content.headlineHighlight}
                 </span>
               </h1>
 
               <p
                 data-hero-intro
-                className="mt-7 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+                className="mt-5 max-w-xl text-sm leading-relaxed text-white/85 sm:mt-7 sm:text-lg"
               >
                 {content.supportingText}
               </p>
 
               <div
                 data-hero-intro
-                className="mt-10 flex flex-wrap items-center gap-4"
+                className="mt-7 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
               >
                 <Link
                   href={content.primaryCta.href}
-                  className="group inline-flex items-center gap-3 rounded-sm bg-solar-yellow px-7 py-4 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow"
+                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-solar-yellow px-6 py-3.5 text-sm font-semibold text-forest-deep whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] hover:bg-solar-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solar-yellow sm:px-7 sm:py-4"
                 >
                   <span>{content.primaryCta.label}</span>
                   <ArrowUpRight
@@ -259,7 +472,7 @@ export function HeroSection({ content }: HeroSectionProps) {
 
                 <Link
                   href={content.secondaryCta.href}
-                  className="group inline-flex items-center gap-2 border-b border-white/50 px-1 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-solar-yellow hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2 border-b border-white/50 px-1 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-solar-yellow hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:justify-start sm:py-3"
                 >
                   <span>{content.secondaryCta.label}</span>
                   <ArrowRight
@@ -272,22 +485,22 @@ export function HeroSection({ content }: HeroSectionProps) {
 
             <ul
               role="list"
-              className="grid grid-cols-2 gap-5 border-t border-white/25 pt-5 sm:gap-7 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:rounded-xl lg:border lg:border-white/15 lg:bg-forest-deep/40 lg:p-6"
+              className="grid grid-cols-2 gap-4 rounded-xl border border-white/15 bg-forest-deep/50 p-4 backdrop-blur-sm sm:gap-6 sm:p-5 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:bg-forest-deep/40 lg:p-6"
             >
               {content.floatingHighlights.map((highlight, index) => (
                 <li
                   data-hero-intro
                   key={highlight.label}
-                  className={`py-2 ${index > 0 ? "lg:border-t lg:border-white/20 lg:pt-5" : ""}`}
+                  className={`py-1 sm:py-2 ${
+                    index > 0
+                      ? "border-l border-white/15 pl-4 sm:pl-6 lg:border-t lg:border-l-0 lg:pt-5 lg:pl-0"
+                      : ""
+                  }`}
                 >
-                  <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.16em] text-solar-lime uppercase sm:text-xs">
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-solar-yellow"
-                    />
+                  <p className="text-[10px] font-semibold tracking-[0.16em] text-solar-lime uppercase sm:text-xs">
                     {highlight.label}
                   </p>
-                  <p className="mt-2 max-w-xs font-display text-base font-medium leading-snug text-white sm:text-lg">
+                  <p className="mt-1.5 max-w-xs font-display text-sm font-medium leading-snug text-white sm:mt-2 sm:text-lg">
                     {highlight.detail}
                   </p>
                 </li>
@@ -301,13 +514,13 @@ export function HeroSection({ content }: HeroSectionProps) {
         data-hero-scroll-cue
         className="relative z-10 border-t border-white/15"
       >
-        <Container className="flex items-center justify-between py-5 text-xs text-white/75">
-          <span lang="or" className="odia-text text-sm text-white/85">
+        <Container className="flex items-center justify-between gap-4 py-4 pr-18 text-xs text-white/75 sm:py-5 sm:pr-6 lg:pr-10">
+          <span lang="or" className="odia-text truncate text-xs text-white/85 sm:text-sm">
             ସୂର୍ଯ୍ୟରୁ ଶକ୍ତି, ଘରେ ଆଲୋକ
           </span>
           <Link
             href="#about"
-            className="group inline-flex items-center gap-2 font-medium text-white transition-colors hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="group inline-flex min-h-10 shrink-0 items-center gap-1.5 font-medium text-white whitespace-nowrap transition-colors hover:text-solar-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:gap-2"
           >
             <span>Scroll to Explore</span>
             <span data-hero-arrow className="inline-flex" aria-hidden="true">

@@ -27,27 +27,27 @@ export default async function ContactPage() {
       <section className="site-page-hero relative overflow-hidden bg-offwhite">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-40 right-[-8rem] h-[30rem] w-[30rem] rounded-full bg-solar-yellow/20 blur-[120px]"
+          className="pointer-events-none absolute -top-40 right-[-8rem] h-[22rem] w-[22rem] rounded-full bg-solar-yellow/20 blur-[100px] sm:h-[30rem] sm:w-[30rem] sm:blur-[120px]"
         />
         <Container>
-          <div className="relative z-10 grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="relative z-10 grid items-end gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-forest uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-forest uppercase sm:text-xs">
                 Contact DK Solar &amp; Energy · Odisha
               </p>
-              <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.04] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-[1.05] tracking-tight text-charcoal sm:mt-5 sm:text-5xl lg:text-6xl">
                 Let’s talk solar for{" "}
                 <span className="text-forest-mid">your property.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:mt-6 sm:text-lg">
                 Tell us whether you’re planning residential, commercial, or
                 industrial solar. Start with your site, electricity use, and
                 questions.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-5">
+              <div className="mt-7 flex flex-wrap items-center gap-4 sm:mt-9 sm:gap-5">
                 <Link
                   href="#quote"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-forest-mid"
+                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-mid active:scale-[0.98] sm:w-auto"
                 >
                   <span>Prepare an enquiry</span>
                   <ArrowDown
@@ -56,27 +56,27 @@ export default async function ContactPage() {
                   />
                 </Link>
               </div>
-              <p lang="or" className="odia-text mt-6 text-sm text-forest">
+              <p lang="or" className="odia-text mt-5 text-sm text-forest sm:mt-6">
                 ଆସନ୍ତୁ, ସୌର ଶକ୍ତି ଆପଣାନ୍ତୁ।
               </p>
             </Reveal>
 
             <Reveal delay={0.12} className="lg:col-span-5">
-              <div className="rounded-3xl bg-forest-deep p-7 text-white sm:p-8">
-                <p className="text-xs font-semibold tracking-[0.16em] text-solar-lime uppercase">
+              <div className="rounded-2xl bg-forest-deep p-6 text-white sm:rounded-3xl sm:p-8">
+                <p className="text-[11px] font-semibold tracking-[0.16em] text-solar-lime uppercase sm:text-xs">
                   Prefer email?
                 </p>
-                <p className="mt-3 font-display text-xl font-semibold">
+                <p className="mt-2.5 font-display text-lg font-semibold sm:mt-3 sm:text-xl">
                   Write to DK Solar directly.
                 </p>
                 <a
                   href={`mailto:${settings.contactEmail}`}
-                  className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-solar-yellow transition-colors hover:text-white"
+                  className="group mt-4 inline-flex min-h-11 items-center gap-2 break-all text-sm font-semibold text-solar-yellow transition-colors hover:text-white sm:mt-5"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{settings.contactEmail}</span>
                   <ArrowUpRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </a>

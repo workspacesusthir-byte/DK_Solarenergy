@@ -16,13 +16,13 @@ export function WebsiteScrollMotion({ children }: WebsiteScrollMotionProps) {
     const root = rootRef.current;
     if (!root) return;
 
-    const { gsap } = registerGsapPlugins();
+    const { gsap, ScrollTrigger } = registerGsapPlugins();
     let media: ReturnType<typeof gsap.matchMedia> | undefined;
 
     const context = gsap.context(() => {
       media = gsap.matchMedia();
 
-      const addReveals = (distance: number, duration: number) => {
+      const addReveals = (distance: number, duration: number, start: string) => {
         gsap.utils
           .toArray<HTMLElement>("[data-site-gsap-reveal]", root)
           .forEach((element) => {
@@ -33,7 +33,9 @@ export function WebsiteScrollMotion({ children }: WebsiteScrollMotionProps) {
               element,
               {
                 autoAlpha: 0,
-                y: Number.isFinite(configuredY) ? configuredY : distance,
+                y: Number.isFinite(configuredY)
+                  ? Math.min(configuredY, distance)
+                  : distance,
               },
               {
                 autoAlpha: 1,
@@ -42,9 +44,10 @@ export function WebsiteScrollMotion({ children }: WebsiteScrollMotionProps) {
                 delay: Number.isFinite(configuredDelay) ? configuredDelay : 0,
                 ease: "power3.out",
                 immediateRender: false,
+                clearProps: "transform",
                 scrollTrigger: {
                   trigger: element,
-                  start: "top 90%",
+                  start,
                   once: true,
                 },
               }
@@ -52,7 +55,7 @@ export function WebsiteScrollMotion({ children }: WebsiteScrollMotionProps) {
           });
       };
 
-      const addImageReveals = (duration: number) => {
+      const addImageReveals = (duration: number, start: string) => {
         gsap.utils
           .toArray<HTMLElement>("[data-site-gsap-image-reveal]", root)
           .forEach((element) => {
@@ -77,9 +80,10 @@ export function WebsiteScrollMotion({ children }: WebsiteScrollMotionProps) {
                 delay,
                 ease: "power3.out",
                 immediateRender: false,
+                clearProps: "clipPath",
                 scrollTrigger: {
                   trigger: element,
-                  start: "top 88%",
+                  start,
                   once: true,
                 },
               }
@@ -95,9 +99,10 @@ export function WebsiteScrollMotion({ children }: WebsiteScrollMotionProps) {
                   delay,
                   ease: "power3.out",
                   immediateRender: false,
+                  clearProps: "transform",
                   scrollTrigger: {
                     trigger: element,
-                    start: "top 88%",
+                    start,
                     once: true,
                   },
                 }
@@ -109,20 +114,25 @@ export function WebsiteScrollMotion({ children }: WebsiteScrollMotionProps) {
       media.add(
         "(prefers-reduced-motion: no-preference) and (min-width: 768px)",
         () => {
-          addReveals(18, 0.68);
-          addImageReveals(0.75);
+          addReveals(20, 0.68, "top 90%");
+          addImageReveals(0.75, "top 88%");
         }
       );
       media.add(
         "(prefers-reduced-motion: no-preference) and (max-width: 767px)",
         () => {
-          addReveals(12, 0.55);
-          addImageReveals(0.7);
+          addReveals(14, 0.56, "top 94%");
+          addImageReveals(0.68, "top 92%");
         }
       );
     }, root);
 
+    const refreshFrame = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
+      window.cancelAnimationFrame(refreshFrame);
       media?.revert();
       context.revert();
     };

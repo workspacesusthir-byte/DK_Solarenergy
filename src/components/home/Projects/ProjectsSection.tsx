@@ -47,19 +47,24 @@ export function ProjectsSection({
 
   useEffect(() => {
     if (!selectedProject) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedProject(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="site-content-section scroll-mt-24 bg-offwhite">
+    <section id="projects" className="site-content-section scroll-mt-20 bg-offwhite sm:scroll-mt-24">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col items-start justify-between gap-6 sm:gap-8 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeader
               eyebrow={content.eyebrow}
@@ -68,11 +73,11 @@ export function ProjectsSection({
             />
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="w-full lg:w-auto">
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="inline-flex flex-wrap items-center gap-1 rounded-full border border-charcoal/10 bg-white p-1.5"
+              className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-charcoal/10 bg-white p-1.5 sm:inline-flex"
             >
               {FILTER_OPTIONS.map((category) => {
                 const isActive = activeCategory === category;
@@ -84,7 +89,7 @@ export function ProjectsSection({
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(category)}
                     className={cn(
-                      "relative rounded-full px-5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors",
+                      "relative min-h-10 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors sm:px-5",
                       isActive
                         ? "text-white"
                         : "text-muted hover:text-charcoal"
@@ -111,7 +116,7 @@ export function ProjectsSection({
         </div>
 
         {/* Asymmetrical Editorial Gallery Grid */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-12">
           {visibleProjects.map((project, index) => {
             const isWideSpan =
               activeCategory === "All"
@@ -141,14 +146,14 @@ export function ProjectsSection({
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+                  className="flex h-full w-full flex-col text-left transition-transform active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
                 >
                   <ImageReveal
                     className={cn(
-                      "relative w-full rounded-3xl bg-forest/10",
+                      "relative w-full rounded-2xl bg-forest/10 sm:rounded-3xl",
                       isWideSpan
                         ? "aspect-[16/10]"
-                        : "aspect-[4/3.6] lg:aspect-[16/14.4]"
+                        : "aspect-[4/3.4] lg:aspect-[16/14.4]"
                     )}
                   >
                     <Image
@@ -166,10 +171,10 @@ export function ProjectsSection({
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-charcoal/55 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"
                     />
-                    <span className="absolute top-5 left-5 rounded-full border border-white/30 bg-charcoal/45 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-md">
+                    <span className="absolute top-4 left-4 rounded-full border border-white/30 bg-charcoal/50 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-md sm:top-5 sm:left-5">
                       Illustrative concept
                     </span>
-                    <div className="absolute right-5 bottom-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-forest backdrop-blur-md transition-all duration-300 group-hover:bg-solar-yellow group-hover:text-forest-deep">
+                    <div className="absolute right-4 bottom-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-forest backdrop-blur-md transition-all duration-300 group-hover:bg-solar-yellow group-hover:text-forest-deep sm:right-5 sm:bottom-5">
                       <ArrowUpRight
                         className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
@@ -177,7 +182,7 @@ export function ProjectsSection({
                     </div>
                   </ImageReveal>
 
-                  <div className="mt-5 flex flex-1 flex-col justify-between px-1">
+                  <div className="mt-4 flex flex-1 flex-col justify-between px-1 sm:mt-5">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
                         <span className="font-semibold text-forest uppercase tracking-[0.1em]">
@@ -202,7 +207,7 @@ export function ProjectsSection({
                         ) : null}
                       </div>
 
-                      <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal transition-colors group-hover:text-forest sm:text-3xl">
+                      <h3 className="mt-2 font-display text-xl font-semibold text-charcoal transition-colors group-hover:text-forest sm:text-3xl">
                         {project.title}
                       </h3>
 
@@ -228,28 +233,32 @@ export function ProjectsSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/75 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[70] flex items-end justify-center bg-charcoal/75 p-0 backdrop-blur-md sm:items-center sm:p-4"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
               initial={
                 prefersReduced
                   ? false
-                  : { opacity: 0, scale: 0.98, y: 12 }
+                  : { opacity: 0, y: 32, scale: 0.98 }
               }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={
                 prefersReduced
                   ? undefined
-                  : { opacity: 0, scale: 0.98, y: 8 }
+                  : { opacity: 0, y: 24, scale: 0.98 }
               }
               transition={{
                 duration: prefersReduced ? 0 : 0.28,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+              className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-3xl"
               onClick={(event) => event.stopPropagation()}
             >
+              <div className="flex justify-center pt-3 pb-2 sm:hidden" aria-hidden="true">
+                <span className="h-1.5 w-10 rounded-full bg-charcoal/20" />
+              </div>
+
               <div className="relative aspect-[16/9] w-full bg-forest/10">
                 <Image
                   src={selectedProject.image.src}
@@ -262,13 +271,13 @@ export function ProjectsSection({
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close project details"
-                  className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-sm transition-colors hover:bg-solar-yellow"
+                  className="absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-sm transition-colors hover:bg-solar-yellow sm:top-4 sm:right-4"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="p-7 sm:p-9">
+              <div className="p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-9">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
                   <span className="rounded-full bg-forest/10 px-3 py-1 font-semibold tracking-[0.12em] text-forest uppercase">
                     Illustrative concept
@@ -286,7 +295,7 @@ export function ProjectsSection({
 
                 <h3
                   id="project-modal-title"
-                  className="mt-2 font-display text-2xl font-semibold text-charcoal sm:text-3xl"
+                  className="mt-2.5 font-display text-2xl font-semibold text-charcoal sm:text-3xl"
                 >
                   {selectedProject.title}
                 </h3>
@@ -296,11 +305,11 @@ export function ProjectsSection({
                 </p>
 
                 {selectedProject.capacity || selectedProject.annualOutput ? (
-                  <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-offwhite p-5">
+                  <dl className="mt-5 grid grid-cols-2 gap-4 rounded-2xl bg-offwhite p-4 sm:mt-6 sm:p-5">
                     {selectedProject.capacity ? (
                       <div>
                         <dt className="text-xs text-muted">System Capacity</dt>
-                        <dd className="mt-1 font-display text-lg font-semibold tabular-nums text-forest">
+                        <dd className="mt-1 font-display text-base font-semibold tabular-nums text-forest sm:text-lg">
                           {selectedProject.capacity}
                         </dd>
                       </div>
@@ -308,7 +317,7 @@ export function ProjectsSection({
                     {selectedProject.annualOutput ? (
                       <div>
                         <dt className="text-xs text-muted">Estimated Yield</dt>
-                        <dd className="mt-1 font-display text-lg font-semibold tabular-nums text-forest">
+                        <dd className="mt-1 font-display text-base font-semibold tabular-nums text-forest sm:text-lg">
                           {selectedProject.annualOutput}
                         </dd>
                       </div>
@@ -336,18 +345,18 @@ export function ProjectsSection({
                   </ul>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-charcoal/10 pt-6">
+                <div className="mt-7 flex flex-col-reverse gap-3 border-t border-charcoal/10 pt-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="text-sm font-medium text-muted transition-colors hover:text-charcoal"
+                    className="inline-flex min-h-11 items-center justify-center text-sm font-medium text-muted transition-colors hover:text-charcoal"
                   >
                     Close Preview
                   </button>
                   <Link
                     href={quoteHref}
                     onClick={() => setSelectedProject(null)}
-                    className="inline-flex items-center gap-2 rounded-full bg-solar-yellow px-6 py-3 text-sm font-semibold text-forest-deep transition-colors hover:bg-solar-yellow-hover"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-solar-yellow px-6 py-3 text-sm font-semibold text-forest-deep transition-all active:scale-[0.98] hover:bg-solar-yellow-hover sm:w-auto"
                   >
                     <span>Plan for your property</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
